@@ -428,6 +428,42 @@ export const PLATFORM_COPY = {
     // `permissions` the second card's panel (`alone: true` puts that row on
     // "On its own"), `steps` the third card's three stops. `cards` are the
     // three titles and bodies, in the same order.
+    // The closing card of results (Results.jsx). `label` sits above the card
+    // and says whose results the three figures are.
+    results: {
+      label: 'What Anytrail customers see',
+      items: [
+        { value: '18%', text: 'more quotes won' },
+        { value: '30%', text: 'faster invoice payments' },
+        { value: '10x', text: 'return on investment' },
+      ],
+    },
+    // The FAQ that closes the page (Faq.jsx). The last answer repeats the
+    // figures in `results` above: change them in both places.
+    faq: {
+      label: 'FAQ',
+      title: 'Questions distributors ask us',
+      intro: 'If yours is not here, ask us on a call.',
+      cta: 'Book a call',
+      items: [
+        {
+          q: 'What is Anytrail?',
+          a: 'Anytrail is one platform that sits on top of your ERP, built for distributors and industrial suppliers. It covers CRM, sourcing, inventory and accounts receivable, with AI agents doing the routine work in each.',
+        },
+        {
+          q: 'Do we have to replace our ERP or CRM?',
+          a: 'Not the ERP. Anytrail connects to the one you already run, and it stays your system of record. The CRM is your call: Anytrail includes one, and whether you move to it or keep the one you have is up to you.',
+        },
+        {
+          q: 'Will AI send quotes or messages on its own?',
+          a: 'Not without your permission. You decide what each agent may do on its own and what it has to ask you about first, and you can change that whenever you like.',
+        },
+        {
+          q: 'What value do distributors see?',
+          a: 'The figures above: Anytrail customers win 18% more quotes, get their invoices paid 30% faster and see a 10x return on investment.',
+        },
+      ],
+    },
     rollout: {
       label: 'ERP and rollout',
       title: 'Keep your ERP. We do the connecting.',
@@ -854,6 +890,38 @@ export const PLATFORM_COPY = {
           },
         ],
       },
+    },
+    results: {
+      label: 'Lo que ven los clientes de Anytrail',
+      items: [
+        { value: '18%', text: 'más cotizaciones ganadas' },
+        { value: '30%', text: 'cobranza más rápida' },
+        { value: '10x', text: 'de retorno sobre la inversión' },
+      ],
+    },
+    faq: {
+      label: 'Preguntas frecuentes',
+      title: 'Lo que nos preguntan los distribuidores',
+      intro: 'Si la tuya no está aquí, pregúntanos en una llamada.',
+      cta: 'Agenda una llamada',
+      items: [
+        {
+          q: '¿Qué es Anytrail?',
+          a: 'Anytrail es una plataforma que trabaja sobre tu ERP, hecha para distribuidores y proveedores industriales. Cubre CRM, abastecimiento, inventario y cuentas por cobrar, con agentes de IA que hacen el trabajo de rutina en cada área.',
+        },
+        {
+          q: '¿Tenemos que reemplazar nuestro ERP o CRM?',
+          a: 'El ERP no. Anytrail se conecta al que ya usas, y ese sigue siendo tu sistema de registro. El CRM lo decides tú: Anytrail incluye uno, y cambiarte a él o quedarte con el que tienes depende de ti.',
+        },
+        {
+          q: '¿La IA enviará cotizaciones o mensajes por su cuenta?',
+          a: 'No sin tu permiso. Tú decides qué puede hacer cada agente por su cuenta y qué tiene que preguntarte antes, y puedes cambiarlo cuando quieras.',
+        },
+        {
+          q: '¿Qué valor obtienen los distribuidores?',
+          a: 'Las cifras de arriba: los clientes de Anytrail ganan 18% más cotizaciones, cobran sus facturas 30% más rápido y obtienen un retorno de 10x sobre su inversión.',
+        },
+      ],
     },
     rollout: {
       label: 'ERP e implementación',

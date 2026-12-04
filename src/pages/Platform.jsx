@@ -3,12 +3,14 @@ import TrustedBy from '../components/platform/TrustedBy'
 import { Modules } from '../components/platform/PlatformSections'
 import Layers from '../components/platform/Layers'
 import Rollout from '../components/platform/Rollout'
+import Results from '../components/platform/Results'
+import Faq from '../components/platform/Faq'
 import { useReveal } from '../hooks/useReveal'
 
 // The site root: the hero with the app, who already uses it, the platform's
-// modules, then how
-// the platform is put together. The CRM
-// (/crm) and AP + AR (/ar) sites sit behind it.
+// modules, how the platform is put together, the results, and the FAQ with
+// the last book-a-call button. The CRM (/crm) and AP + AR (/ar) sites sit
+// behind it.
 function Platform() {
   useReveal()
 
@@ -19,6 +21,8 @@ function Platform() {
       <Modules />
       <Layers />
       <Rollout />
+      <Results />
+      <Faq />
     </>
   )
 }

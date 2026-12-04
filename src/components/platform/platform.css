@@ -2799,11 +2799,17 @@
 
 /* ---- trusted by (TrustedBy.jsx) ---- */
 
+/* The hero ends flush with the bottom of the app mockup and leaves the gap
+   to the band below, so this row brings its own space above. Below it the
+   band's 120px would leave the logos stranded nearer the hero than the
+   content they introduce, so the band gives some of that back. */
 .trusted {
   background: var(--page-bg);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: var(--space-8) var(--space-6);
+  padding: 80px var(--space-6) 0;
+}
+
+.trusted + .band {
+  padding-top: 96px;
 }
 
 .trusted__inner {
@@ -2812,7 +2818,7 @@
 }
 
 .trusted__label {
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-8);
   text-align: center;
   font-size: 12px;
   line-height: 16px;
@@ -2834,7 +2840,11 @@
 
 @media (max-width: 900px) {
   .trusted {
-    padding: var(--space-8) var(--space-4);
+    padding: 56px var(--space-4) 0;
+  }
+
+  .trusted + .band {
+    padding-top: 64px;
   }
 
   .trusted__logos {

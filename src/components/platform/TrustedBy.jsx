@@ -2,7 +2,7 @@ import CustomerLogos from '../CustomerLogos'
 import { useLanguage } from '../../i18n/useLanguage'
 
 // The customer logo row between the hero and the modules: a label and one
-// line of logos, ruled off above and below.
+// line of logos.
 function TrustedBy() {
   const { copy } = useLanguage()
 

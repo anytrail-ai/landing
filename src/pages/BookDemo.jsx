@@ -183,7 +183,7 @@ function BookDemo() {
             </ul>
 
             <p className="bookdemo__label">{c.trustedLabel}</p>
-            <CustomerLogos className="bookdemo__logos" />
+            <CustomerLogos className="bookdemo__logos" location="bookDemo" still />
 
             <figure className="bookdemo__proof">
               <blockquote>“{c.quote.text}”</blockquote>

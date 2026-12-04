@@ -1,0 +1,112 @@
+/* src/pages/CaseStudy.css
+   What a case study adds to the long-form page styles in ClusterPage.css:
+   the eyebrow and customer logo above the title, the ruled facts strip under
+   the lede, and the customer quote. */
+.casestudy__eyebrow {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Same treatment as the logo rows (CustomerLogos.css): the file sits on
+   white, multiply drops the white into the page. Kept in colour here, where
+   it is the only logo on the page. */
+.casestudy__logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  object-position: left center;
+  margin: var(--space-2) 0 var(--space-4);
+  mix-blend-mode: multiply;
+}
+
+.casestudy__facts {
+  margin: var(--space-8) 0 0;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-8);
+}
+
+.casestudy__facts dt {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.casestudy__facts dd {
+  margin: var(--space-1) 0 0;
+  font-size: 15px;
+  line-height: 22.5px;
+  color: var(--text-strong);
+}
+
+.casestudy__quote {
+  margin: 0;
+  padding: var(--space-8);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 12px;
+}
+
+.casestudy__quote blockquote {
+  margin: 0 0 var(--space-6);
+  max-width: 34em;
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  color: var(--text-strong);
+  text-wrap: pretty;
+}
+
+.casestudy__quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.casestudy__quote figcaption img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.casestudy__quote figcaption span {
+  display: grid;
+}
+
+.casestudy__quote figcaption strong {
+  font-size: 14px;
+  color: var(--text-strong);
+}
+
+@media (max-width: 700px) {
+  .casestudy__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .casestudy__quote {
+    padding: var(--space-6);
+  }
+
+  .casestudy__quote blockquote {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}

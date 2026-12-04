@@ -14,6 +14,11 @@ export const PLATFORM_COPY = {
     navCta: 'Book a call',
     // Label of the customer logo row under the hero.
     trustedLabel: 'Trusted by distributors like',
+    // Under the logo of a customer that has a case study (CustomerLogos.jsx).
+    caseStudyLabel: 'Case study',
+    // The stop/start button of the customer logo carousel.
+    carouselPause: 'Pause the customer logos',
+    carouselPlay: 'Play the customer logos',
     // Section links for the navbar variants that carry them. `href` is the id
     // of a section on the home page.
     navLinksLabel: 'Sections',
@@ -469,6 +474,9 @@ export const PLATFORM_COPY = {
     },
     navCta: 'Agenda una llamada',
     trustedLabel: 'Confían en nosotros distribuidores como',
+    caseStudyLabel: 'Caso de éxito',
+    carouselPause: 'Pausar los logos de clientes',
+    carouselPlay: 'Reproducir los logos de clientes',
     navLinksLabel: 'Secciones',
     navLinks: [
       { href: '#modules', label: 'Plataforma' },

@@ -16,6 +16,7 @@ import CeldasDemo from './pages/CeldasDemo'
 import GrubpakDemo from './pages/GrubpakDemo'
 import WhatsappGuide from './pages/WhatsappGuide'
 import ClusterPage from './components/ClusterPage'
+import CaseStudy from './pages/CaseStudy'
 import { LanguageProvider } from './i18n/LanguageContext'
 import './App.css'
 
@@ -47,6 +48,9 @@ const PAGES = {
   speedToLead: () => <ClusterPage copyKey="speedToLead" />,
   manufacturingCrm: () => <ClusterPage copyKey="manufacturingCrm" />,
   rfqAutomation: () => <ClusterPage copyKey="rfqAutomation" />,
+  caseHidrorey: () => <CaseStudy copyKey="caseHidrorey" />,
+  caseGrubpak: () => <CaseStudy copyKey="caseGrubpak" />,
+  caseIppsa: () => <CaseStudy copyKey="caseIppsa" />,
 }
 
 // Pages that fill the window and bring their own header: the app-like demos,

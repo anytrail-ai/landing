@@ -2827,17 +2827,6 @@
   color: var(--text-faint);
 }
 
-.trusted__logos {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: var(--space-6) var(--space-8);
-  align-items: center;
-}
-
-.trusted__logos li {
-  height: 38px;
-}
-
 @media (max-width: 900px) {
   .trusted {
     padding: 56px var(--space-4) 0;
@@ -2848,15 +2837,20 @@
   }
 
   .trusted__logos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-6);
+    --tile-w: 150px;
+    --tile-h: 76px;
+    --logo-h: 28px;
+    --tile-gap: var(--space-3);
+    --badge-clear: 18px;
   }
-}
 
-@media (max-width: 480px) {
-  .trusted__logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 320px;
-    margin: 0 auto;
+  /* The row runs to the screen edges on a phone. */
+  .trusted {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .trusted__label {
+    padding: 0 var(--space-4);
   }
 }

@@ -428,6 +428,16 @@ export const PLATFORM_COPY = {
     // `permissions` the second card's panel (`alone: true` puts that row on
     // "On its own"), `steps` the third card's three stops. `cards` are the
     // three titles and bodies, in the same order.
+    // The closing card of results (Results.jsx). `label` names the section
+    // for screen readers and is not shown.
+    results: {
+      label: 'Results for Anytrail customers',
+      items: [
+        { value: '18%', text: 'more quotes won' },
+        { value: '30%', text: 'faster to get paid' },
+        { value: '10x', text: 'ROI for Anytrail customers' },
+      ],
+    },
     rollout: {
       label: 'ERP and rollout',
       title: 'Keep your ERP. We do the connecting.',
@@ -854,6 +864,14 @@ export const PLATFORM_COPY = {
           },
         ],
       },
+    },
+    results: {
+      label: 'Resultados de los clientes de Anytrail',
+      items: [
+        { value: '18%', text: 'más cotizaciones ganadas' },
+        { value: '30%', text: 'más rápido para cobrar' },
+        { value: '10x', text: 'de ROI para los clientes de Anytrail' },
+      ],
     },
     rollout: {
       label: 'ERP e implementación',

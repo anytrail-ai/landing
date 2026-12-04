@@ -2854,3 +2854,97 @@
     padding: 0 var(--space-4);
   }
 }
+
+/* ---- results (Results.jsx) ---- */
+
+/* The band above ends with its own 120px, so this card needs none on top. */
+.results {
+  background: var(--page-bg);
+  padding: 0 var(--space-6) 120px;
+}
+
+.results__card {
+  max-width: var(--band-max);
+  margin: 0 auto;
+  padding: var(--space-12);
+  background: var(--ink-band);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Figure above its caption, though the caption comes first in the markup. */
+.results__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: 0 var(--space-8);
+  border-left: 1px solid rgba(254, 253, 246, 0.16);
+}
+
+.results__item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.results__item:last-child {
+  padding-right: 0;
+}
+
+/* Moss lifted for the dark ground, as on the ink bands. */
+.results__value {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: #8fd0ab;
+  font-variant-numeric: tabular-nums;
+}
+
+.results__text {
+  max-width: 16em;
+  font-size: 18px;
+  line-height: 27px;
+  color: rgba(254, 253, 246, 0.86);
+}
+
+@media (max-width: 820px) {
+  .results {
+    padding: 0 var(--space-4) 80px;
+  }
+
+  .results__card {
+    padding: var(--space-8) var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .results__item,
+  .results__item:first-child,
+  .results__item:last-child {
+    padding: var(--space-6) 0;
+    border-left: 0;
+    border-top: 1px solid rgba(254, 253, 246, 0.16);
+  }
+
+  .results__item:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .results__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .results__value {
+    font-size: 56px;
+    letter-spacing: -1.5px;
+  }
+
+  .results__text {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

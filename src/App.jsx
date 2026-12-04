@@ -5,6 +5,7 @@ import Platform from './pages/Platform'
 import Integrations from './pages/Integrations'
 import Thanks from './pages/Thanks'
 import Demo from './pages/Demo'
+import BookDemo from './pages/BookDemo'
 import InboundDemo from './pages/InboundDemo'
 import Schedule from './pages/Schedule'
 import Privacy from './pages/Privacy'
@@ -29,6 +30,7 @@ const PAGES = {
   crmThanks: Thanks,
   thanks: Thanks,
   demo: Demo,
+  bookDemo: BookDemo,
   inboundDemo: InboundDemo,
   schedule: Schedule,
   privacy: () => <Privacy copyKey="privacy" />,
@@ -47,8 +49,9 @@ const PAGES = {
   rfqAutomation: () => <ClusterPage copyKey="rfqAutomation" />,
 }
 
-// App-like demos that fill the window and bring their own header.
-const FULLSCREEN_PAGES = ['siniestrosDemo', 'celdasDemo', 'grubpakDemo']
+// Pages that fill the window and bring their own header: the app-like demos,
+// and the book-a-demo page, which has a slim bar of its own.
+const FULLSCREEN_PAGES = ['siniestrosDemo', 'celdasDemo', 'grubpakDemo', 'bookDemo']
 
 function App({ lang = 'en', page = 'home' }) {
   const Page = PAGES[page] ?? Platform

@@ -1,0 +1,356 @@
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Check, ArrowLeft } from 'lucide-react'
+import { useLanguage } from '../i18n/useLanguage'
+import { track } from '../analytics'
+import { LANGS, LANG_PATH, ROUTES, productRoute } from '../i18n/copy'
+import { bookSlot, openSlots } from './scheduleApi'
+import SlotPicker from './SlotPicker'
+import { zoneLabel, localDateKey, subscribeNever, getServerZone } from './scheduleFormat'
+// For the day and time chips SlotPicker renders (.schedule-day and friends).
+import './Schedule.css'
+import './BookDemo.css'
+
+// Book-a-demo page: the pitch on the left, one card on the right. The card
+// asks who the visitor is first and offers times second, so the first thing
+// on screen is a short form rather than a calendar. Both steps end in the
+// same booking call /schedule makes; team size and interests travel in the
+// booking's note, so the backend needs nothing new.
+//
+// The page brings its own slim header and footer (see FULLSCREEN_PAGES in
+// App.jsx): there is nowhere to go from here but the form or back home.
+
+// The "Trusted by" row. Files are trimmed, flattened onto white and capped at
+// 120px tall from the originals in src/assets/customers (tenant logos from
+// the CRM, plus three taken from the companies' own sites); the CSS blends
+// the white away and greys them so eight different brands read as one row.
+const CUSTOMERS = [
+  { name: 'Hidrorey Industrial', file: 'hidrorey-industrial' },
+  { name: 'Allied Printing', file: 'allied-printing' },
+  { name: 'Grubpak', file: 'grubpak' },
+  { name: 'IPPSA', file: 'ippsa' },
+  { name: 'MPM Soluciones de Limpieza', file: 'mpm' },
+  { name: 'Industrium', file: 'industrium' },
+  { name: 'Maillard', file: 'maillard' },
+  { name: 'Ziga Pro Tools', file: 'ziga-pro-tools' },
+]
+
+function buildNote(c, interests, size) {
+  const lines = []
+  if (interests.length) lines.push(`${c.noteInterest}: ${interests.join(', ')}`)
+  if (size) lines.push(`${c.noteSize}: ${size}`)
+  return lines.join('\n')
+}
+
+function BookDemo() {
+  const { lang, page, copy } = useLanguage()
+  const c = copy.bookDemo
+  const card = c.card
+  const s = copy.schedule
+  const locale = lang === 'es' ? 'es-MX' : 'en-US'
+
+  const [step, setStep] = useState('details')
+  const [form, setForm] = useState({ name: '', email: '', website: '', size: '' })
+  const [interests, setInterests] = useState([])
+  const [slots, setSlots] = useState([])
+  const [loaded, setLoaded] = useState(false)
+  const [day, setDay] = useState(null)
+  const [picked, setPicked] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
+  const cardRef = useRef(null)
+  const formStarted = useRef(false)
+
+  // Browser-only value: '' on the server and the first client render, the
+  // real zone after. Same reasoning as Schedule.jsx.
+  const zone = useSyncExternalStore(subscribeNever, zoneLabel, getServerZone)
+
+  // Fetched on arrival, not on reaching step two, so the times are already
+  // there when the visitor gets to them.
+  useEffect(() => {
+    openSlots()
+      .then((data) => {
+        setSlots(data.slots)
+        setDay(data.slots.length ? localDateKey(data.slots[0]) : null)
+      })
+      .catch((err) => {
+        track('schedule_error', { step: 'slots', code: err.message, source: 'bookDemo' })
+        setError(s.errors.generic)
+      })
+      .finally(() => setLoaded(true))
+  }, [s.errors])
+
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
+
+  function startForm() {
+    if (formStarted.current) return
+    formStarted.current = true
+    track('schedule_form_start', { lang, source: 'bookDemo' })
+  }
+
+  function toggleInterest(name) {
+    setInterests((prev) =>
+      prev.includes(name) ? prev.filter((i) => i !== name) : [...prev, name],
+    )
+  }
+
+  function goTo(next) {
+    setStep(next)
+    // The card changes height between steps; keep its top on screen.
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    cardRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' })
+  }
+
+  function submitDetails(e) {
+    e.preventDefault()
+    track('bookdemo_details_submit', { lang, interests: interests.length })
+    goTo('time')
+  }
+
+  function selectDay(d) {
+    setDay(d)
+    setPicked(null)
+  }
+
+  function pick(slot) {
+    setPicked(slot)
+    track('schedule_slot_pick', { lang, source: 'bookDemo' })
+  }
+
+  async function book() {
+    if (!picked) return
+    setBusy(true)
+    setError(null)
+    track('schedule_submit', { lang, source: 'bookDemo' })
+    try {
+      const result = await bookSlot({
+        name: form.name,
+        email: form.email,
+        website: form.website,
+        note: buildNote(card, interests, form.size),
+        slotStartUtc: picked,
+        lang,
+      })
+      // Same hand-off as /schedule: the thanks page shows the manage link in
+      // case the confirmation email is slow.
+      try {
+        window.sessionStorage.setItem('schedule:manageUrl', result.manageUrl)
+      } catch {
+        // Best-effort only.
+      }
+      window.location.href = productRoute(lang, page, 'thanks')
+    } catch (err) {
+      track('schedule_error', { step: 'book', code: err.message, source: 'bookDemo' })
+      setError(s.errors[err.message] ?? s.errors.generic)
+      if (err.message === 'slot_taken') {
+        openSlots()
+          .then((data) => {
+            setSlots(data.slots)
+            setDay(data.slots.length ? localDateKey(data.slots[0]) : null)
+          })
+          .catch(() => {})
+        setPicked(null)
+      }
+      // A rejected website or email is fixed on the first step.
+      if (err.message === 'invalid_website' || err.message === 'invalid_input') {
+        setStep('details')
+      }
+      setBusy(false)
+    }
+  }
+
+  const [reassureBefore, reassureAfter] = card.reassurance.split('{link}')
+
+  return (
+    <div className="bookdemo">
+      <header className="bookdemo__bar">
+        <div className="bookdemo__bar-inner">
+          <a className="bookdemo__logo" href={LANG_PATH[lang]} aria-label="Anytrail home">
+            <img src="/anytrail-mark.png" alt="" width="157" height="166" />
+            <span>anytrail</span>
+          </a>
+          <a className="bookdemo__back" href={LANG_PATH[lang]}>
+            <ArrowLeft size={14} aria-hidden="true" />
+            {c.back}
+          </a>
+        </div>
+      </header>
+
+      <main className="bookdemo__main">
+        <div className="bookdemo__grid">
+          <div className="bookdemo__pitch">
+            <p className="bookdemo__eyebrow">{c.eyebrow}</p>
+            <h1>
+              {c.title[0]}
+              <mark>{c.title[1]}</mark>
+              {c.title[2]}
+            </h1>
+
+            <ul className="bookdemo__bullets">
+              {c.bullets.map((b) => (
+                <li key={b}>
+                  <span className="bookdemo__check" aria-hidden="true">
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+
+            <p className="bookdemo__label">{c.trustedLabel}</p>
+            <ul className="bookdemo__logos">
+              {CUSTOMERS.map((cu) => (
+                <li key={cu.file}>
+                  <img src={`/customers/${cu.file}.webp`} alt={cu.name} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+
+            <figure className="bookdemo__proof">
+              <blockquote>“{c.quote.text}”</blockquote>
+              <figcaption>
+                <img src={c.quote.photo} alt="" width="40" height="40" />
+                <span>
+                  <strong>{c.quote.name}</strong>
+                  {c.quote.role}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="bookdemo__card" ref={cardRef}>
+            {step === 'details' ? (
+              <form onSubmit={submitDetails} onFocus={startForm}>
+                <h2>{card.title}</h2>
+                <p className="bookdemo__card-intro">{card.intro}</p>
+
+                {error && (
+                  <p className="bookdemo__error" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                <label>
+                  <span>
+                    {card.name}
+                    <i aria-hidden="true">*</i>
+                  </span>
+                  <input required autoComplete="name" value={form.name} onChange={set('name')} />
+                </label>
+                <label>
+                  <span>
+                    {card.email}
+                    <i aria-hidden="true">*</i>
+                  </span>
+                  <input
+                    required
+                    type="email"
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={set('email')}
+                  />
+                </label>
+                <label>
+                  <span>
+                    {card.website}
+                    <i aria-hidden="true">*</i>
+                  </span>
+                  <input
+                    required
+                    minLength={4}
+                    inputMode="url"
+                    autoComplete="url"
+                    placeholder={card.websitePlaceholder}
+                    value={form.website}
+                    onChange={set('website')}
+                  />
+                </label>
+                <label>
+                  {card.size}
+                  <select value={form.size} onChange={set('size')}>
+                    <option value="">{card.sizePlaceholder}</option>
+                    {card.sizes.map((size) => (
+                      <option key={size}>{size}</option>
+                    ))}
+                  </select>
+                </label>
+
+                <fieldset>
+                  <legend>{card.interestLabel}</legend>
+                  <div className="bookdemo__chips">
+                    {card.interests.map((name) => (
+                      <button
+                        key={name}
+                        type="button"
+                        className="bookdemo__chip"
+                        aria-pressed={interests.includes(name)}
+                        onClick={() => toggleInterest(name)}
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <button className="bookdemo__submit">{card.next}</button>
+                <p className="bookdemo__fine">
+                  {reassureBefore}
+                  <a href={ROUTES[lang].privacy}>{card.privacyLink}</a>
+                  {reassureAfter}
+                </p>
+              </form>
+            ) : (
+              <div className="bookdemo__time">
+                <h2>{card.timeTitle}</h2>
+                <p className="bookdemo__card-intro">{card.timeIntro}</p>
+
+                {error && (
+                  <p className="bookdemo__error" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                <SlotPicker
+                  slots={slots}
+                  day={day}
+                  onDayChange={selectDay}
+                  picked={picked}
+                  onPick={pick}
+                  locale={locale}
+                  zone={zone}
+                  c={s}
+                  loaded={loaded && !error}
+                />
+
+                <div className="bookdemo__actions">
+                  <button className="bookdemo__submit" onClick={book} disabled={!picked || busy}>
+                    {busy ? card.booking : card.submit}
+                  </button>
+                  <button
+                    type="button"
+                    className="bookdemo__edit"
+                    onClick={() => goTo('details')}
+                    disabled={busy}
+                  >
+                    {card.edit}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </main>
+
+      <footer className="bookdemo__foot">
+        <span>{copy.platform.footerLine}</span>
+        <a href={ROUTES[lang].privacy}>{copy.platform.footerPrivacy}</a>
+        {LANGS.filter((l) => l !== lang).map((l) => (
+          <a key={l} href={ROUTES[l][page] ?? LANG_PATH[l]} hrefLang={l}>
+            {l === 'es' ? 'Español' : 'English'}
+          </a>
+        ))}
+      </footer>
+    </div>
+  )
+}
+
+export default BookDemo

@@ -19,15 +19,37 @@ export const PLATFORM_COPY = {
     // The stop/start button of the customer logo carousel.
     carouselPause: 'Pause the customer logos',
     carouselPlay: 'Play the customer logos',
-    // Section links for the navbar variants that carry them. `href` is the id
-    // of a section on the home page.
-    navLinksLabel: 'Sections',
-    navLinks: [
-      { href: '#modules', label: 'Platform' },
-      { href: '#how', label: 'How it works' },
-    ],
-    // The home page's whole footer: this line and the privacy link.
+    // Labels of the header's dropdown menus (Navbar.jsx builds the links;
+    // module names come from `modules.items`). A group may go without a label.
+    menu: {
+      label: 'Main',
+      footerLabel: 'Site',
+      social: 'Social media',
+      open: 'Open menu',
+      close: 'Close menu',
+      about: 'About',
+      company: 'Company',
+      aboutUs: 'About us',
+      privacyGroup: 'Privacy',
+      privacy: 'Privacy policy',
+      platform: 'Platform',
+      platformBlurb: 'See how our software works across your operation',
+      platformGroup: 'Platform',
+      overview: 'Overview',
+      agents: 'Agents',
+      integrations: 'Integrations',
+      erp: 'ERP connections',
+      modulesGroup: 'Modules',
+      customers: 'Customers',
+      customerStories: 'Customer stories',
+      caseStudies: 'Case studies',
+      partners: 'Partners',
+      partnersGroup: 'Program',
+      becomePartner: 'Become a partner',
+    },
+    // The sign-off line of the platform pages' footer.
     footerLine: '© 2026 anytrail.ai, AI software for wholesale distributors',
+    // The privacy link on the book-a-demo page (BookDemo.jsx).
     footerPrivacy: 'Privacy Policy',
     hero: {
       // The headline is `lead` plus one of `phrases`, which take turns.
@@ -519,11 +541,32 @@ export const PLATFORM_COPY = {
     caseStudyLabel: 'Caso de éxito',
     carouselPause: 'Pausar los logos de clientes',
     carouselPlay: 'Reproducir los logos de clientes',
-    navLinksLabel: 'Secciones',
-    navLinks: [
-      { href: '#modules', label: 'Plataforma' },
-      { href: '#how', label: 'Cómo funciona' },
-    ],
+    menu: {
+      label: 'Principal',
+      footerLabel: 'Sitio',
+      social: 'Redes sociales',
+      open: 'Abrir el menú',
+      close: 'Cerrar el menú',
+      about: 'Nosotros',
+      company: 'Empresa',
+      aboutUs: 'Quiénes somos',
+      privacyGroup: 'Privacidad',
+      privacy: 'Aviso de privacidad',
+      platform: 'Plataforma',
+      platformBlurb: 'Conoce cómo funciona nuestro software en toda tu operación',
+      platformGroup: 'Plataforma',
+      overview: 'Resumen',
+      agents: 'Agentes',
+      integrations: 'Integraciones',
+      erp: 'Conexión con tu ERP',
+      modulesGroup: 'Módulos',
+      customers: 'Clientes',
+      customerStories: 'Historias de clientes',
+      caseStudies: 'Casos de éxito',
+      partners: 'Socios',
+      partnersGroup: 'Programa',
+      becomePartner: 'Conviértete en socio',
+    },
     footerLine: '© 2026 anytrail.ai, software de IA para distribuidores mayoristas',
     footerPrivacy: 'Política de privacidad',
     hero: {

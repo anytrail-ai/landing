@@ -2796,3 +2796,67 @@
     padding: 20px;
   }
 }
+
+/* ---- trusted by (TrustedBy.jsx) ---- */
+
+/* The hero ends flush with the bottom of the app mockup and leaves the gap
+   to the band below, so this row brings its own space above. Below it the
+   band's 120px would leave the logos stranded nearer the hero than the
+   content they introduce, so the band gives some of that back. */
+.trusted {
+  background: var(--page-bg);
+  padding: 80px var(--space-6) 0;
+}
+
+.trusted + .band {
+  padding-top: 96px;
+}
+
+.trusted__inner {
+  max-width: var(--band-max);
+  margin: 0 auto;
+}
+
+.trusted__label {
+  margin: 0 0 var(--space-8);
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.trusted__logos {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-8);
+  align-items: center;
+}
+
+.trusted__logos li {
+  height: 38px;
+}
+
+@media (max-width: 900px) {
+  .trusted {
+    padding: 56px var(--space-4) 0;
+  }
+
+  .trusted + .band {
+    padding-top: 64px;
+  }
+
+  .trusted__logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .trusted__logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}

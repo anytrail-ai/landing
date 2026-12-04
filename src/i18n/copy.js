@@ -1,6 +1,7 @@
 import { CRM_COPY } from './copyCrm.js'
 import { PLATFORM_COPY } from './copyPlatform.js'
 import { INTEGRATIONS_COPY } from './copyIntegrations.js'
+import { BOOK_DEMO_COPY } from './copyBookDemo.js'
 
 // All landing-page copy in both languages. One object per section.
 // The top-level section blocks are the AR (customer AP portal) product; the
@@ -2010,7 +2011,12 @@ export const ROUTES = {
     // AR product booking and thanks keep their original URLs: confirmation
     // emails and ads already point at them.
     thanks: '/thanks',
-    demo: '/demo',
+    // The WhatsApp handoff demo. It lived at /demo until the book-a-demo
+    // page took that URL; the CRM footer and thank-you page link here.
+    demo: '/whatsapp-demo',
+    // The single-screen book-a-demo page (pitch left, booking card right),
+    // where the platform home's "Book a call" buttons lead.
+    bookDemo: '/demo',
     schedule: '/schedule',
     speedToLead: '/speed-to-lead',
     manufacturingCrm: '/manufacturing-crm',
@@ -2035,7 +2041,8 @@ export const ROUTES = {
     crmSchedule: '/es/crm/agenda',
     crmThanks: '/es/crm/gracias',
     thanks: '/es/gracias',
-    demo: '/es/demo',
+    demo: '/es/demo-whatsapp',
+    bookDemo: '/es/demo',
     schedule: '/es/agenda',
     // Spanish slugs are built on the terms a Spanish-speaking industrial buyer
     // actually types, not on translations of the English idiom. "Speed to
@@ -2079,7 +2086,7 @@ export const CLUSTER_PAGES = ['speedToLead', 'manufacturingCrm', 'rfqAutomation'
 // linked from every page (noindex, follow). privacyCopilot exists for the
 // Chrome Web Store listing; nothing on the site links to it, so listing it in
 // the sitemap made it an orphan.
-export const NOINDEX_PAGES = ['thanks', 'crmThanks', 'demo', 'schedule', 'crmSchedule', 'privacyCopilot', 'inboundDemo', 'quoteDemo', 'supplierPrice', 'siniestrosDemo', 'celdasDemo', 'grubpakDemo', 'whatsappGuide', 'metaGuide']
+export const NOINDEX_PAGES = ['thanks', 'crmThanks', 'demo', 'bookDemo', 'schedule', 'crmSchedule', 'privacyCopilot', 'inboundDemo', 'quoteDemo', 'supplierPrice', 'siniestrosDemo', 'celdasDemo', 'grubpakDemo', 'whatsappGuide', 'metaGuide']
 
 // Which product each page belongs to. Pages listed under crm read the CRM
 // copy and send their CTAs to the CRM booking page; every other page (except
@@ -2092,7 +2099,7 @@ const CRM_PAGES = [
 ]
 
 // Pages of the platform as a whole, not of one product.
-const PLATFORM_PAGES = ['home', 'integrations']
+const PLATFORM_PAGES = ['home', 'integrations', 'bookDemo']
 
 export function productFor(page) {
   if (PLATFORM_PAGES.includes(page)) return null
@@ -2105,11 +2112,14 @@ export const PRODUCT_PAGES = {
   crm: { home: 'crmHome', schedule: 'crmSchedule', thanks: 'crmThanks' },
 }
 
-// Route of a product's home/schedule/thanks page. The platform home has no
-// product of its own; its "book a call" goes to the CRM booking page, the
-// product that is live today.
+// Route of a product's home/schedule/thanks page. The platform pages have no
+// product of their own: their "book a call" goes to the book-a-demo page,
+// and a booking made there lands on the CRM thank-you page, the product that
+// is live today.
 export function productRoute(lang, page, kind) {
-  return ROUTES[lang][PRODUCT_PAGES[productFor(page) ?? 'crm'][kind]]
+  const product = productFor(page)
+  if (!product && kind === 'schedule') return ROUTES[lang].bookDemo
+  return ROUTES[lang][PRODUCT_PAGES[product ?? 'crm'][kind]]
 }
 
 // The copy a page renders: the base COPY, with the CRM blocks laid over it
@@ -2119,7 +2129,7 @@ export function copyFor(lang, page) {
   const base = productFor(page) === 'crm'
     ? { ...COPY[lang], ...CRM_COPY[lang] }
     : COPY[lang]
-  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang] }
+  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang], bookDemo: BOOK_DEMO_COPY[lang] }
 }
 
 // <head> metadata for a page. Product homes use the top-level meta block;

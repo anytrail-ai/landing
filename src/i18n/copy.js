@@ -2,6 +2,7 @@ import { CRM_COPY } from './copyCrm.js'
 import { PLATFORM_COPY } from './copyPlatform.js'
 import { INTEGRATIONS_COPY } from './copyIntegrations.js'
 import { BOOK_DEMO_COPY } from './copyBookDemo.js'
+import { CASE_STUDY_COPY } from './copyCaseStudies.js'
 
 // All landing-page copy in both languages. One object per section.
 // The top-level section blocks are the AR (customer AP portal) product; the
@@ -2017,6 +2018,11 @@ export const ROUTES = {
     // The single-screen book-a-demo page (pitch left, booking card right),
     // where the platform home's "Book a call" buttons lead.
     bookDemo: '/demo',
+    // Customer case studies, linked from the "Case study" label under a
+    // customer's logo (CustomerLogos.jsx).
+    caseHidrorey: '/case-studies/hidrorey',
+    caseGrubpak: '/case-studies/grubpak',
+    caseIppsa: '/case-studies/ippsa',
     schedule: '/schedule',
     speedToLead: '/speed-to-lead',
     manufacturingCrm: '/manufacturing-crm',
@@ -2043,6 +2049,9 @@ export const ROUTES = {
     thanks: '/es/gracias',
     demo: '/es/demo-whatsapp',
     bookDemo: '/es/demo',
+    caseHidrorey: '/es/casos-de-exito/hidrorey',
+    caseGrubpak: '/es/casos-de-exito/grubpak',
+    caseIppsa: '/es/casos-de-exito/ippsa',
     schedule: '/es/agenda',
     // Spanish slugs are built on the terms a Spanish-speaking industrial buyer
     // actually types, not on translations of the English idiom. "Speed to
@@ -2099,7 +2108,7 @@ const CRM_PAGES = [
 ]
 
 // Pages of the platform as a whole, not of one product.
-const PLATFORM_PAGES = ['home', 'integrations', 'bookDemo']
+const PLATFORM_PAGES = ['home', 'integrations', 'bookDemo', 'caseHidrorey', 'caseGrubpak', 'caseIppsa']
 
 export function productFor(page) {
   if (PLATFORM_PAGES.includes(page)) return null
@@ -2129,7 +2138,7 @@ export function copyFor(lang, page) {
   const base = productFor(page) === 'crm'
     ? { ...COPY[lang], ...CRM_COPY[lang] }
     : COPY[lang]
-  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang], bookDemo: BOOK_DEMO_COPY[lang] }
+  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang], bookDemo: BOOK_DEMO_COPY[lang], ...CASE_STUDY_COPY[lang] }
 }
 
 // <head> metadata for a page. Product homes use the top-level meta block;

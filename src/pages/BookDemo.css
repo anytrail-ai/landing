@@ -173,13 +173,22 @@
   color: var(--text-faint);
 }
 
+/* A still three-by-three grid: a moving row beside the form would pull the
+   eye off it. Narrow tiles, so the logo under a badge drops further than in
+   the home row, where the badge takes less of the tile's top edge. */
 .bookdemo__logos {
+  --tile-h: 76px;
+  --logo-h: 24px;
+  --badge-clear: 22px;
   margin-bottom: var(--space-8);
   max-width: 460px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4) var(--space-6);
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.bookdemo__logos .customer-logos__tile {
+  padding: 0 var(--space-3);
 }
 
 .bookdemo__proof {

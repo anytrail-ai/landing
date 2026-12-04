@@ -10,7 +10,7 @@ function TrustedBy() {
     <section className="trusted" aria-label={copy.platform.trustedLabel}>
       <div className="trusted__inner">
         <p className="trusted__label">{copy.platform.trustedLabel}</p>
-        <CustomerLogos className="trusted__logos" />
+        <CustomerLogos className="trusted__logos" location="home" />
       </div>
     </section>
   )

@@ -75,22 +75,76 @@
   text-decoration: underline;
 }
 
-.footer__privacy {
+.footer__social {
   margin-top: var(--space-4);
-  align-self: flex-start;
-  font-family: var(--sans);
-  font-size: 13px;
-  line-height: 18px;
+  margin-left: -8px;
+  display: flex;
+  align-items: center;
+}
+
+.footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
   color: var(--text-faint);
-  text-decoration: none;
+  transition: color 0.2s ease-out;
 }
 
-.footer__privacy:hover {
+.footer__social a:hover {
   color: var(--text-strong);
-  text-decoration: underline;
 }
 
-/* The platform home's footer: one line across the page's own width. */
+.footer__social a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* The header's menus as columns, above the sign-off. */
+.footer__menus {
+  max-width: var(--content-max);
+  margin: 0 auto var(--space-8);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-6);
+}
+
+.footer--line .footer__menus {
+  max-width: var(--band-max);
+}
+
+.footer__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.footer__menu-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--text-strong);
+}
+
+.footer__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .footer__menus {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The platform pages' footer: one line across the page's own width. */
 .footer--line {
   padding: 32px 24px;
 }
@@ -104,8 +158,26 @@
   gap: 8px 24px;
 }
 
-.footer--line .footer__privacy {
-  margin-top: 0;
+/* The navbar's lockup, one size down, ahead of the sign-off line. */
+.footer__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__mark {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+.footer__brand .footer__tagline {
+  margin-left: 8px;
+}
+
+.footer--line .footer__social {
+  margin: 0 -8px 0 0;
 }
 
 @media (max-width: 820px) {

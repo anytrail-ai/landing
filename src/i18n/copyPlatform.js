@@ -464,6 +464,12 @@ export const PLATFORM_COPY = {
         },
       ],
     },
+    // The last call to action on the page (FinalCta.jsx).
+    finalCta: {
+      title: 'See how Anytrail can help you grow your distribution business',
+      body: 'Tell us more about how you currently run your business and where your team is missing opportunities.',
+      cta: 'Book a call',
+    },
     rollout: {
       label: 'ERP and rollout',
       title: 'Keep your ERP. We do the connecting.',
@@ -922,6 +928,11 @@ export const PLATFORM_COPY = {
           a: 'Las cifras de arriba: los clientes de Anytrail ganan 18% más cotizaciones, cobran sus facturas 30% más rápido y obtienen un retorno de 10x sobre su inversión.',
         },
       ],
+    },
+    finalCta: {
+      title: 'Descubre cómo Anytrail puede ayudarte a hacer crecer tu negocio de distribución',
+      body: 'Cuéntanos cómo llevas tu negocio hoy y dónde tu equipo está perdiendo oportunidades.',
+      cta: 'Agenda una llamada',
     },
     rollout: {
       label: 'ERP e implementación',

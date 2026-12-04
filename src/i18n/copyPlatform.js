@@ -12,6 +12,8 @@ export const PLATFORM_COPY = {
       ogLocale: 'en_US',
     },
     navCta: 'Book a call',
+    // Label of the customer logo row under the hero.
+    trustedLabel: 'Trusted by distributors like',
     // Section links for the navbar variants that carry them. `href` is the id
     // of a section on the home page.
     navLinksLabel: 'Sections',
@@ -466,6 +468,7 @@ export const PLATFORM_COPY = {
       ogLocale: 'es_ES',
     },
     navCta: 'Agenda una llamada',
+    trustedLabel: 'Confían en nosotros distribuidores como',
     navLinksLabel: 'Secciones',
     navLinks: [
       { href: '#modules', label: 'Plataforma' },

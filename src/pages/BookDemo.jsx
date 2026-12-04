@@ -5,6 +5,7 @@ import { track } from '../analytics'
 import { LANGS, LANG_PATH, ROUTES, productRoute } from '../i18n/copy'
 import { bookSlot, openSlots } from './scheduleApi'
 import SlotPicker from './SlotPicker'
+import CustomerLogos from '../components/CustomerLogos'
 import { zoneLabel, localDateKey, subscribeNever, getServerZone } from './scheduleFormat'
 // For the day and time chips SlotPicker renders (.schedule-day and friends).
 import './Schedule.css'
@@ -18,21 +19,6 @@ import './BookDemo.css'
 //
 // The page brings its own slim header and footer (see FULLSCREEN_PAGES in
 // App.jsx): there is nowhere to go from here but the form or back home.
-
-// The "Trusted by" row. Files are trimmed, flattened onto white and capped at
-// 120px tall from the originals in src/assets/customers (tenant logos from
-// the CRM, plus three taken from the companies' own sites); the CSS blends
-// the white away and greys them so eight different brands read as one row.
-const CUSTOMERS = [
-  { name: 'Hidrorey Industrial', file: 'hidrorey-industrial' },
-  { name: 'Allied Printing', file: 'allied-printing' },
-  { name: 'Grubpak', file: 'grubpak' },
-  { name: 'IPPSA', file: 'ippsa' },
-  { name: 'MPM Soluciones de Limpieza', file: 'mpm' },
-  { name: 'Industrium', file: 'industrium' },
-  { name: 'Maillard', file: 'maillard' },
-  { name: 'Ziga Pro Tools', file: 'ziga-pro-tools' },
-]
 
 function buildNote(c, interests, size) {
   const lines = []
@@ -197,13 +183,7 @@ function BookDemo() {
             </ul>
 
             <p className="bookdemo__label">{c.trustedLabel}</p>
-            <ul className="bookdemo__logos">
-              {CUSTOMERS.map((cu) => (
-                <li key={cu.file}>
-                  <img src={`/customers/${cu.file}.webp`} alt={cu.name} loading="lazy" />
-                </li>
-              ))}
-            </ul>
+            <CustomerLogos className="bookdemo__logos" />
 
             <figure className="bookdemo__proof">
               <blockquote>“{c.quote.text}”</blockquote>

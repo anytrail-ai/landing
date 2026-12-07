@@ -9,7 +9,7 @@ import { useLanguage } from '../i18n/useLanguage'
 import { ROUTES } from '../i18n/copy'
 import { CASE_STUDY_PAGES } from '../i18n/copyCaseStudies'
 
-// The short platform pages the header links to: about us, agents, partners
+// The short platform pages the header links to: agents, partners
 // and the case study index. One layout, borrowed from the integrations page;
 // copyInfoPages.js holds each page's text and describes its shape.
 function InfoPage({ copyKey }) {

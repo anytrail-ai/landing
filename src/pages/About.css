@@ -1,0 +1,497 @@
+/* The about page (pages/About.jsx). It borrows the hero, bands, cards and
+   links of the platform and integrations pages; this is what is its own. */
+
+/* text on the left, the demo video on the right */
+.about-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.about-hero__video {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+/* the video keeps its own shape, so nothing of the screen is cropped */
+.about-hero__video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* no video yet: the frame, a play mark and a flag saying so */
+.about-hero__empty {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.about-hero__play {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ink-band);
+  color: #fefdf6;
+}
+
+/* marks something still to be supplied */
+.about__draft {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fde68a;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #713f12;
+}
+
+/* ---- platform: module tabs across, the shared layer, the selected one ---- */
+
+.about-plat {
+  --plat-gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface-muted);
+}
+
+.about-plat__tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--plat-gap);
+}
+
+.about-plat__tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text-strong);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+/* the stem that joins a module to the layer under it */
+.about-plat__tab::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 15px;
+  background: var(--border);
+}
+
+.about-plat__tab:hover {
+  background: var(--page-bg);
+}
+
+.about-plat__tab.is-active {
+  border-color: var(--ink-band);
+  background: var(--ink-band);
+  color: #fefdf6;
+}
+
+.about-plat__tab.is-active::after {
+  width: 2px;
+  background: var(--ink-band);
+}
+
+.about-plat__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.about-plat__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.about-plat__early {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.about-plat__layer {
+  margin: 0 0 var(--plat-gap);
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--ink-band);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #fefdf6;
+}
+
+.about-plat__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+  align-items: center;
+  padding: 12px 12px 12px 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.about-plat__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.about-plat__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.about-plat__text h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+  text-wrap: balance;
+}
+
+.about-plat__text > p:not(.about-plat__name) {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-plat__tab {
+    transition: none;
+  }
+}
+
+/* ---- story: photo beside the founder's letter, then the timeline ---- */
+
+.about-story__split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.about-story__photo {
+  margin: 0;
+}
+
+.about-story__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+.about-story__letter {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-story__letter .band__title {
+  margin-bottom: 12px;
+}
+
+.about-story__letter p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.about-story__sign {
+  display: grid;
+  gap: 2px;
+  padding-top: 12px;
+  font-size: 14px !important;
+}
+
+.about-story__sign strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+
+.about-story__timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-story__timeline li {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.about-story__when {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.about-story__timeline h3,
+.about-team__people h3 {
+  margin: 10px 0 6px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+
+.about-story__timeline p,
+.about-team__people p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---- leadership: the heading on the left, the two founders large on the
+   right. Two people fill a row of two; a grid of small faces would not. ---- */
+
+.about-team {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.about-team__head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-team__head .band__title {
+  max-width: 12ch;
+}
+
+.about-team__people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-team__people img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+/* ---- customers: the quote, the logo row, the link to the case studies ---- */
+
+.about-customers .band__inner {
+  gap: 40px;
+}
+
+.about-customers .mods__link {
+  align-self: flex-start;
+}
+
+/* ---- backers: a label and the marks, as quiet as the logo row ---- */
+
+.about-backers {
+  background: var(--page-bg);
+  padding: 0 var(--space-6) 88px;
+}
+
+.about-backers__inner {
+  max-width: var(--band-max);
+  margin: 0 auto;
+  padding-top: 56px;
+  border-top: 1px solid var(--border);
+}
+
+.about-backers ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 56px;
+}
+
+.about-backers a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+/* the file is drawn in near-white for a dark page; make it ink */
+.about-backers img {
+  width: 36px;
+  height: 36px;
+  filter: brightness(0);
+}
+
+.about-backers a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 820px) {
+  .about-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .about-story__split,
+  .about-story__timeline,
+  .about-plat__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-plat {
+    padding: 12px;
+  }
+
+  .about-plat__panel {
+    padding: 20px 12px 12px;
+  }
+
+  .about-plat__tab {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .about-story__photo {
+    max-width: 320px;
+  }
+
+  .about-story__split {
+    gap: 32px;
+  }
+
+  .about-team {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .about-team__people {
+    gap: 16px;
+  }
+}
+
+/* ---- rhythm ----
+   This page has more, shorter sections than the home page, so its bands sit
+   closer together than the 120px the band gives itself. */
+.about-hero ~ .band {
+  padding-bottom: 88px;
+}
+
+.about-hero + .band {
+  padding-top: 96px;
+}
+
+.about-hero ~ .band--paper + .band--paper .band__inner {
+  padding-top: 88px;
+  gap: 48px;
+}
+
+/* the story has a label but no band title: the letter's own heading follows */
+.about-story .band__inner {
+  gap: 32px;
+}
+
+.about-story__timeline {
+  margin-top: 32px;
+}
+
+.about-hero ~ .band.about-customers {
+  padding-bottom: 72px;
+}
+
+@media (max-width: 820px) {
+  .about-hero ~ .band {
+    padding-bottom: 64px;
+  }
+
+  .about-hero + .band {
+    padding-top: 64px;
+  }
+
+  .about-hero ~ .band--paper + .band--paper .band__inner {
+    padding-top: 64px;
+    gap: 32px;
+  }
+
+  .about-backers {
+    padding-bottom: 72px;
+  }
+}

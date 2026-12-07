@@ -4,6 +4,7 @@ import { INTEGRATIONS_COPY } from './copyIntegrations.js'
 import { BOOK_DEMO_COPY } from './copyBookDemo.js'
 import { CASE_STUDY_COPY } from './copyCaseStudies.js'
 import { INFO_COPY, INFO_PAGES } from './copyInfoPages.js'
+import { ABOUT_COPY } from './copyAbout.js'
 
 // All landing-page copy in both languages. One object per section.
 // The top-level section blocks are the AR (customer AP portal) product; the
@@ -2118,7 +2119,7 @@ const CRM_PAGES = [
 ]
 
 // Pages of the platform as a whole, not of one product.
-const PLATFORM_PAGES = ['home', 'integrations', 'bookDemo', 'caseHidrorey', 'caseGrubpak', 'caseIppsa', ...INFO_PAGES]
+const PLATFORM_PAGES = ['home', 'integrations', 'bookDemo', 'caseHidrorey', 'caseGrubpak', 'caseIppsa', ...INFO_PAGES, 'about']
 
 export function productFor(page) {
   if (PLATFORM_PAGES.includes(page)) return null
@@ -2148,7 +2149,7 @@ export function copyFor(lang, page) {
   const base = productFor(page) === 'crm'
     ? { ...COPY[lang], ...CRM_COPY[lang] }
     : COPY[lang]
-  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang], bookDemo: BOOK_DEMO_COPY[lang], ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang] }
+  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang], bookDemo: BOOK_DEMO_COPY[lang], ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang], ...ABOUT_COPY[lang] }
 }
 
 // <head> metadata for a page. Product homes use the top-level meta block;

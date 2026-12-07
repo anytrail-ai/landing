@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Platform from './pages/Platform'
 import Overview from './pages/Overview'
 import Integrations from './pages/Integrations'
+import Erp from './pages/Erp'
 import Thanks from './pages/Thanks'
 import Demo from './pages/Demo'
 import BookDemo from './pages/BookDemo'
@@ -29,6 +30,7 @@ const PAGES = {
   home: Platform,
   overview: Overview,
   integrations: Integrations,
+  erp: Erp,
   arHome: Home,
   crmHome: Home,
   crmSchedule: Schedule,

@@ -5,6 +5,7 @@ import { BOOK_DEMO_COPY } from './copyBookDemo.js'
 import { CASE_STUDY_COPY } from './copyCaseStudies.js'
 import { INFO_COPY, INFO_PAGES } from './copyInfoPages.js'
 import { ABOUT_COPY } from './copyAbout.js'
+import { OVERVIEW_COPY } from './copyOverview.js'
 
 // All landing-page copy in both languages. One object per section.
 // The top-level section blocks are the AR (customer AP portal) product; the
@@ -2006,6 +2007,8 @@ export const ROUTES = {
     // Platform home. Each product behind it has its own home, booking page
     // and thank-you page so a CTA never sends a visitor into the other funnel.
     home: '/',
+    // The platform overview, where the header's Platform › Overview leads.
+    overview: '/platform',
     integrations: '/integrations',
     arHome: '/ar',
     crmHome: '/crm',
@@ -2048,6 +2051,7 @@ export const ROUTES = {
   },
   es: {
     home: '/es',
+    overview: '/es/plataforma',
     integrations: '/es/integraciones',
     arHome: '/es/ar',
     crmHome: '/es/crm',
@@ -2119,7 +2123,7 @@ const CRM_PAGES = [
 ]
 
 // Pages of the platform as a whole, not of one product.
-const PLATFORM_PAGES = ['home', 'integrations', 'bookDemo', 'caseHidrorey', 'caseGrubpak', 'caseIppsa', ...INFO_PAGES, 'about']
+const PLATFORM_PAGES = ['home', 'overview', 'integrations', 'bookDemo', 'caseHidrorey', 'caseGrubpak', 'caseIppsa', ...INFO_PAGES, 'about']
 
 export function productFor(page) {
   if (PLATFORM_PAGES.includes(page)) return null
@@ -2149,7 +2153,7 @@ export function copyFor(lang, page) {
   const base = productFor(page) === 'crm'
     ? { ...COPY[lang], ...CRM_COPY[lang] }
     : COPY[lang]
-  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang], bookDemo: BOOK_DEMO_COPY[lang], ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang], ...ABOUT_COPY[lang] }
+  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang], bookDemo: BOOK_DEMO_COPY[lang], ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang], ...ABOUT_COPY[lang], ...OVERVIEW_COPY[lang] }
 }
 
 // <head> metadata for a page. Product homes use the top-level meta block;

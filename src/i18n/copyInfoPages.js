@@ -1,5 +1,5 @@
 // Copy for the short platform pages that share one layout (pages/InfoPage.jsx):
-// about us, agents, partners and the case study index.
+// agents, partners and the case study index. (About us has its own page.)
 //
 // Every page has the same shape: `meta`, `hero` (label, title, body, cta),
 // `list` (label, title, `cards`) and optionally `points` (the dark band:
@@ -11,64 +11,6 @@
 // figures, terms or history that have not been agreed.
 export const INFO_COPY = {
   en: {
-    about: {
-      meta: {
-        title: 'About us | Anytrail',
-        description:
-          'Anytrail builds AI software for wholesale distributors and industrial suppliers: one platform on top of the ERP, with agents doing the routine work in sales, operations and finance.',
-        ogLocale: 'en_US',
-      },
-      hero: {
-        label: 'About us',
-        title: 'We build software for the companies that keep everything else supplied',
-        body: 'Anytrail is one platform on top of a distributor’s ERP. It brings customers, products, prices, orders and invoices into one record, and puts AI agents to work on the routine jobs around it.',
-        cta: 'Book a call',
-      },
-      list: {
-        label: 'Who we are',
-        title: 'A small team that does the work itself',
-        cards: [
-          {
-            name: 'Who we build for',
-            body: 'Wholesale distributors and industrial suppliers: businesses with a long catalog, technical buyers, and an ERP that already runs the company.',
-          },
-          {
-            name: 'What we build',
-            body: 'CRM, sourcing, inventory and accounts receivable on one record, with an agent for each routine job. Start with one module and add the rest when you need them.',
-            page: 'home',
-            link: 'See the platform',
-          },
-          {
-            name: 'How we work',
-            body: 'We do the implementation ourselves: the connections, the data load and the rollout. You work with the same people from the first call to the day your team is using it.',
-            page: 'caseStudies',
-            link: 'Read the case studies',
-          },
-        ],
-      },
-      points: {
-        label: 'What we hold to',
-        title: 'Three things we do not bend on',
-        body: 'They shape what we build and how we roll it out.',
-        items: [
-          {
-            title: 'Your ERP stays',
-            body: 'Nothing is migrated. Anytrail reads from the systems you run and writes back to them along the paths you approve.',
-          },
-          {
-            title: 'People decide',
-            body: 'For each agent you choose what goes out on its own and what waits for a person, and you can change it whenever you like.',
-          },
-          {
-            title: 'Your data is yours',
-            body: 'We say plainly what we collect, where it is stored and how to have it deleted.',
-            page: 'privacy',
-            link: 'Read the privacy policy',
-          },
-        ],
-      },
-    },
-
     agents: {
       meta: {
         title: 'AI agents for distributors | Anytrail',
@@ -208,64 +150,6 @@ export const INFO_COPY = {
   },
 
   es: {
-    about: {
-      meta: {
-        title: 'Nosotros | Anytrail',
-        description:
-          'Anytrail desarrolla software de IA para distribuidores mayoristas y proveedores industriales: una sola plataforma sobre el ERP, con agentes que hacen el trabajo rutinario de ventas, operaciones y finanzas.',
-        ogLocale: 'es_ES',
-      },
-      hero: {
-        label: 'Nosotros',
-        title: 'Hacemos software para las empresas que abastecen a todas las demás',
-        body: 'Anytrail es una sola plataforma sobre el ERP del distribuidor. Reúne clientes, productos, precios, pedidos y facturas en un solo registro, y pone agentes de IA a hacer el trabajo rutinario a su alrededor.',
-        cta: 'Agenda una llamada',
-      },
-      list: {
-        label: 'Quiénes somos',
-        title: 'Un equipo pequeño que hace el trabajo directamente',
-        cards: [
-          {
-            name: 'Para quién trabajamos',
-            body: 'Distribuidores mayoristas y proveedores industriales: empresas con un catálogo amplio, compradores técnicos y un ERP que ya lleva la operación.',
-          },
-          {
-            name: 'Qué hacemos',
-            body: 'CRM, abastecimiento, inventario y cuentas por cobrar sobre un solo registro, con un agente para cada tarea rutinaria. Empieza con un módulo y agrega los demás cuando los necesites.',
-            page: 'home',
-            link: 'Conoce la plataforma',
-          },
-          {
-            name: 'Cómo trabajamos',
-            body: 'La implementación la hacemos nosotros: las conexiones, la carga de datos y la puesta en marcha. Trabajas con las mismas personas desde la primera llamada hasta el día en que tu equipo ya lo usa.',
-            page: 'caseStudies',
-            link: 'Lee los casos de éxito',
-          },
-        ],
-      },
-      points: {
-        label: 'Lo que sostenemos',
-        title: 'Tres cosas en las que no cedemos',
-        body: 'Definen lo que construimos y cómo lo ponemos en marcha.',
-        items: [
-          {
-            title: 'Tu ERP se queda',
-            body: 'No se migra nada. Anytrail lee de los sistemas que ya usas y escribe en ellos solo por las rutas que apruebas.',
-          },
-          {
-            title: 'Las personas deciden',
-            body: 'Para cada agente eliges qué sale por su cuenta y qué espera a una persona, y puedes cambiarlo cuando quieras.',
-          },
-          {
-            title: 'Tus datos son tuyos',
-            body: 'Decimos con claridad qué recopilamos, dónde se guarda y cómo pedir que se borre.',
-            page: 'privacy',
-            link: 'Lee el aviso de privacidad',
-          },
-        ],
-      },
-    },
-
     agents: {
       meta: {
         title: 'Agentes de IA para distribuidores | Anytrail',
@@ -405,4 +289,4 @@ export const INFO_COPY = {
   },
 }
 
-export const INFO_PAGES = ['about', 'agents', 'partners', 'caseStudies']
+export const INFO_PAGES = ['agents', 'partners', 'caseStudies']

@@ -18,6 +18,7 @@ import WhatsappGuide from './pages/WhatsappGuide'
 import ClusterPage from './components/ClusterPage'
 import CaseStudy from './pages/CaseStudy'
 import InfoPage from './pages/InfoPage'
+import About from './pages/About'
 import { LanguageProvider } from './i18n/LanguageContext'
 import './App.css'
 
@@ -52,7 +53,7 @@ const PAGES = {
   caseHidrorey: () => <CaseStudy copyKey="caseHidrorey" />,
   caseGrubpak: () => <CaseStudy copyKey="caseGrubpak" />,
   caseIppsa: () => <CaseStudy copyKey="caseIppsa" />,
-  about: () => <InfoPage copyKey="about" />,
+  about: About,
   agents: () => <InfoPage copyKey="agents" />,
   partners: () => <InfoPage copyKey="partners" />,
   caseStudies: () => <InfoPage copyKey="caseStudies" />,

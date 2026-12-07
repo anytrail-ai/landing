@@ -3138,7 +3138,9 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--space-16);
-  align-items: end;
+  /* centred, so a short title does not sink to the bottom of the strip
+     and leave more room above it than below */
+  align-items: center;
 }
 
 .finalcta__title {

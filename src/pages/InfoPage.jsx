@@ -3,11 +3,11 @@ import '../components/Hero.css'
 import '../components/platform/platform.css'
 import '../components/platform/integrations.css'
 import Band from '../components/Band'
+import CaseStudyCards from '../components/CaseStudyCards'
 import CtaLink from '../components/CtaLink'
 import { useReveal } from '../hooks/useReveal'
 import { useLanguage } from '../i18n/useLanguage'
 import { ROUTES } from '../i18n/copy'
-import { CASE_STUDY_PAGES } from '../i18n/copyCaseStudies'
 
 // The short platform pages the header links to: agents, partners
 // and the case study index. One layout, borrowed from the integrations page;
@@ -25,14 +25,6 @@ function InfoPage({ copyKey }) {
       </a>
     )
 
-  const cards = c.list.caseStudies
-    ? CASE_STUDY_PAGES.map((page) => ({
-        name: copy[page].name,
-        body: copy[page].h1,
-        page,
-        link: c.list.link,
-      }))
-    : c.list.cards
 
   return (
     <>
@@ -51,15 +43,20 @@ function InfoPage({ copyKey }) {
       </section>
 
       <Band label={c.list.label} title={c.list.title} className="intg">
-        <ul className="intg__grid">
-          {cards.map((card) => (
-            <li key={card.name} className="intg__card" data-reveal>
-              <h3>{card.name}</h3>
-              <p>{card.body}</p>
-              {more(card)}
-            </li>
-          ))}
-        </ul>
+        {/* The case study index lists the studies themselves, logo and all. */}
+        {c.list.caseStudies ? (
+          <CaseStudyCards link={c.list.link} />
+        ) : (
+          <ul className="intg__grid">
+            {c.list.cards.map((card) => (
+              <li key={card.name} className="intg__card" data-reveal>
+                <h3>{card.name}</h3>
+                <p>{card.body}</p>
+                {more(card)}
+              </li>
+            ))}
+          </ul>
+        )}
       </Band>
 
       {c.points && (

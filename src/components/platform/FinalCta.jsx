@@ -11,10 +11,11 @@ const REPS = [
 
 // The page's last call to action: a full-width strip with the pitch on the
 // left and, on the right, what the call is for, the button, and the two
-// people who will be on it.
-function FinalCta() {
+// people who will be on it. A page with its own closing words passes them
+// as `copy` (title, body, cta), and its own `location` for the click event.
+function FinalCta({ copy: own, location = 'final' }) {
   const { copy } = useLanguage()
-  const c = copy.platform.finalCta
+  const c = own ?? copy.platform.finalCta
 
   return (
     <section className="finalcta">
@@ -23,7 +24,7 @@ function FinalCta() {
         <div className="finalcta__side">
           <p className="finalcta__body">{c.body}</p>
           <div className="finalcta__actions">
-            <CtaLink className="hero__cta finalcta__cta" location="final">
+            <CtaLink className="hero__cta finalcta__cta" location={location}>
               {c.cta}
               <ArrowRight className="hero__cta-icon" size={18} aria-hidden="true" />
             </CtaLink>

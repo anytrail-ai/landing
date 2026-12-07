@@ -37,7 +37,7 @@ export function buildMenus(lang, copy) {
             link(routes.overview, m.overview),
             link(routes.agents, m.agents),
             link(routes.integrations, m.integrations),
-            link(section('rollout'), m.erp),
+            link(routes.erp, m.erp),
           ],
         },
         {

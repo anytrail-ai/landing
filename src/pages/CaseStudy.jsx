@@ -93,7 +93,15 @@ function CaseStudy({ copyKey }) {
             <ul className="cluster__related-list">
               {others.map((p) => (
                 <li key={p}>
-                  <a href={ROUTES[lang][p]}>{copy[p].h1}</a>
+                  <a href={ROUTES[lang][p]}>
+                    <img
+                      className="casestudy__more-logo"
+                      src={`/customers/${copy[p].logo}.webp`}
+                      alt={copy[p].name}
+                      loading="lazy"
+                    />
+                    {copy[p].h1}
+                  </a>
                 </li>
               ))}
             </ul>

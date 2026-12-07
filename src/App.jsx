@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import Platform from './pages/Platform'
+import Overview from './pages/Overview'
 import Integrations from './pages/Integrations'
 import Thanks from './pages/Thanks'
 import Demo from './pages/Demo'
@@ -26,6 +27,7 @@ import './App.css'
 // they are registered as thunks rather than as separate page modules.
 const PAGES = {
   home: Platform,
+  overview: Overview,
   integrations: Integrations,
   arHome: Home,
   crmHome: Home,

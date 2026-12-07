@@ -34,7 +34,7 @@ export function buildMenus(lang, copy) {
         {
           label: m.platformGroup,
           links: [
-            link(LANG_PATH[lang], m.overview),
+            link(routes.overview, m.overview),
             link(routes.agents, m.agents),
             link(routes.integrations, m.integrations),
             link(section('rollout'), m.erp),

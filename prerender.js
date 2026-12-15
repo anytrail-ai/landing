@@ -3,7 +3,7 @@
 //
 // Runs after `vite build` and `vite build --ssr`. For every route in ROUTES it
 // renders the app to markup, injects per-page <head> metadata, and writes a
-// static page. Also emits sitemap.xml, robots.txt and llms.txt.
+// static page. Also emits sitemap.xml, robots.txt, llms.txt and products.csv.
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -28,6 +28,7 @@ const { render } = await import(
 )
 const { LANGS, ROUTES, NOINDEX_PAGES, CLUSTER_PAGES, metaFor, copyFor } =
   await import('./src/i18n/copy.js')
+const { productFeedCsv } = await import('./src/productFeed.js')
 const esc = (s) =>
   String(s)
     .replace(/&/g, '&amp;')
@@ -222,3 +223,7 @@ ${LANGS.flatMap((l) =>
 `
 await fs.writeFile(path.join(DIST, 'llms.txt'), llms)
 console.log('wrote llms.txt')
+
+// The product feed shopping and ads platforms download. See src/productFeed.js.
+await fs.writeFile(path.join(DIST, 'products.csv'), productFeedCsv(SITE))
+console.log('wrote products.csv')

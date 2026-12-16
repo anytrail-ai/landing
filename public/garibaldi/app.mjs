@@ -205,8 +205,9 @@ function submitCarrierForm() {
 function selectWorkflow(customer) {
   procedureCustomer=customer;procedureStage='trigger';procedureNoteDraft='';workflowDraft=structuredClone(workflows[customer].config);workflowDirty=false;workflowView='flow';workflowRunId=null;workflowInvoiceId=rows.find(row=>row.customer===customer)?.id;
 }
+const workflowOptions=['invoice','delivery','ariba','coupa','email','manager','cfo'];
 function updateWorkflowField(input) {
-  workflowDraft[input.dataset.workflowField]=input.type==='checkbox'?input.checked:input.type==='number'?(input.value===''?NaN:Number(input.value)):input.value;
+  workflowDraft[input.dataset.workflowField]=input.type==='checkbox'?input.checked:input.type==='number'?(input.value===''?NaN:Number(input.value)):workflowOptions.find(option=>option===input.value);
   workflowDirty=true;
   document.querySelector('[data-action="workflow-save"]').disabled=false;
   document.querySelector('.workflow-dirty').hidden=false;
@@ -293,7 +294,7 @@ document.addEventListener('change',event=>{
   if(event.target.id==='workflow-test-invoice')workflowInvoiceId=event.target.value;
   if(event.target.id==='carrier-file' && event.target.files[0]) { const file=event.target.files[0];carrierDraft.file={name:file.name,size:file.size};carrierDraft.sample=false;carrierError='';render(); }
   if(event.target.id==='carrier-delivered') carrierDraft.delivered=event.target.value;
-  if(event.target.id==='currency') {currency=event.target.value;selected=null;render();}
+  if(event.target.id==='currency') {currency=Object.keys(creditSales).find(c=>c===event.target.value)||currency;selected=null;render();}
   if(event.target.id==='document-upload' && event.target.files[0]) {
     const r=current();const file=event.target.files[0];const d=r.docs.find(d=>d.status!=='verified' && d.source!=='carrier');
     if(d){d.name=file.name;d.status='review';addEvent(r,'file_added',file.name);render();notify(t('fileDone'));}

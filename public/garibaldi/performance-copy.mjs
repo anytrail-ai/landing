@@ -1,0 +1,26 @@
+export const performanceCopy = {
+  es: {
+    perfTitle:'Encuentra dónde se detiene el cobro.', perfSub:'Lo que el agente cierra solo, lo que frena el pago y quién paga tarde.',
+    perfAgentTitle:'Facturas completadas por el agente', perfAgentHint:'Pagadas y conciliadas en SAP sin intervención de una persona. 1 oct – 16 dic 2026.',
+    perfOf:'de {total} facturas cerradas', perfRate:'Cerradas sin intervención', perfAmount:'Cobrado y conciliado', perfSubmitted:'Presentadas sin intervención', perfSubmittedOf:'{count} de {total}',
+    perfByMonth:'Facturas cerradas por mes', perfAgent:'Agente', perfAssisted:'Con intervención', perfPartialMonth:'al 16', perfReasons:'Por qué intervino una persona',
+    perfBlockersTitle:'Qué frena el pago a tiempo', perfBlockersHint:'Saldo vencido según su causa actual.',
+    perfDelinquentsTitle:'Clientes con mayor atraso', perfDelinquentsHint:'Por saldo vencido. La causa distingue un problema documental de una falta de pago.',
+    perfCustomer:'Cliente', perfOverdueBalance:'Saldo vencido', perfOldest:'Mayor atraso', perfUsual:'Atraso habitual', perfUsualHint:'Promedio de días de atraso en facturas ya cerradas del periodo', perfWhy:'Causa',
+    perfNoOverdue:'No hay saldo vencido en esta moneda.', perfOneInvoice:'1 factura', perfInvoices:'{count} facturas', perfOneDay:'1 día', perfDays:'{count} días',
+    perfSample:'Las facturas cerradas son datos ficticios de muestra, igual que el resto de la demo.',
+    perfCause_po_mismatch:'OC no coincide', perfCause_documents:'Falta comprobante de entrega', perfCause_submission:'Pendiente de presentar', perfCause_approval:'Aprobación pendiente', perfCause_no_date:'Aprobada sin fecha de pago', perfCause_promise_broken:'Promesa de pago incumplida', perfCause_late_date:'Pago programado después del vencimiento', perfCause_partial:'Pago parcial', perfCause_other:'Otra causa',
+  },
+  en: {
+    perfTitle:'Find where cash slows down.', perfSub:'What the agent closes alone, what holds up payment and who pays late.',
+    perfAgentTitle:'Invoices completed by the agent', perfAgentHint:'Paid and reconciled in SAP with no human intervention. Oct 1 – Dec 16, 2026.',
+    perfOf:'of {total} closed invoices', perfRate:'Closed without intervention', perfAmount:'Collected and reconciled', perfSubmitted:'Submitted without intervention', perfSubmittedOf:'{count} of {total}',
+    perfByMonth:'Closed invoices by month', perfAgent:'Agent', perfAssisted:'With intervention', perfPartialMonth:'to the 16th', perfReasons:'Why a person stepped in',
+    perfBlockersTitle:'What holds up on-time payment', perfBlockersHint:'Past-due balance by its current cause.',
+    perfDelinquentsTitle:'Most overdue customers', perfDelinquentsHint:'By past-due balance. The cause separates a document problem from a missed payment.',
+    perfCustomer:'Customer', perfOverdueBalance:'Past due', perfOldest:'Longest delay', perfUsual:'Usual delay', perfUsualHint:'Average days late on invoices already closed in the period', perfWhy:'Cause',
+    perfNoOverdue:'There is no past-due balance in this currency.', perfOneInvoice:'1 invoice', perfInvoices:'{count} invoices', perfOneDay:'1 day', perfDays:'{count} days',
+    perfSample:'Closed invoices are fictional sample data, like the rest of this demo.',
+    perfCause_po_mismatch:'PO mismatch', perfCause_documents:'Missing proof of delivery', perfCause_submission:'Not yet submitted', perfCause_approval:'Awaiting approval', perfCause_no_date:'Approved without a payment date', perfCause_promise_broken:'Broken payment promise', perfCause_late_date:'Payment scheduled after the due date', perfCause_partial:'Partial payment', perfCause_other:'Other cause',
+  },
+};

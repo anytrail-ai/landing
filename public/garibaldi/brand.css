@@ -1,0 +1,24 @@
+/* Anytrail: tokens from web/src/index.css; typography from web/index.html
+   and web/src/lib/fonts.ts; assets copied from web/public. Light-only theme. */
+:root {
+  color-scheme: light;
+  --background: #fefdf6;
+  --foreground: #111827;
+  --card: #ffffff;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f4ea;
+  --muted-foreground: #6b7280;
+  --border: #e7e2d1;
+  --ring: #2f6f4f;
+  --brand: #2f6f4f;
+  --brand-soft: #e8f0eb;
+  --destructive: #b3261e;
+  --danger-soft: #fbeeea;
+  --warning: #866532;
+  --warning-soft: #f8f2e5;
+  --font-sans: 'Funnel Sans', system-ui, sans-serif;
+  --font-display: 'Funnel Display', system-ui, sans-serif;
+  --font-brand: 'Montserrat', system-ui, sans-serif;
+  --radius: 8px;
+}

@@ -1,4 +1,4 @@
-import { outstanding } from './model.mjs?v=20261217-1';
+import { outstanding } from './model.mjs?v=20261217-2';
 
 // Common AR milestones. Customer-specific approvals and documents sit inside them.
 export const pipelineStages = [

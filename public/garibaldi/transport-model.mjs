@@ -1,4 +1,4 @@
-import { TODAY, createDocumentRequest, submitContribution, reviewContribution, addEvent } from './model.mjs?v=20261217-1';
+import { TODAY, createDocumentRequest, submitContribution, reviewContribution, addEvent } from './model.mjs?v=20261217-2';
 
 // How each freight company returns a signed proof of delivery. One workflow per
 // company; every customer it delivers to shares it. All companies are fictional.
@@ -10,6 +10,8 @@ export const transportSteps=[
   {id:'validate',key:'trValidate',glyph:'check'},
   {id:'attach',key:'trAttach',glyph:'file'},
 ];
+// Always last: a person takes over after the configured number of follow-ups.
+export const escalationStep={id:'exception',key:'trEscalate',glyph:'users'};
 
 const carrierByCustomer={
   'Salmones Bahía Lenga':'Transportes Cordillera Azul',
@@ -27,8 +29,8 @@ export const deliveryRef=row=>row.documentRequest?.deliveryRef||`DN-${row.id.sli
 const defaults={
   trigger:'delivery',tms:true,mailbox:true,portal:false,portalCheckHours:4,
   channel:'email',contactAfterHours:0,reminderHours:24,maxReminders:2,
-  call:true,callAfterHours:24,callFrom:9,callTo:18,maxCalls:3,
-  requestReplacement:true,escalationHours:72,escalateTo:'logistics',
+  call:true,callAfterHours:4,callFrom:9,callTo:18,
+  requestReplacement:true,escalateAfter:5,escalateTo:'logistics',
 };
 const carrier=(contact,phone,email,portalHost,notes,config)=>({contact,phone,email,portalHost,notes,config:{...defaults,...config}});
 const directory=()=>({
@@ -39,14 +41,14 @@ const directory=()=>({
   'Carga Austral Coirón':carrier('Mesa de ayuda','+56 2 5550 0178','clientes@australcoiron.example','portal.australcoiron.example',[
     'Publica el comprobante en su portal entre 24 y 48 horas después de la entrega.',
     'El portal identifica cada entrega por número de guía, no por factura.',
-  ],{portal:true,contactAfterHours:48,callAfterHours:12,escalationHours:96}),
+  ],{portal:true,contactAfterHours:48}),
   'Transportes Punta Arrayán':carrier('Rodrigo Salas','+56 2 5550 0116','operaciones@puntaarrayan.example',null,[
     'No usa portal y rara vez contesta correos. Llamar directamente a operaciones.',
-  ],{channel:'call',callAfterHours:4,maxCalls:4}),
+  ],{channel:'call',escalateAfter:4}),
   'Fletes Sierra Regia':carrier('Patricia Garza','+52 81 5550 0164','trafico@sierraregia.example',null,[
     'El operador envía la foto del comprobante por WhatsApp al terminar la ruta.',
     'Si la foto sale cortada, pedirla de nuevo antes de que el operador salga a otra ruta.',
-  ],{channel:'whatsapp',reminderHours:6,maxReminders:3,callAfterHours:12,escalationHours:48}),
+  ],{channel:'whatsapp',reminderHours:6,escalateAfter:4}),
   'Timberline Crest Freight':carrier('Customer desk','+1 503 555 0127','pod@timberlinecrest.example','track.timberlinecrest.example',[
     'El comprobante aparece en el portal el mismo día de la entrega.',
   ],{portal:true,portalCheckHours:2,contactAfterHours:24}),
@@ -59,13 +61,19 @@ export function initialTransports() {
   return Object.fromEntries(Object.entries(directory()).map(([name,{config,...profile}])=>[name,{profile,enabled:true,version:2,runs:[],config}]));
 }
 
+// A follow-up is any reminder or call after the first message. Calls use what the reminders leave.
+export function followUps(config) {
+  const reminders=config.channel==='call'?0:config.call?config.maxReminders:config.escalateAfter;
+  return {reminders,calls:config.call?Math.max(0,config.escalateAfter-reminders):0};
+}
+
 export function validTransportConfig(config) {
-  const ranges={portalCheckHours:[1,72],contactAfterHours:[0,168],reminderHours:[1,168],maxReminders:[0,10],callAfterHours:[0,168],callFrom:[0,23],callTo:[1,24],maxCalls:[1,10],escalationHours:[1,720]};
+  const ranges={portalCheckHours:[1,72],contactAfterHours:[0,168],reminderHours:[1,168],maxReminders:[0,10],callAfterHours:[0,168],callFrom:[0,23],callTo:[1,24],escalateAfter:[1,15]};
   return Object.entries(ranges).every(([key,[min,max]])=>Number.isInteger(config[key]) && config[key]>=min && config[key]<=max)
     && config.callFrom<config.callTo
     && (config.channel!=='call' || config.call)
-    // Escalation is the last resort: it cannot come before the first contact or call.
-    && config.escalationHours>=config.contactAfterHours+(config.call?config.callAfterHours:0)
+    // The agent calls after the reminders, so the limit must leave room for at least one call.
+    && (!config.call || config.escalateAfter>followUps(config).reminders)
     && ['delivery','invoice'].includes(config.trigger) && ['email','whatsapp','call'].includes(config.channel)
     && ['logistics','manager'].includes(config.escalateTo);
 }
@@ -89,21 +97,22 @@ const arrival={portal:'trEventFromPortal',email:'trEventFromLink',whatsapp:'trEv
 // A deterministic preview of the carrier's rules for one delivery. Nothing is sent or dialed.
 export function previewTransport(row,flow) {
   const {config,profile}=flow,receipt=receiptOf(row),trace=[];
-  const event=(step,key,state='done',params={},at=atHours(0))=>trace.push({step,key,state,params,at});
+  const {reminders,calls}=followUps(config),start=row.transportStart||0;
+  const event=(step,key,state='done',params={},at=atHours(start))=>trace.push({step,key,state,params,at});
   // What happened reads in order, then what comes next.
   const finish=(status,node,attention=false)=>({id:`TR-${row.id}-${flow.runs.length+1}`,invoiceId:row.id,customer:row.customer,at:atHours(0),status,node,attention,trace:trace.sort((a,b)=>a.at.localeCompare(b.at))});
   if(!flow.enabled){event('trigger','trEventPaused','waiting');return finish('paused','trigger');}
   event('trigger',config.trigger==='delivery'?'trEventDelivery':'trEventInvoice','done',{reference:deliveryRef(row),invoice:row.id});
   const missed=(row.transportCalls||[]).length;
-  const missedCalls=()=>{for(let i=0;i<missed;i++)event('call','trEventCallMissed','done',{contact:profile.contact,attempt:i+1,max:config.maxCalls},row.transportCalls[i].at);};
+  const missedCalls=()=>{for(let i=0;i<missed;i++)event('call','trEventCallMissed','done',{contact:profile.contact,attempt:reminders+i+1,max:config.escalateAfter},row.transportCalls[i].at);};
 
   if(receipt.status!=='missing') {
-    const via=routeOf(receipt,config),arrived=atHours(missed?(missed+1)/2:0);
+    const via=routeOf(receipt,config),arrived=atHours(missed?(missed+1)/2:receipt.versions?.length?0:start);
     missedCalls();
     event(via==='portal'?'search':via==='call'?'call':'contact',arrival[via],'done',{portal:profile.portalHost||'',contact:profile.contact},arrived);
     if(!signatureValid(receipt)) {
       event('validate','wfEventSignatureMissing','blocked',{},arrived);
-      if(!config.requestReplacement || (receipt.versions?.length||0)>config.maxReminders) {
+      if(!config.requestReplacement || (receipt.versions?.length||0)>=config.escalateAfter) {
         event('exception','trEventEscalated','done',{role:config.escalateTo},arrived);
         return finish('escalated','validate',true);
       }
@@ -121,19 +130,28 @@ export function previewTransport(row,flow) {
     event('search','trEventPortalEmpty','done',{portal:profile.portalHost||'',reference:deliveryRef(row)});
     event('search','trEventPortalNext','planned',{hours:config.portalCheckHours},atHours(config.portalCheckHours));
   }
-  const first=config.contactAfterHours;
-  if(config.channel!=='call') {
-    event('contact',config.channel==='whatsapp'?'trEventWhatsapp':'trEventLink',first?'planned':'done',{contact:profile.contact,email:profile.email},atHours(first));
-    if(config.maxReminders)event('contact','trEventReminder','planned',{hours:config.reminderHours,attempts:config.maxReminders},atHours(first+config.reminderHours));
+  const first=start+config.contactAfterHours,stateAt=hours=>hours<=0?'done':'planned';
+  if(config.channel!=='call')event('contact',config.channel==='whatsapp'?'trEventWhatsapp':'trEventLink',stateAt(first),{contact:profile.contact,email:profile.email},atHours(first));
+  const reminderAt=number=>first+number*config.reminderHours;
+  for(let number=1;number<=reminders;number++) {
+    const state=stateAt(reminderAt(number));
+    event('contact','trEventReminder',state,{attempt:number,max:config.escalateAfter},atHours(reminderAt(number)));
   }
   missedCalls();
-  if(config.call && missed>=config.maxCalls) {
+  if(config.call && missed>=calls) {
     trace.splice(0,trace.length,...trace.filter(entry=>entry.state!=='planned')); // A person owns it now.
-    event('exception','trEventCallsExhausted','done',{role:config.escalateTo,max:config.maxCalls},row.transportCalls.at(-1).at);
+    event('exception','trEventEscalatedCount','done',{role:config.escalateTo,max:config.escalateAfter},row.transportCalls.at(-1).at);
     return finish('escalated','call',true);
   }
-  if(config.call)event('call',missed?'trEventCallRetry':'trEventCallPlanned','planned',{contact:profile.contact,attempt:missed+1,max:config.maxCalls},callSlot(missed?missed/2+config.callAfterHours:first+config.callAfterHours,config));
-  event('exception','trEventEscalation','planned',{hours:config.escalationHours,role:config.escalateTo},atHours(config.escalationHours));
+  // Each call waits for the previous follow-up, and the hand-off waits for the last one.
+  let last=reminderAt(reminders);
+  if(missed)last=Math.max(last,missed/2);
+  for(let number=missed+1;number<=calls;number++) {
+    const at=callSlot(last+config.callAfterHours,config);
+    event('call','trEventCallPlanned','planned',{contact:profile.contact,attempt:reminders+number,max:config.escalateAfter},at);
+    last=(Date.parse(at)-START)/HOUR;
+  }
+  event('exception','trEventEscalation','planned',{max:config.escalateAfter,role:config.escalateTo},atHours(last+(config.call?config.callAfterHours:config.reminderHours)));
   return finish('chasing','contact');
 }
 
@@ -149,10 +167,10 @@ export function applyTransport(row,transports) {
       row.documentRequest.state='requested';row.issue='document_requested';
       addEvent(row,config.portal?'transport_portal_event':'transport_contact_event',`${name} · ${config.portal?profile.portalHost:profile.phone} · ${deliveryRef(row)}`);
     } else if(receipt.status==='missing' && row.documentRequest?.state==='draft' && config.contactAfterHours===0)createDocumentRequest(row,row.documentRequest.recipient);
-    if(row.documentRequest?.state==='requested')row.documentRequest.due=atHours(config.escalationHours).slice(0,10);
     if(row.documentRequest?.state==='review' && signatureValid(receipt))reviewContribution(row,true);
   }
-  const run=previewTransport(row,flow);
+  const run=previewTransport(row,flow),handOff=run.trace.find(event=>event.key==='trEventEscalation');
+  if(row.documentRequest?.state==='requested' && handOff)row.documentRequest.due=handOff.at.slice(0,10);
   flow.runs.unshift(run);
   row.transport={runId:run.id,status:run.status,attention:run.attention,carrier:name};
   return run;
@@ -171,9 +189,9 @@ export function nextAttempt(row,flow) {
 
 export function missCall(row,flow) {
   const calls=row.transportCalls||=[];
-  if(!pending(row) || !flow.enabled || !flow.config.call || calls.length>=flow.config.maxCalls)return false;
+  if(!pending(row) || !flow.enabled || !flow.config.call || calls.length>=followUps(flow.config).calls)return false;
   calls.push({at:atHours((calls.length+1)/2)}); // Placed now, half an hour apart.
-  addEvent(row,'transport_missed_event',`${flow.profile.contact} · ${flow.profile.phone} · ${calls.length}/${flow.config.maxCalls}`);
+  addEvent(row,'transport_missed_event',`${flow.profile.contact} · ${flow.profile.phone} · ${followUps(flow.config).reminders+calls.length}/${flow.config.escalateAfter}`);
   return true;
 }
 

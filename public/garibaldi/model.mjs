@@ -50,11 +50,20 @@ export function initialInvoices() {
     row('INV-1046', 'Salmones Bahía Lenga', 8800000, '2026-12-10', 'coupa', 'approved', 'partial', {
       payment: 'partial', paidAmount: 3200000, po: 'PO-88214', raw: 'Approved',
     }),
-    row('INV-1067', 'Embalajes Tres Cumbres', 6700000, '2026-12-29', 'email', 'none', 'ready', {
+    row('INV-1067', 'Embalajes Tres Cumbres', 6700000, '2026-12-29', 'email', 'none', 'missing_receipt', {
       delivery: 'not_sent', portalRef: null, po: 'PO-22112',
+      docs: [doc('invoice', 'INV-1067.pdf'), doc('po', 'PO-22112.pdf'),
+        { ...doc('receipt', '', 'missing'), source: 'carrier', owner: 'Carga Austral Coirón', versions: [] }],
+      documentRequest: {
+        id: 'DR-1067-POD', state: 'draft', company: 'Carga Austral Coirón', recipient: 'clientes@australcoiron.example',
+        contact: 'Elena Ruiz', contactEmail: 'cobranza@garibaldi.example', shipment: 'SHP-22112',
+        deliveryRef: 'DN-22112', deliveryDate: '2026-12-15', destination: 'Embalajes Tres Cumbres · Bodega central',
+        due: '2026-12-20', feedback: '',
+      },
     }),
     row('INV-1052', 'Minera Cerro Ceniza', 15400000, '2026-12-15', 'coupa', 'in_review', 'login', {
       raw: 'Pending Approval (last observed Dec 10)', po: 'PO-7564', checked: '2026-12-10 14:30',
+      docs: [doc('invoice', 'INV-1052.pdf'), doc('po', 'PO-7564.pdf'), doc('service', 'SES-7564-approved.pdf')],
     }),
     row('INV-1049', 'Embotelladora Valle Alerce', 3840000, '2026-12-17', 'ariba', 'in_review', 'waiting', { raw: 'Sent', po: '4500029102' }),
     row('INV-2051', 'Redwood Crest Lumber', 28100, '2026-12-09', 'ariba', 'rejected', 'po_mismatch', {
@@ -68,9 +77,16 @@ export function initialInvoices() {
       currency: 'MXN', companyCode: 'MX10', raw: 'Approved', po: 'PO-30514',
       docs: [doc('invoice', 'INV-3014.pdf'), doc('po', 'PO-30514.pdf'), { ...doc('tax_invoice', 'FACT-3014.pdf + FACT-3014.xml'), files: ['FACT-3014.pdf', 'FACT-3014.xml'] }, doc('receipt', 'POD-3014.pdf')],
     }),
-    row('INV-3021', 'Metales Sierra Ocre', 214500, '2026-12-23', 'coupa', 'in_review', 'waiting', {
-      currency: 'MXN', companyCode: 'MX10', raw: 'Pending Approval', po: 'PO-30577',
-      docs: [doc('invoice', 'INV-3021.pdf'), doc('po', 'PO-30577.pdf'), { ...doc('tax_invoice', 'FACT-3021.pdf + FACT-3021.xml'), files: ['FACT-3021.pdf', 'FACT-3021.xml'] }, doc('receipt', 'POD-3021.pdf')],
+    row('INV-3021', 'Metales Sierra Ocre', 214500, '2026-12-23', 'coupa', 'none', 'missing_receipt', {
+      currency: 'MXN', companyCode: 'MX10', delivery: 'not_sent', portalRef: null, po: 'PO-30577',
+      docs: [doc('invoice', 'INV-3021.pdf'), doc('po', 'PO-30577.pdf'), { ...doc('tax_invoice', 'FACT-3021.pdf + FACT-3021.xml'), files: ['FACT-3021.pdf', 'FACT-3021.xml'] },
+        { ...doc('receipt', '', 'missing'), source: 'carrier', owner: 'Fletes Sierra Regia', versions: [] }],
+      documentRequest: {
+        id: 'DR-3021-POD', state: 'draft', company: 'Fletes Sierra Regia', recipient: 'trafico@sierraregia.example',
+        contact: 'Elena Ruiz', contactEmail: 'cobranza@garibaldi.example', shipment: 'SHP-30577',
+        deliveryRef: 'DN-30577', deliveryDate: '2026-12-15', destination: 'Metales Sierra Ocre · Patio de maniobras 2',
+        due: '2026-12-18', feedback: '',
+      },
     }),
     row('INV-4007', 'Conservas Puerto Coral', 48200, '2026-12-07', 'email', 'approved', 'promise_broken', {
       currency: 'PEN', companyCode: 'PE10', promise: '2026-12-14', raw: 'AP email: payment on December 14', po: 'OC-7741',

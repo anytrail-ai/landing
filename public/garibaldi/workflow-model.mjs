@@ -1,5 +1,5 @@
-import { TODAY, outstanding, packetReady, submitPacket, addEvent } from './model.mjs?v=20261217-1';
-import { applyTransport, carrierFor, signatureValid } from './transport-model.mjs?v=20261217-1';
+import { TODAY, outstanding, packetReady, submitPacket, addEvent } from './model.mjs?v=20261217-2';
+import { applyTransport, carrierFor, signatureValid } from './transport-model.mjs?v=20261217-2';
 
 export const workflowSteps=[
   {id:'trigger',key:'wfTrigger',glyph:'sync'},

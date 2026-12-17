@@ -19,7 +19,7 @@ export function initialInvoices() {
       docs: [doc('invoice', 'INV-1042.pdf'), doc('po', 'PO-4500029184.pdf', 'invalid'), doc('receipt', 'POD-1042.pdf')],
     }),
     row('INV-1058', 'Salmones Bahía Lenga', 17100000, '2026-12-16', 'coupa', 'none', 'missing_receipt', {
-      delivery: 'not_sent', portalRef: null, po: 'PO-88410',
+      delivery: 'not_sent', portalRef: null, po: 'PO-88410', transportStart: -48, // Hours before the snapshot.
       docs: [doc('invoice', 'INV-1058.pdf'), doc('po', 'PO-88410.pdf'),
         { ...doc('tax_invoice', 'FACT-1058.pdf + FACT-1058.xml'), files: ['FACT-1058.pdf', 'FACT-1058.xml'] },
         { ...doc('receipt', '', 'missing'), source: 'carrier', owner: 'Transportes Cordillera Azul', versions: [] }],

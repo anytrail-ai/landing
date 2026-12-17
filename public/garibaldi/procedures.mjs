@@ -1,5 +1,5 @@
-import { renderWorkflowGrid, renderWorkflowDetail, drawWorkflowGraph } from './workflow-ui.mjs?v=20261217-1';
-import { TODAY } from './model.mjs?v=20261217-1';
+import { renderWorkflowGrid, renderWorkflowDetail, drawWorkflowGraph } from './workflow-ui.mjs?v=20261217-2';
+import { TODAY } from './model.mjs?v=20261217-2';
 
 // Fictional customer policies, independent of invoice due dates and promises.
 export function initialProcedures() {

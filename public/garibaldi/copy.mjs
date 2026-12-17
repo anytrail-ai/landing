@@ -1,6 +1,6 @@
-import { workflowCopy } from './workflow-copy.mjs?v=20261217-1';
-import { transportCopy } from './transport-copy.mjs?v=20261217-1';
-import { performanceCopy } from './performance-copy.mjs?v=20261217-1';
+import { workflowCopy } from './workflow-copy.mjs?v=20261217-2';
+import { transportCopy } from './transport-copy.mjs?v=20261217-2';
+import { performanceCopy } from './performance-copy.mjs?v=20261217-2';
 // English is the authoring language. Spanish shares the same keys and workflows.
 export const copy = {
   en: {

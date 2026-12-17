@@ -1,5 +1,5 @@
-import { age, outstanding } from './model.mjs?v=20261217-1';
-import { agentCompletion, overdueBlockers, delinquentCustomers, paymentBlocker } from './performance-model.mjs?v=20261217-1';
+import { age, outstanding } from './model.mjs?v=20261217-2';
+import { agentCompletion, overdueBlockers, delinquentCustomers, paymentBlocker } from './performance-model.mjs?v=20261217-2';
 
 export function renderAgentPerformance(rows, currency, { t, esc, money, locale }) {
   const fill = (key, values) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), t(key));

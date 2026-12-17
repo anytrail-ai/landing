@@ -1,13 +1,13 @@
-import { initialWorkflows, prepareAutomatedInvoices, automate, previewWorkflow, validWorkflowConfig, needsIntervention } from './workflow-model.mjs?v=20261217-1';
-import { initialInvoices, TODAY, outstanding, age, needsAction, metrics, packetReady, completePacket, submitPacket, addEvent, creditSales, createDocumentRequest, submitContribution, reviewContribution, contributorView, validateContribution } from './model.mjs?v=20261217-1';
-import { initialTransports, validTransportConfig, previewTransport, carrierFor, nextAttempt, missCall, receiveFromCarrier } from './transport-model.mjs?v=20261217-1';
-import { renderTransportGrid, renderTransportDetail, renderAttempt, renderAttemptResult } from './transport-ui.mjs?v=20261217-1';
-import { recordIntervention } from './performance-model.mjs?v=20261217-1';
-import { renderAgentPerformance } from './performance-ui.mjs?v=20261217-1';
-import { copy } from './copy.mjs?v=20261217-1';
-import { pipelineStages, invoiceStage, pipelineSummary, sortInvoices } from './invoice-pipeline.mjs?v=20261217-1';
-import { initialProcedures, renderProcedureGrid, renderProcedures, drawProcedureGraph } from './procedures.mjs?v=20261217-1';
-import { renderCarrier, renderContributionReview } from './document-experience.mjs?v=20261217-1';
+import { initialWorkflows, prepareAutomatedInvoices, automate, previewWorkflow, validWorkflowConfig, needsIntervention } from './workflow-model.mjs?v=20261217-2';
+import { initialInvoices, TODAY, outstanding, age, needsAction, metrics, packetReady, completePacket, submitPacket, addEvent, creditSales, createDocumentRequest, submitContribution, reviewContribution, contributorView, validateContribution } from './model.mjs?v=20261217-2';
+import { initialTransports, validTransportConfig, previewTransport, carrierFor, nextAttempt, missCall, receiveFromCarrier } from './transport-model.mjs?v=20261217-2';
+import { renderTransportGrid, renderTransportDetail, renderAttempt, renderAttemptResult } from './transport-ui.mjs?v=20261217-2';
+import { recordIntervention } from './performance-model.mjs?v=20261217-2';
+import { renderAgentPerformance } from './performance-ui.mjs?v=20261217-2';
+import { copy } from './copy.mjs?v=20261217-2';
+import { pipelineStages, invoiceStage, pipelineSummary, sortInvoices } from './invoice-pipeline.mjs?v=20261217-2';
+import { initialProcedures, renderProcedureGrid, renderProcedures, drawProcedureGraph } from './procedures.mjs?v=20261217-2';
+import { renderCarrier, renderContributionReview } from './document-experience.mjs?v=20261217-2';
 
 const app = document.querySelector('#app');
 const overlay = document.querySelector('#overlay');

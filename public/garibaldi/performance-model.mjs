@@ -1,4 +1,4 @@
-import { age, outstanding } from './model.mjs?v=20261216-10';
+import { age, outstanding } from './model.mjs?v=20261217-1';
 
 // Fictional invoices closed in SAP during Q4 2026, up to the snapshot.
 // `manual` is the reason a person stepped in; null means the agent finished alone.

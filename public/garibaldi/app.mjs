@@ -1,17 +1,20 @@
-import { initialWorkflows, prepareAutomatedInvoices, applyCustomerAutomation, previewWorkflow, validWorkflowConfig, needsIntervention } from './workflow-model.mjs?v=20261216-10';
-import { initialInvoices, TODAY, outstanding, age, needsAction, metrics, packetReady, completePacket, submitPacket, addEvent, creditSales, createDocumentRequest, submitContribution, reviewContribution, contributorView, validateContribution } from './model.mjs?v=20261216-10';
-import { recordIntervention } from './performance-model.mjs?v=20261216-10';
-import { renderAgentPerformance } from './performance-ui.mjs?v=20261216-10';
-import { copy } from './copy.mjs?v=20261216-10';
-import { pipelineStages, invoiceStage, pipelineSummary, sortInvoices } from './invoice-pipeline.mjs?v=20261216-10';
-import { initialProcedures, renderProcedureGrid, renderProcedures, drawProcedureGraph } from './procedures.mjs?v=20261216-10';
-import { renderCarrier, renderContributionReview } from './document-experience.mjs?v=20261216-10';
+import { initialWorkflows, prepareAutomatedInvoices, automate, previewWorkflow, validWorkflowConfig, needsIntervention } from './workflow-model.mjs?v=20261217-1';
+import { initialInvoices, TODAY, outstanding, age, needsAction, metrics, packetReady, completePacket, submitPacket, addEvent, creditSales, createDocumentRequest, submitContribution, reviewContribution, contributorView, validateContribution } from './model.mjs?v=20261217-1';
+import { initialTransports, validTransportConfig, previewTransport, carrierFor, nextAttempt, missCall, receiveFromCarrier } from './transport-model.mjs?v=20261217-1';
+import { renderTransportGrid, renderTransportDetail, renderAttempt, renderAttemptResult } from './transport-ui.mjs?v=20261217-1';
+import { recordIntervention } from './performance-model.mjs?v=20261217-1';
+import { renderAgentPerformance } from './performance-ui.mjs?v=20261217-1';
+import { copy } from './copy.mjs?v=20261217-1';
+import { pipelineStages, invoiceStage, pipelineSummary, sortInvoices } from './invoice-pipeline.mjs?v=20261217-1';
+import { initialProcedures, renderProcedureGrid, renderProcedures, drawProcedureGraph } from './procedures.mjs?v=20261217-1';
+import { renderCarrier, renderContributionReview } from './document-experience.mjs?v=20261217-1';
 
 const app = document.querySelector('#app');
 const overlay = document.querySelector('#overlay');
 let rows = initialInvoices();
 let workflows = initialWorkflows(rows);
-prepareAutomatedInvoices(rows,workflows);
+let transports = initialTransports();
+prepareAutomatedInvoices(rows,workflows,transports);
 let locale = 'es';
 let currency = 'CLP';
 let page = 'invoices';
@@ -55,6 +58,9 @@ const icon = (name, size = 18) => {
     x:'<path d="m6 6 12 12M6 18 18 6"/>', send:'<path d="m22 2-7 20-4-9-9-4Z M22 2 11 13"/>',
     link:'<path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2"/>',
     globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    truck:'<path d="M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2M9 18h6M19 18h2a1 1 0 0 0 1-1v-4l-3-4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/>',
+    chat:'<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z"/>',
     menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', book:'<path d="M12 6c-4-3-8-3-10-2v15c2-1 6-1 10 2 4-3 8-3 10-2V4c-2-1-6-1-10 2ZM12 6v15"/>',
   };
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.file}</svg>`;
@@ -77,7 +83,7 @@ function render() {
     modal = null; renderModal(); return;
   }
   const m = metrics(rows, currency);
-  const nav = [['invoices','file'],['workflows','sync'],['performance','chart']];
+  const nav = [['invoices','file'],['workflows','sync'],['transport','truck'],['performance','chart']];
   app.innerHTML = `
     <aside class="sidebar" id="sidebar">
       <div class="workspace workspace-company"><img class="workspace-company-logo" src="./assets/garibaldi-logo.png" alt="Garibaldi Group"/><div><strong>${t('workspace')}</strong><small>${t('receivables')}</small></div></div>
@@ -85,9 +91,9 @@ function render() {
       <div class="sidebar-bottom"><div class="language">${icon('globe')}<span>${t('language')}</span><button data-action="language" aria-label="${locale === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés'}">${locale === 'en' ? 'EN / ES' : 'ES / EN'}</button></div><button data-action="reset" class="reset">${icon('sync',14)} ${t('reset')}</button><div class="sidebar-footer"><div class="profile"><span class="avatar">JR</span><div><strong>${t('profileName')}</strong><small>${t('teamRole')}</small></div></div><a class="brand product-brand" href="#" data-action="nav" data-page="invoices" aria-label="Anytrail" title="Anytrail"><img src="./assets/anytrail-icon.png" alt=""/></a></div></div>
     </aside>
     <div class="shell"><header class="topbar"><div><button class="icon-btn mobile-menu" data-action="menu" aria-label="${t('mobileMenu')}">${icon('menu')}</button><span>${t('receivables')}</span><span class="slash">/</span><strong>${t(page)}</strong></div><div class="account-summary"><span class="avatar small">JR</span><span class="account-summary-copy"><strong>${t('profileName')}</strong><small>${t('teamRole')}</small></span></div></header>
-    <main id="main">${selected ? renderInvoice(current()) : page === 'workflows' ? renderWorkflows() : page === 'performance' ? renderPerformance(m) : renderInvoices(m)}</main></div>`;
+    <main id="main">${selected ? renderInvoice(current()) : page === 'workflows' ? renderWorkflows() : page === 'transport' ? renderTransport() : page === 'performance' ? renderPerformance(m) : renderInvoices(m)}</main></div>`;
   renderModal();
-  if (page === 'workflows' && !selected) requestAnimationFrame(drawProcedureGraph);
+  if (['workflows','transport'].includes(page) && !selected) requestAnimationFrame(drawProcedureGraph);
 }
 function pageHeader(title, subtitle) {
   return `<div class="page-heading"><div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div><div class="heading-controls"><span>${t('snapshot')}</span><label class="currency"><span class="sr-only">${t('currency')}</span><select id="currency">${Object.keys(creditSales).map(c=>`<option ${currency===c?'selected':''}>${c}</option>`).join('')}</select></label></div></div>`;
@@ -108,6 +114,7 @@ function renderInvoices(m) {
     <div class="table-scroll"><table class="invoice-table"><thead><tr><th>${t('customer')}</th><th class="numeric" title="${t('invoiceSortHint')}">${t('amount')} ↓</th><th aria-sort="ascending" title="${t('invoiceSortHint')}">${t('due')} ↑</th><th>${t('blocker')}</th><th>${t('pipelineStage')}</th><th><span class="sr-only">${t('view')}</span></th></tr></thead><tbody>${visible.map(r => `<tr><td><button class="invoice-link" data-action="open" data-id="${r.id}"><span class="customer-symbol ${r.channel}">${r.customer.slice(0,1)}</span><span><strong>${r.customer}</strong><small>${r.id} <span>· ${channel(r)}</span></small></span></button></td><td class="numeric"><strong>${money(outstanding(r))}</strong>${r.paidAmount && outstanding(r) ? `<small>${t('total')} ${money(r.amount)}</small>` : ''}</td><td><span>${date(r.due)}</span><small class="${age(r) && outstanding(r) ? 'text-red' : ''}">${age(r) && outstanding(r) ? `${age(r)} ${t('days')} ${locale === 'en' ? 'overdue' : 'de atraso'}` : t(outstanding(r) ? 'current' : 'received')}</small></td><td><button class="issue-link ${tone(r.issue)}" data-action="open" data-id="${r.id}">${icon(['po_mismatch','missing_receipt','login'].includes(r.issue) ? 'alert' : r.issue === 'ready' ? 'send' : 'clock',15)}${issueText(r)}</button></td><td>${pill(t(pipelineStages.find(stage=>stage.id===invoiceStage(r)).label),pipelineStages.find(stage=>stage.id===invoiceStage(r)).tone)}${invoiceStage(r)==='collection' && r.promise?`<small class="${r.promise<TODAY?'text-red':''}">${t('promise')}: ${date(r.promise)}</small>`:''}</td><td><button class="icon-btn" data-action="open" data-id="${r.id}" aria-label="${t('view')} ${r.id}">${icon('arrow',17)}</button></td></tr>`).join('')}</tbody></table></div>${!visible.length ? `<div class="empty">${icon('search',28)}<p>${t('noResults')}</p>${button(t('clearInvoiceFilters'),'reset-invoice-filters','','secondary')}</div>` : ''}<footer class="table-footer"><span>${visible.length} ${t('count')} · ${currency}</span><span>${t('invoiceSortHint')}</span></footer></section>`;
 }
 function nextButton(r) {
+  if(['waiting_documents','carrier_escalated'].includes(r.automation?.status) && r.transport)return button(t('trFollow'),'view-transport-run',`data-id="${r.id}"`,'secondary');
   if(r.automation && !r.automation.attention)return button(t('wfViewRun'),'view-workflow-run',`data-customer="${esc(r.customer)}" data-run="${r.automation.runId}"`,'secondary');
   if(r.automation?.status==='escalated')return button(t('wfReviewEscalation'),'draft');
   if (r.issue === 'done') return '';
@@ -118,7 +125,7 @@ function nextButton(r) {
 function renderInvoice(r) {
   return `<button class="back-link" data-action="back">${icon('back',16)}${t(page === 'invoices' ? 'back' : 'backPrevious')}</button><div class="case-heading"><div><div class="case-customer"><span class="customer-symbol ${r.channel}">${r.customer[0]}</span><span>${r.customer}</span><span class="faint">/</span><span>${r.id}</span></div><h1>${money(outstanding(r),r.currency)} <small>${r.currency}</small></h1><p>${t('contractual')} ${date(r.due)} <span>· ${t('owner')}: ${r.owner}</span></p></div><div class="sap-reference"><span class="sap-logo">SAP</span><div><small>${t('sapDocument')}</small><strong>${r.sapDoc} / ${r.companyCode}</strong></div></div></div>
     <div class="status-band">${[[t('delivery'),t(r.delivery),r.delivery],[t('buyer'),t(r.buyer),r.buyer],[t('payment'),paymentText(r),r.payment]].map(([label,value,status])=>`<div><small>${label}</small>${pill(value,tone(status))}</div>`).join('')}</div>
-    <div class="case-layout"><section class="case-main"><div class="next-action ${r.automation&&!r.automation.attention?'neutral':tone(r.issue)}"><span class="next-icon">${icon(r.automation&&!r.automation.attention?'sync':r.issue === 'ready'?'send':r.issue === 'done'?'check':'alert',21)}</span><div><small>${t(r.automation&&!r.automation.attention?'wfAutomatic':'next')}</small><h2>${issueText(r)}</h2><p>${t(r.automation&&!r.automation.attention?'wfRunningInfo':r.issue === 'po_mismatch' && r.currency === 'USD' ? 'poReasonOther' : reasons[r.issue])}</p></div>${nextButton(r)}</div>
+    <div class="case-layout"><section class="case-main"><div class="next-action ${r.automation&&!r.automation.attention?'neutral':tone(r.issue)}"><span class="next-icon">${icon(r.automation&&!r.automation.attention?'sync':r.issue === 'ready'?'send':r.issue === 'done'?'check':'alert',21)}</span><div><small>${t(r.automation&&!r.automation.attention?'wfAutomatic':'next')}</small><h2>${issueText(r)}</h2><p>${t(r.automation&&!r.automation.attention?'wfRunningInfo':r.automation?.status==='carrier_escalated'?'trEscalatedReason':r.issue === 'po_mismatch' && r.currency === 'USD' ? 'poReasonOther' : reasons[r.issue])}</p></div>${nextButton(r)}</div>
     <div class="tabs case-tabs">${['overview','activity'].map(key => `<button data-action="tab" data-tab="${key}" class="${tab === key ? 'selected' : ''}">${t(key)}</button>`).join('')}</div>
     ${tab === 'activity' ? renderActivity(r) : `${renderPacket(r)}<section class="content-section"><h2>${t('source')}</h2><p class="section-description">${t('sourceHint')}</p><dl class="facts"><div><dt>${t('raw')}</dt><dd>${esc(r.raw || t('none'))}</dd></div><div><dt>${t('lastChecked')}</dt><dd>${esc(r.checked)} UTC</dd></div><div><dt>${t('evidence')}</dt><dd>${r.portalRef ? `<button class="text-link" data-action="receipt">${icon('link',14)}${r.portalRef}</button>` : t('noEvidence')}</dd></div></dl></section>`}</section>
     <aside class="case-rail"><section><h2>${t('terms')}</h2><dl class="vertical-facts">${[[t('issued'),date(r.issued)],[t('contractual'),date(r.due)],[t('promise'),date(r.promise)],[t('total'),money(r.amount,r.currency)],[t('applied'),r.paidAmount ? money(r.paidAmount,r.currency) : t('noPayment')],[t('channel'),channel(r)],[t('po'),r.po]].map(([key,val])=>`<div><dt>${key}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl></section>${r.buyer === 'approved' && !['paid','partial'].includes(r.payment) ? `<section>${button(t('recordPromise'),'promise','','secondary full')}</section>` : ''}${r.cutoff ? `<section class="cutoff"><h2>${icon('clock',16)} ${t('cutoff')}</h2><p>${t('cutoffValue')}</p></section>` : ''}<section class="playbook-mini"><h2>${icon('book',16)} ${t('playbook')}</h2><p>${t('version')}</p><p>${t('procurement')}</p>${button(t('processViewPolicy'),'view-procedure',`data-customer="${esc(r.customer)}"`,'secondary full')}</section></aside></div>`;
@@ -126,11 +133,14 @@ function renderInvoice(r) {
 function renderPacket(r) {
   const complete = r.docs.filter(d=>d.status === 'verified').length;
   const request = r.documentRequest;
+  const carrierConfig = transports[carrierFor(r)]?.config;
+  const route = carrierConfig?.portal ? 'portal' : carrierConfig?.channel;
+  const linkSent = request && request.state!=='draft' && (route==='email' || r.transport?.attention);
   const externalPending = r.docs.some(d=>d.source==='carrier' && d.status!=='verified');
   return `<section class="content-section packet"><div class="section-heading"><div><h2>${t('packet')}</h2><p class="section-description">${t('ownershipText')}</p></div><span class="packet-count">${complete}/${r.docs.length} ${t('complete')}</span></div>
     <div class="packet-progress"><span style="width:${complete/r.docs.length*100}%"></span></div>
     <div class="document-list">${r.docs.map((d,i)=>`<div class="document-row"><span class="document-icon ${tone(d.status)}">${icon(d.status === 'verified' ? 'file' : 'alert',20)}</span><div><strong>${t(d.kind)}</strong><small>${esc(d.name || '—')}</small><span class="document-origin ${d.source}">${icon(d.source==='sap' ? 'sync' : d.source==='carrier' ? 'users' : 'file',12)}${t(d.source==='sap'?'sapSource':d.source==='carrier'?'carrierSource':'internalSource')}<span>${d.source==='carrier' ? esc(d.uploadedBy || d.owner) : esc(d.sourceAt)}</span></span></div>${pill(t(d.status==='review'?'underReview':d.status),tone(d.status))}<button class="icon-btn" data-action="preview" data-index="${i}" aria-label="${t('preview')}: ${t(d.kind)}" ${d.status === 'missing' ? 'disabled' : ''}>${icon('arrow',16)}</button></div>`).join('')}</div>
-    ${request ? `<div class="carrier-request-summary"><div><strong>${t('carrierRequestState')}</strong><p>${request.company} · ${esc(request.recipient)}</p><small>${t('requestDue')} ${date(request.due)}</small></div>${pill(t(request.state==='draft'?'draftRequest':request.state==='review'?'underReview':request.state),request.state==='accepted'?'green':'amber')}<div>${request.state==='draft'&&!r.automation?button(t('requestDocument'),'request-document','','secondary'):request.state==='review'&&(!r.automation||r.automation.attention)?button(t('reviewDocument'),'review-contribution','','primary'):''}${request.state!=='draft'?button(t('requestExample'),'carrier-view','','secondary'):''}</div></div>`:''}
+    ${request ? `<div class="carrier-request-summary"><div><strong>${t('carrierRequestState')}</strong><p>${request.company}</p><small>${t('trVia')}: ${t(`trRoute_${route}`)}</small><small>${t('requestDue')} ${date(request.due)}</small></div>${pill(t(request.state==='draft'?'draftRequest':request.state==='review'?'underReview':request.state),request.state==='accepted'?'green':'amber')}<div>${request.state==='draft'&&!r.automation?button(t('requestDocument'),'request-document','','secondary'):request.state==='review'&&(!r.automation||r.automation.attention)?button(t('reviewDocument'),'review-contribution','','primary'):''}${linkSent?button(t('requestExample'),'carrier-view','','secondary'):''}</div></div>`:''}
     <div class="packet-actions">${!packetReady(r) && !externalPending ? `${button(t(r.issue === 'po_mismatch' ? 'replace' : 'attach'),'complete','','secondary')}<label class="file-button">${t('upload')}<input type="file" id="document-upload" accept=".pdf,.xml,.png,.jpg,.jpeg"/></label>`:''}</div>
     ${r.docs.some(d=>d.kind==='tax_invoice')?`<p class="helper">${t('taxExample')}</p>`:''}${r.docs.some(d=>d.status==='review' && d.source!=='carrier') ? button(t('verifyFile'),'verify-file','','secondary') : ''}</section>`;
 }
@@ -142,7 +152,16 @@ function renderWorkflows() {
   if(!customers.includes(procedureCustomer))procedureCustomer=null;
   if(!procedureCustomer)return renderProcedureGrid(rows,procedures,documentUi(),workflows);
   if(!workflowDraft)workflowDraft=structuredClone(workflows[procedureCustomer].config);
-  return renderProcedures(rows,procedures,procedureCustomer,procedureStage,procedureNoteDraft,documentUi(),{workflow:workflows[procedureCustomer],draft:workflowDraft,dirty:workflowDirty,view:workflowView,runId:workflowRunId,invoiceId:workflowInvoiceId});
+  return renderProcedures(rows,procedures,procedureCustomer,procedureStage,procedureNoteDraft,documentUi(),flowView());
+}
+// Customer and transport workflows share the selected name, draft, tabs and runs.
+const flows = () => page==='transport'?transports:workflows;
+const flowRows = () => rows.filter(row=>(page==='transport'?carrierFor(row):row.customer)===procedureCustomer);
+const flowView = () => ({workflow:flows()[procedureCustomer],draft:workflowDraft,dirty:workflowDirty,view:workflowView,runId:workflowRunId,invoiceId:workflowInvoiceId});
+function renderTransport() {
+  if(!transports[procedureCustomer])return renderTransportGrid(rows,transports,documentUi());
+  if(!workflowDraft)workflowDraft=structuredClone(transports[procedureCustomer].config);
+  return renderTransportDetail(rows,transports,procedureCustomer,procedureStage,procedureNoteDraft,documentUi(),flowView());
 }
 function renderPerformance(m) {
   const bins = [
@@ -156,11 +175,16 @@ function modalShell(title, body, footer = '', wide = false) {
 function renderModal() {
   document.body.classList.toggle('modal-open',!!modal);
   app.inert=!!modal;
-  if (!modal || !current()) { overlay.innerHTML=''; return; }
-  const r=current();
+  const r=modal?.rowId ? rows.find(row=>row.id===modal.rowId) : current();
+  if (!modal || !r) { overlay.innerHTML=''; return; }
   let html='';
   const cancel=button(t('cancel'),'close','','secondary');
-  if (modal.type === 'request-document') {
+  if (modal.type === 'transport-attempt') {
+    const attempt=renderAttempt(r,transports[carrierFor(r)],modal.via,documentUi());
+    html=modalShell(attempt.title,attempt.body,`${modal.via==='call'?button(t('trMiss'),'transport-miss','','secondary'):cancel}${button(t('trReceive'),'transport-receive')}`,true);
+  } else if (modal.type === 'transport-result') {
+    html=modalShell(t('trResultTitle'),renderAttemptResult(r,documentUi()),`${button(t('trSeeRun'),'view-transport-run',`data-id="${r.id}"`,'secondary')}${button(t('trSeeInvoice'),'open',`data-id="${r.id}"`)}`);
+  } else if (modal.type === 'request-document') {
     const q = r.documentRequest;
     html=modalShell(t('requestTitle'),`<p>${t('requestIntro')}</p><dl class="facts"><div><dt>${t('responsible')}</dt><dd>${q.company}</dd></div><div><dt>${t('deliveryReference')}</dt><dd>${q.deliveryRef} / ${q.shipment}</dd></div></dl><label class="form-label">${t('requestRecipient')}<input id="request-recipient" type="email" value="${esc(q.recipient)}" required></label><label class="form-label">${t('requestDue')}<input id="request-due" type="date" value="${q.due}" required></label><p class="request-instructions">${t('requestInstructions')}</p><p class="demo-note">${t('requestNote')}</p>`,`${cancel}${button(t('createRequest'),'confirm-request')}`);
   } else if (modal.type === 'review-contribution') {
@@ -192,20 +216,20 @@ function notify(text) {
   const toast=document.querySelector('#toast'); toast.textContent=text; toast.classList.add('visible');
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('visible'),4500);
 }
-function openModal(type,index) { returnFocus=document.activeElement; modal={type,index}; renderModal(); overlay.querySelector('.modal')?.focus(); }
+function openModal(type,index,extra) { returnFocus=document.activeElement; modal={type,index,...extra}; renderModal(); overlay.querySelector('.modal')?.focus(); }
 function submitCarrierForm() {
   carrierError=validateContribution(carrierDraft.file,carrierDraft.submitter,carrierDraft.delivered) || '';
   if (!carrierError && submitContribution(current(),carrierDraft)) {
     if(carrierDraft.sample)current().docs.find(doc=>doc.kind==='receipt').validation={signature:true,delivery:true,reference:true};
-    applyCustomerAutomation(current(),workflows[current().customer]);
+    automate(current(),workflows,transports);
     carrierDraft={file:null,submitter:'',delivered:'2026-12-10',note:''};
   }
   render();
 }
 function selectWorkflow(customer) {
-  procedureCustomer=customer;procedureStage='trigger';procedureNoteDraft='';workflowDraft=structuredClone(workflows[customer].config);workflowDirty=false;workflowView='flow';workflowRunId=null;workflowInvoiceId=rows.find(row=>row.customer===customer)?.id;
+  procedureCustomer=customer;procedureStage='trigger';procedureNoteDraft='';workflowDraft=structuredClone(flows()[customer].config);workflowDirty=false;workflowView='flow';workflowRunId=null;workflowInvoiceId=flowRows()[0]?.id;
 }
-const workflowOptions=['invoice','delivery','ariba','coupa','email','manager','cfo'];
+const workflowOptions=['invoice','delivery','ariba','coupa','email','whatsapp','call','logistics','manager','cfo'];
 function updateWorkflowField(input) {
   workflowDraft[input.dataset.workflowField]=input.type==='checkbox'?input.checked:input.type==='number'?(input.value===''?NaN:Number(input.value)):workflowOptions.find(option=>option===input.value);
   workflowDirty=true;
@@ -216,13 +240,19 @@ function updateWorkflowField(input) {
 function saveWorkflow() {
   const form=document.querySelector('#workflow-config-form');
   if(form&&!form.reportValidity())return;
-  if(!validWorkflowConfig(workflowDraft)){notify(t('wfInvalid'));return;}
-  workflows[procedureCustomer].config=structuredClone(workflowDraft);workflows[procedureCustomer].version++;workflowDirty=false;render();notify(t('wfSaved'));
+  const transport=page==='transport',flow=flows()[procedureCustomer];
+  if(!(transport?validTransportConfig:validWorkflowConfig)(workflowDraft)){notify(t(transport?'trInvalid':'wfInvalid'));return;}
+  flow.config=structuredClone(workflowDraft);flow.version++;workflowDirty=false;render();notify(t('wfSaved'));
 }
 function saveProcedureNote() {
   const note=procedureNoteDraft.trim();
   if(!note){document.querySelector('#procedure-note')?.focus();return;}
-  procedures[procedureCustomer].notes.push(note.slice(0,1000));procedureNoteDraft='';render();notify(t('processNoteSaved'));
+  (page==='transport'?transports[procedureCustomer].profile:procedures[procedureCustomer]).notes.push(note.slice(0,1000));procedureNoteDraft='';render();notify(t('processNoteSaved'));
+}
+function openTransport(carrier,rowId) {
+  page='transport';selected=null;modal=null;selectWorkflow(carrier);
+  if(rowId){workflowView='runs';workflowInvoiceId=rowId;workflowRunId=transports[carrier].runs.find(run=>run.invoiceId===rowId)?.id||null;}
+  render();window.scrollTo(0,0);
 }
 function closeModal() { modal=null; renderModal(); if(returnFocus?.isConnected) returnFocus.focus(); }
 document.addEventListener('click',event=>{
@@ -235,12 +265,23 @@ document.addEventListener('click',event=>{
   else if(action==='procedure-back') {procedureCustomer=null;workflowDraft=null;workflowDirty=false;procedureNoteDraft='';render();window.scrollTo(0,0);}
   else if(action==='procedure-stage') {procedureStage=el.dataset.stage;render();}
   else if(action==='procedure-save-note') {event.preventDefault();saveProcedureNote();}
-  else if(action==='view-procedure' || action==='view-workflow-run') {selectWorkflow(el.dataset.customer);if(action==='view-workflow-run'){workflowView='runs';workflowRunId=el.dataset.run;workflowInvoiceId=workflows[procedureCustomer].runs.find(run=>run.id===workflowRunId)?.invoiceId||workflowInvoiceId;}selected=null;page='workflows';render();window.scrollTo(0,0);}
+  else if(action==='view-procedure' || action==='view-workflow-run') {page='workflows';selectWorkflow(el.dataset.customer);if(action==='view-workflow-run'){workflowView='runs';workflowRunId=el.dataset.run;workflowInvoiceId=workflows[procedureCustomer].runs.find(run=>run.id===workflowRunId)?.invoiceId||workflowInvoiceId;}selected=null;render();window.scrollTo(0,0);}
   else if(action==='workflow-save') saveWorkflow();
   else if(action==='workflow-view') {workflowView=el.dataset.view;render();}
   else if(action==='workflow-run') {workflowRunId=el.dataset.run;render();}
-  else if(action==='workflow-toggle') {const flow=workflows[procedureCustomer];flow.enabled=!flow.enabled;rows.filter(row=>row.customer===procedureCustomer).forEach(row=>applyCustomerAutomation(row,flow));render();}
-  else if(action==='workflow-test') {const flow=workflows[procedureCustomer];const run=previewWorkflow(rows.find(row=>row.id===workflowInvoiceId),flow);flow.runs.unshift(run);workflowRunId=run.id;workflowView='runs';render();}
+  else if(action==='workflow-toggle') {const flow=flows()[procedureCustomer];flow.enabled=!flow.enabled;flowRows().forEach(row=>automate(row,workflows,transports));render();}
+  else if(action==='workflow-test') {const flow=flows()[procedureCustomer];const run=(page==='transport'?previewTransport:previewWorkflow)(rows.find(row=>row.id===workflowInvoiceId),flow);flow.runs.unshift(run);workflowRunId=run.id;workflowView='runs';render();}
+  else if(action==='view-transport') openTransport(el.dataset.carrier);
+  else if(action==='view-transport-run') openTransport(carrierFor(rows.find(row=>row.id===el.dataset.id)),el.dataset.id);
+  else if(action==='transport-attempt') {const row=rows.find(row=>row.id===el.dataset.id);openModal('transport-attempt',undefined,{rowId:row.id,via:nextAttempt(row,transports[carrierFor(row)])});}
+  else if(action==='transport-receive' || action==='transport-miss') {
+    const row=rows.find(row=>row.id===modal.rowId),flow=transports[carrierFor(row)],receive=action==='transport-receive';
+    if(receive?receiveFromCarrier(row,flow,modal.via):missCall(row,flow)) {
+      automate(row,workflows,transports);
+      modal=receive?{type:'transport-result',rowId:row.id}:null;render();
+      if(!receive)notify(t(row.transport.attention?'trExhausted':'trMissed'));
+    }
+  }
   else if(action==='return-ar') { contributorMode=false;page='invoices';selected=r.id;render();window.scrollTo(0,0); }
   else if(action==='carrier-view') { contributorMode=true;modal=null;carrierError='';render();window.scrollTo(0,0); }
   else if(action==='sample-carrier-file') { carrierDraft.file={name:`POD-${r.documentRequest.deliveryRef}-signed.pdf`,size:245000};carrierDraft.sample=true;carrierError='';render(); }
@@ -255,22 +296,22 @@ document.addEventListener('click',event=>{
     const checked=[...overlay.querySelectorAll('.receipt-checklist input')].every(input=>input.checked);
     const error=accept&&!checked?'checklistRequired':!accept&&!feedback.trim()?'correctionRequired':'';
     if(error){const line=overlay.querySelector('#review-error');line.hidden=false;line.textContent=t(error);return;}
-    if(reviewContribution(r,accept,feedback)){applyCustomerAutomation(r,workflows[r.customer]);modal=null;render();notify(t(accept?'receiptAccepted':'receiptReturned'));}
+    if(reviewContribution(r,accept,feedback)){automate(r,workflows,transports);modal=null;render();notify(t(accept?'receiptAccepted':'receiptReturned'));}
   }
-  else if(action==='nav') { event.preventDefault(); page=el.dataset.page; selected=null; search=''; modal=null; if(page==='workflows'){procedureCustomer=null;procedureStage='trigger';procedureNoteDraft='';workflowDraft=null;workflowDirty=false;} render(); window.scrollTo(0,0); }
+  else if(action==='nav') { event.preventDefault(); page=el.dataset.page; selected=null; search=''; modal=null; if(['workflows','transport'].includes(page)){procedureCustomer=null;procedureStage='trigger';procedureNoteDraft='';workflowDraft=null;workflowDirty=false;} render(); window.scrollTo(0,0); }
   else if(action==='menu') document.querySelector('#sidebar').classList.toggle('mobile-open');
   else if(action==='language') { locale=locale==='en'?'es':'en';render(); }
-  else if(action==='reset') { rows=initialInvoices();workflows=initialWorkflows(rows);prepareAutomatedInvoices(rows,workflows);procedures=initialProcedures();procedureCustomer=null;procedureStage='trigger';procedureNoteDraft='';workflowDraft=null;workflowDirty=false;selected=null;page='invoices';contributorMode=false;filter='all';invoiceStageFilter='all';search='';modal=null;carrierDraft={file:null,submitter:'',delivered:'2026-12-10',note:''};render();notify(t('resetDone')); }
+  else if(action==='reset') { rows=initialInvoices();workflows=initialWorkflows(rows);transports=initialTransports();prepareAutomatedInvoices(rows,workflows,transports);procedures=initialProcedures();procedureCustomer=null;procedureStage='trigger';procedureNoteDraft='';workflowDraft=null;workflowDirty=false;selected=null;page='invoices';contributorMode=false;filter='all';invoiceStageFilter='all';search='';modal=null;carrierDraft={file:null,submitter:'',delivered:'2026-12-10',note:''};render();notify(t('resetDone')); }
   else if(action==='pipeline-stage') {invoiceStageFilter=el.dataset.stage;filter='all';render();}
   else if(action==='reset-invoice-filters') {invoiceStageFilter='all';filter='all';search='';render();}
   else if(action==='filter') { filter=el.dataset.filter;render(); }
   else if(action==='clear') { search='';render(); }
-  else if(action==='open') { selected=el.dataset.id;tab='overview';render();window.scrollTo(0,0); }
+  else if(action==='open') { modal=null;selected=el.dataset.id;tab='overview';render();window.scrollTo(0,0); }
   else if(action==='back') { selected=null;render(); }
   else if(action==='tab') { tab=el.dataset.tab;render(); }
   else if(action==='close') closeModal();
   else if(action==='documents') { tab='overview';render();document.querySelector('.packet')?.scrollIntoView({behavior:'smooth',block:'center'}); }
-  else if(action==='complete') { completePacket(r);applyCustomerAutomation(r,workflows[r.customer]);render();notify(t('wfAutoResumed')); }
+  else if(action==='complete') { completePacket(r);automate(r,workflows,transports);render();notify(t('wfAutoResumed')); }
   else if(action==='verify-file') { r.docs.forEach(d=>{if(d.status==='review' && d.source!=='carrier')d.status='verified';});if(packetReady(r))r.issue='ready';addEvent(r,'documents_verified');render();notify(t('docDone')); }
   else if(action==='confirm-submit') { const subject=overlay.querySelector('#email-subject')?.value;const message=overlay.querySelector('#email-message')?.value;if(submitPacket(r)){if(subject)r.events[0].detail+=` · ${subject} · ${message}`;modal={type:'receipt'};render();} }
   else if(action==='confirm-buyer') { r.buyer='approved';r.issue='no_date';r.raw=locale==='es'?'Aprobada para pago':'Approved';r.sap='synced';addEvent(r,'buyer_approved');modal=null;render();notify(t('approvedToast')); }
@@ -300,6 +341,8 @@ document.addEventListener('change',event=>{
     if(d){d.name=file.name;d.status='review';addEvent(r,'file_added',file.name);render();notify(t('fileDone'));}
   }
 });
+// Follow a call or chat as each line appears.
+overlay.addEventListener('animationstart',event=>{if(event.target.matches('.carrier-talk .reveal'))event.target.scrollIntoView({block:'nearest',behavior:'smooth'});});
 window.addEventListener('resize',drawProcedureGraph);
 document.fonts?.ready.then(drawProcedureGraph);
 document.addEventListener('keydown',event=>{

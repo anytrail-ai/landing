@@ -1,4 +1,5 @@
-import { TODAY, outstanding, packetReady, createDocumentRequest, reviewContribution, submitPacket, addEvent } from './model.mjs?v=20261216-10';
+import { TODAY, outstanding, packetReady, submitPacket, addEvent } from './model.mjs?v=20261217-1';
+import { applyTransport, carrierFor, signatureValid } from './transport-model.mjs?v=20261217-1';
 
 export const workflowSteps=[
   {id:'trigger',key:'wfTrigger',glyph:'sync'},
@@ -13,8 +14,7 @@ export function initialWorkflows(rows) {
   return Object.fromEntries([...new Set(rows.map(row=>row.customer))].map(customer=>{
     const row=rows.find(row=>row.customer===customer);
     return [customer,{enabled:true,version:3,runs:[],config:{
-      trigger:'invoice',tms:true,mailbox:true,autoRequest:true,signatureRequired:row.docs.some(doc=>doc.kind==='receipt'),
-      requestDelayHours:2,receiptReminderHours:24,maxReceiptReminders:2,receiptEscalationHours:72,
+      trigger:'invoice',signatureRequired:row.docs.some(doc=>doc.kind==='receipt'),
       matchPO:true,autoSubmit:true,channel:row.channel,approvalCheckHours:12,
       approvalReminderDays:3,approvalEscalationDays:7,beforeDueDays:5,afterDueDays:3,escalateAfterDays:customer==='Alimentos Los Peumos'?3:7,
       escalateTo:customer==='Alimentos Los Peumos'?'cfo':'manager',autoReconcile:true,
@@ -23,9 +23,8 @@ export function initialWorkflows(rows) {
 }
 
 export function validWorkflowConfig(config) {
-  const ranges={requestDelayHours:[0,168],receiptReminderHours:[1,168],maxReceiptReminders:[0,10],receiptEscalationHours:[1,720],approvalCheckHours:[1,168],approvalReminderDays:[1,30],approvalEscalationDays:[1,60],beforeDueDays:[0,60],afterDueDays:[1,60],escalateAfterDays:[1,90]};
+  const ranges={approvalCheckHours:[1,168],approvalReminderDays:[1,30],approvalEscalationDays:[1,60],beforeDueDays:[0,60],afterDueDays:[1,60],escalateAfterDays:[1,90]};
   return Object.entries(ranges).every(([key,[min,max]])=>Number.isInteger(config[key]) && config[key]>=min && config[key]<=max)
-    && config.receiptEscalationHours>=config.receiptReminderHours
     && config.approvalEscalationDays>=config.approvalReminderDays
     && config.escalateAfterDays>=config.afterDueDays
     && ['invoice','delivery'].includes(config.trigger) && ['email','ariba','coupa'].includes(config.channel)
@@ -33,7 +32,6 @@ export function validWorkflowConfig(config) {
 }
 
 const atHours=hours=>new Date(Date.parse(`${TODAY}T09:12:00Z`)+hours*3600000).toISOString();
-const signatureValid=doc=>doc?.status==='verified' || (doc?.validation?.signature && doc.validation.delivery && doc.validation.reference);
 
 // A deterministic preview of the configured workflow. No network calls or schedules.
 export function previewWorkflow(row, workflow) {
@@ -46,12 +44,9 @@ export function previewWorkflow(row, workflow) {
   event('collect','wfEventERP','done',{count:row.docs.filter(doc=>doc.source==='sap').length});
   const receipt=row.docs.find(doc=>doc.kind==='receipt');
   if(receipt && receipt.status==='missing') {
-    event('collect','wfEventSearch','done',{sources:[config.tms?'TMS':'',config.mailbox?'wfMailbox':''].filter(Boolean).join(' / ')});
-    if(config.autoRequest) {
-      event('collect','wfEventRequest','done',{company:receipt.owner||'wfCarrier'},config.requestDelayHours);
-      if(config.maxReceiptReminders>0)event('collect','wfEventDocumentReminder','planned',{hours:config.receiptReminderHours,attempts:config.maxReceiptReminders},config.requestDelayHours+config.receiptReminderHours);
-      event('exception','wfEventDocumentEscalation','planned',{hours:config.receiptEscalationHours,role:config.escalateTo},config.requestDelayHours+config.receiptEscalationHours);
-    } else event('collect','wfEventRequestDisabled','waiting');
+    // Searching, contacting and calling the carrier belong to its own workflow.
+    event('collect','wfEventCarrierFlow',row.transport?.attention?'blocked':'waiting',{company:carrierFor(row)||'wfCarrier'});
+    if(row.transport?.attention)return finish('carrier_escalated','collect',true);
     return finish('waiting_documents','collect');
   }
   event('collect','wfEventDocumentsFound');
@@ -62,8 +57,7 @@ export function previewWorkflow(row, workflow) {
   if(receipt && config.signatureRequired && !signatureValid(receipt)) {
     event('validate','wfEventSignatureMissing','blocked');
     event('collect','wfEventRequestReplacement','planned');
-    if((receipt.versions?.length||0)>config.maxReceiptReminders){event('exception','wfEventExceptionOwner','planned',{role:config.escalateTo});return finish('exception','validate',true);}
-    event('exception','wfEventDocumentEscalation','planned',{hours:config.receiptEscalationHours,role:config.escalateTo},config.receiptEscalationHours);
+    if(row.transport?.attention)return finish('carrier_escalated','validate',true);
     return finish('waiting_documents','validate');
   }
   event('validate','wfEventValidated');
@@ -96,13 +90,7 @@ export function previewWorkflow(row, workflow) {
 
 export function applyCustomerAutomation(row, workflow) {
   if(workflow.enabled) {
-    for(const doc of row.docs){if(doc.kind==='receipt' && doc.source==='internal'){doc.source='carrier';doc.owner='Transportista asignado';}if(doc.kind==='service')doc.source='sap';}
-    if(row.documentRequest?.state==='draft' && workflow.config.autoRequest) {
-      createDocumentRequest(row,row.documentRequest.recipient);
-      row.documentRequest.due=atHours(workflow.config.receiptEscalationHours).slice(0,10);
-    }
-    const receipt=row.docs.find(doc=>doc.kind==='receipt');
-    if(row.documentRequest?.state==='review' && signatureValid(receipt))reviewContribution(row,true);
+    for(const doc of row.docs)if(doc.kind==='service')doc.source='sap';
     if(row.issue==='ready' && workflow.config.autoSubmit)submitPacket(row);
     if(row.issue==='login'){row.issue='waiting';row.checked=`${TODAY} 09:12`;}
     if(outstanding(row)===0 && row.paidAmount>0 && row.issue!=='done' && workflow.config.autoReconcile){row.issue='done';row.payment='paid';addEvent(row,'payment_reconciled');}
@@ -113,8 +101,14 @@ export function applyCustomerAutomation(row, workflow) {
   return run;
 }
 
-export function prepareAutomatedInvoices(rows,workflows) {
-  rows.forEach(row=>applyCustomerAutomation(row,workflows[row.customer]));
+// The carrier's workflow runs first: a receipt it obtains can complete the customer's packet.
+export function automate(row,workflows,transports) {
+  applyTransport(row,transports);
+  return applyCustomerAutomation(row,workflows[row.customer]);
+}
+
+export function prepareAutomatedInvoices(rows,workflows,transports) {
+  rows.forEach(row=>automate(row,workflows,transports));
 }
 
 export const needsIntervention=row=>Boolean(row.automation?.attention);

@@ -1,5 +1,6 @@
-import { workflowCopy } from './workflow-copy.mjs?v=20261216-10';
-import { performanceCopy } from './performance-copy.mjs?v=20261216-10';
+import { workflowCopy } from './workflow-copy.mjs?v=20261217-1';
+import { transportCopy } from './transport-copy.mjs?v=20261217-1';
+import { performanceCopy } from './performance-copy.mjs?v=20261217-1';
 // English is the authoring language. Spanish shares the same keys and workflows.
 export const copy = {
   en: {
@@ -183,5 +184,7 @@ Object.assign(copy.en, {
 
 Object.assign(copy.es, workflowCopy.es);
 Object.assign(copy.en, workflowCopy.en);
+Object.assign(copy.es, transportCopy.es);
+Object.assign(copy.en, transportCopy.en);
 Object.assign(copy.es, performanceCopy.es);
 Object.assign(copy.en, performanceCopy.en);

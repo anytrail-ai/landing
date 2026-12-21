@@ -26,7 +26,7 @@ export const ABOUT_COPY = {
         secondary: 'See what we’re building',
         // `video.src` is the demo's file (mp4 or webm) and `video.poster` its
         // still. With no `src` the frame stands empty and is flagged.
-        video: { src: '/about/demo.mp4', poster: '/about/demo-poster.jpg', label: 'Watch the demo', missing: 'Demo video goes here' },
+        video: { src: '/about/platform-demo.mp4', poster: '/about/platform-demo-poster.jpg', label: 'Watch the demo', missing: 'Demo video goes here' },
       },
       platform: {
         label: 'Our platform',

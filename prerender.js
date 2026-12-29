@@ -185,18 +185,10 @@ const llms = `# Anytrail
 
 > ${metaFor('en', 'home').description}
 
-Anytrail is one platform for industrial companies and distributors, from the first quote to the paid invoice. Two parts of it have their own sites.
-
-- Sales agent and WhatsApp CRM: an AI sales agent that works demand in both
-  directions. Outbound, it surfaces accounts that match what the company sells
-  and opens the conversation on WhatsApp, email, or LinkedIn; inbound, it
-  answers every inquiry the moment it lands. Either way it diagnoses the
-  application, collects the technical details needed to quote, follows up, and
-  hands qualified opportunities to the sales team.
-- Customer AP portal workflow (in early development): for B2B accounts
-  receivable and finance teams that manage invoices across their customers'
-  accounts payable portals. It covers portal requirements, invoice rejections,
-  payment terms, payment runs and follow-ups.
+Anytrail is a platform for industrial distributors and wholesalers covering
+accounts receivable, CRM, sourcing and inventory. The current emphasis is
+accounts receivable automation: customer portals, deductions management and
+getting delivery receipts ready with logistics providers and other third parties.
 
 ## Pages
 
@@ -215,11 +207,18 @@ ${LANGS.flatMap((l) =>
   ),
 ).join('\n')}
 
+## Accounts receivable workflows
+
+${LANGS.flatMap((l) =>
+  ['portalAutomation', 'deductionsManagement', 'deliveryReceipts'].map(
+    (page) => `- [${metaFor(l, page).title}](${urlFor(l, page)}): ${metaFor(l, page).description}`,
+  ),
+).join('\n')}
+
 ## Contact
 
+- Accounts receivable: book a workflow walkthrough: ${urlFor('en', 'bookDemo')}
 - Sales agent: book a commercial process review: ${urlFor('en', 'crmSchedule')}
-- Sales agent: try the live demo: ${urlFor('en', 'demo')}
-- AP portal workflow: book an early-access demo: ${urlFor('en', 'schedule')}
 `
 await fs.writeFile(path.join(DIST, 'llms.txt'), llms)
 console.log('wrote llms.txt')

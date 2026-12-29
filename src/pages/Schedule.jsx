@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useLanguage } from '../i18n/useLanguage'
-import { track } from '../analytics'
+import { track, trackBookingSuccess } from '../analytics'
 import { productRoute } from '../i18n/copy'
 import { bookSlot, cancelBooking, moveBooking, openSlots, viewBooking } from './scheduleApi'
 import SlotPicker from './SlotPicker'
@@ -150,6 +150,7 @@ function Schedule() {
     track('schedule_submit', { lang, product })
     try {
       const result = await bookSlot({ ...form, slotStartUtc: picked, lang })
+      await trackBookingSuccess({ lang, product, source: 'schedule' })
       // The manage link is the visitor's only proof of ownership, and it
       // otherwise reaches them solely through the confirmation email. Stash
       // it for the thanks page so a Resend outage cannot lock them out of

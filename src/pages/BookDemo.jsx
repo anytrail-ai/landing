@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Check, ArrowLeft } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
-import { track } from '../analytics'
+import { track, trackBookingSuccess } from '../analytics'
 import { LANGS, LANG_PATH, ROUTES, productRoute } from '../i18n/copy'
 import { bookSlot, openSlots } from './scheduleApi'
 import SlotPicker from './SlotPicker'
@@ -28,7 +28,7 @@ function buildNote(c, interests, size) {
 }
 
 function BookDemo() {
-  const { lang, page, copy } = useLanguage()
+  const { lang, page, product, copy } = useLanguage()
   const c = copy.bookDemo
   const card = c.card
   const s = copy.schedule
@@ -116,6 +116,7 @@ function BookDemo() {
         slotStartUtc: picked,
         lang,
       })
+      await trackBookingSuccess({ lang, product: product ?? 'platform', source: 'bookDemo' })
       // Same hand-off as /schedule: the thanks page shows the manage link in
       // case the confirmation email is slow.
       try {
@@ -182,10 +183,14 @@ function BookDemo() {
               ))}
             </ul>
 
-            <p className="bookdemo__label">{c.trustedLabel}</p>
-            <CustomerLogos className="bookdemo__logos" location="bookDemo" still />
+            {c.trustedLabel && (
+              <>
+                <p className="bookdemo__label">{c.trustedLabel}</p>
+                <CustomerLogos className="bookdemo__logos" location="bookDemo" still />
+              </>
+            )}
 
-            <figure className="bookdemo__proof">
+            {c.quote && <figure className="bookdemo__proof">
               <blockquote>“{c.quote.text}”</blockquote>
               <figcaption>
                 <img src={c.quote.photo} alt="" width="40" height="40" />
@@ -194,7 +199,7 @@ function BookDemo() {
                   {c.quote.role}
                 </span>
               </figcaption>
-            </figure>
+            </figure>}
           </div>
 
           <div className="bookdemo__card" ref={cardRef}>

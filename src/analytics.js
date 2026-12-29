@@ -53,6 +53,37 @@ export function track(event, properties = {}) {
   if (queue.length >= 20) flush()
 }
 
+// Called only after the booking API confirms success, never from a pageview.
+// GA4 works independently of the optional first-party telemetry collector.
+// Give its queued event a short chance to leave before the page redirects;
+// analytics errors or a blocked script must not trap a successful booking.
+export function trackBookingSuccess({ lang, product, source }) {
+  track('booking_confirmed', { lang, product, source })
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
+    return Promise.resolve()
+  }
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timeout)
+      resolve()
+    }
+    const timeout = setTimeout(done, 1000)
+    try {
+      window.gtag('event', 'generate_lead', {
+        lead_type: 'demo_booking',
+        product,
+        language: lang,
+        booking_source: source,
+        transport_type: 'beacon',
+        event_callback: done,
+        event_timeout: 800,
+      })
+    } catch {
+      done()
+    }
+  })
+}
+
 export function initAnalytics({ page, lang }) {
   if (!on()) return
   ctx = { page: `${page}-${lang}`, lang }

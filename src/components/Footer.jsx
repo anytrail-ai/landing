@@ -1,6 +1,6 @@
 import './Footer.css'
 import { useLanguage } from '../i18n/useLanguage'
-import { ROUTES, CLUSTER_PAGES, productRoute } from '../i18n/copy'
+import { ROUTES, CLUSTER_PAGES, AR_WORKFLOW_PAGES, productRoute } from '../i18n/copy'
 import { buildMenus } from './siteMenus'
 
 // Our social profiles. Brand marks are drawn here because lucide-react no
@@ -100,7 +100,7 @@ function Footer() {
   // CRM page, including each other. A page reachable from
   // one place only is a page Google treats as an afterthought. AR pages keep
   // to their own funnel.
-  const links = product === 'ar' ? [] : CLUSTER_PAGES.filter((p) => p !== page)
+  const links = (product === 'ar' ? AR_WORKFLOW_PAGES : CLUSTER_PAGES).filter((p) => p !== page)
 
   return (
     <footer className="footer">

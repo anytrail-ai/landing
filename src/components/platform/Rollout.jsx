@@ -69,9 +69,9 @@ function StepsDiagram({ steps }) {
   )
 }
 
-function Rollout() {
+function Rollout({ copy: own }) {
   const { copy, lang } = useLanguage()
-  const c = copy.platform.rollout
+  const c = own ?? copy.platform.rollout
   const [erp, perms, live] = c.cards
 
   return (

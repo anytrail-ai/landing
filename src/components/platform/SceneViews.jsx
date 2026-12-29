@@ -448,3 +448,39 @@ export function ArScene({ beat, t }) {
     </div>
   )
 }
+
+// AR evidence workflows use the same cards, status transitions and timeline
+// language as the main landing's module scenes. Values are demo records.
+export function ArTaskScene({ beat, t }) {
+  const on = (n) => beat >= n
+  return (
+    <div className="scn scn--split">
+      <div className="scn__card">
+        <p className="scn__head">
+          <span className="scn__head-main"><strong>{t.listTitle}</strong><span>{t.listSub}</span></span>
+          <Tag tone={on(6) ? 'good' : 'warn'}>{on(6) ? t.finalStatus : t.initialStatus}</Tag>
+        </p>
+        <p className={cls('scn__line scn__line--boxed', !on(2) && 'is-flag')}>
+          <span className="scn__line-main"><strong>{t.invoice}</strong><span>{t.taskTitle}</span></span>
+        </p>
+        <dl className="scn__fields">
+          {t.fields.map((field) => <div key={field.label}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}
+        </dl>
+        <div className={cls('scn__slot scn__b', on(4) && 'is-on')}>
+          <p className="scn__line"><span className="scn__line-main"><strong>{t.document}</strong><span>{t.documentSub}</span></span><Check size={16} aria-hidden="true" /></p>
+        </div>
+        <Note on={on(6)}>{t.note}</Note>
+      </div>
+      <div className={cls('scn__card scn__card--lift', on(2) && 'is-on')}>
+        <p className="scn__head"><span className="scn__head-main"><strong>{t.taskTitle}</strong><span>{t.taskSub}</span></span></p>
+        <ol className="scn__trail">
+          {t.trail.map((item, i) => <li key={item.title} className={on(i + 2) ? (i === 0 ? 'is-bad' : 'is-good') : undefined}>
+            <strong><Fill on={on(i + 2)} width={140}>{item.title}</Fill></strong>
+            <span><Fill on={on(i + 3)} width={180}>{item.body}</Fill></span>
+          </li>)}
+        </ol>
+        <Press shown={on(5)} pressed={on(6)} label={t.action} done={t.completed} />
+      </div>
+    </div>
+  )
+}

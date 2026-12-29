@@ -7,6 +7,9 @@ import { INFO_COPY, INFO_PAGES } from './copyInfoPages.js'
 import { ABOUT_COPY } from './copyAbout.js'
 import { OVERVIEW_COPY } from './copyOverview.js'
 import { ERP_COPY } from './copyErp.js'
+import { AR_COPY, AR_WORKFLOW_PAGES, platformBookingCopy } from './copyAr.js'
+import { arWorkflowCopy } from './copyArWorkflows.js'
+import { AR_DEMO_COPY } from './copyArDemo.js'
 
 // All landing-page copy in both languages. One object per section.
 // The top-level section blocks are the AR (customer AP portal) product; the
@@ -2005,8 +2008,7 @@ export const LANG_PATH = { en: '/', es: '/es' }
 // what to render, so adding a page here is enough to get it built.
 export const ROUTES = {
   en: {
-    // Platform home. Each product behind it has its own home, booking page
-    // and thank-you page so a CTA never sends a visitor into the other funnel.
+    // Wholesaler platform home, with AR emphasized alongside the other modules.
     home: '/',
     // The platform overview, where the header's Platform › Overview leads.
     overview: '/platform',
@@ -2014,6 +2016,9 @@ export const ROUTES = {
     // How Anytrail sits on the ERP, where Platform › ERP connections leads.
     erp: '/erp',
     arHome: '/ar',
+    portalAutomation: '/customer-portal-automation',
+    deductionsManagement: '/deductions-management',
+    deliveryReceipts: '/proof-of-delivery',
     crmHome: '/crm',
     crmSchedule: '/crm/schedule',
     crmThanks: '/crm/thanks',
@@ -2058,6 +2063,9 @@ export const ROUTES = {
     integrations: '/es/integraciones',
     erp: '/es/erp',
     arHome: '/es/ar',
+    portalAutomation: '/es/automatizacion-portales-clientes',
+    deductionsManagement: '/es/gestion-deducciones',
+    deliveryReceipts: '/es/comprobantes-de-entrega',
     crmHome: '/es/crm',
     crmSchedule: '/es/crm/agenda',
     crmThanks: '/es/crm/gracias',
@@ -2117,8 +2125,8 @@ export const CLUSTER_PAGES = ['speedToLead', 'manufacturingCrm', 'rfqAutomation'
 export const NOINDEX_PAGES = ['thanks', 'crmThanks', 'demo', 'bookDemo', 'schedule', 'crmSchedule', 'privacyCopilot', 'inboundDemo', 'quoteDemo', 'supplierPrice', 'siniestrosDemo', 'celdasDemo', 'grubpakDemo', 'whatsappGuide', 'metaGuide']
 
 // Which product each page belongs to. Pages listed under crm read the CRM
-// copy and send their CTAs to the CRM booking page; every other page (except
-// the platform home) is the AR product, which is what the base COPY holds.
+// copy and send their CTAs to the CRM booking page. The platform home and
+// demo retain all modules; AR workflow pages use the accounts receivable copy.
 const CRM_PAGES = [
   'crmHome', 'crmSchedule', 'crmThanks',
   'demo', 'inboundDemo', 'quoteDemo', 'supplierPrice',
@@ -2127,7 +2135,9 @@ const CRM_PAGES = [
 ]
 
 // Pages of the platform as a whole, not of one product.
-const PLATFORM_PAGES = ['home', 'overview', 'integrations', 'erp', 'bookDemo', 'caseHidrorey', 'caseGrubpak', 'caseIppsa', ...INFO_PAGES, 'about']
+const PLATFORM_PAGES = ['home', 'bookDemo', 'overview', 'integrations', 'erp', 'caseHidrorey', 'caseGrubpak', 'caseIppsa', ...INFO_PAGES, 'about']
+
+export { AR_WORKFLOW_PAGES }
 
 export function productFor(page) {
   if (PLATFORM_PAGES.includes(page)) return null
@@ -2136,28 +2146,48 @@ export function productFor(page) {
 
 // The home, booking and thank-you page of each product.
 export const PRODUCT_PAGES = {
-  ar: { home: 'arHome', schedule: 'schedule', thanks: 'thanks' },
+  ar: { home: 'home', schedule: 'bookDemo', thanks: 'thanks' },
   crm: { home: 'crmHome', schedule: 'crmSchedule', thanks: 'crmThanks' },
 }
 
-// Route of a product's home/schedule/thanks page. The platform pages have no
-// product of their own: their "book a call" goes to the book-a-demo page,
-// and a booking made there lands on the CRM thank-you page, the product that
-// is live today.
+// AR is the primary acquisition funnel. Existing CRM booking and confirmation
+// URLs remain specific to the sales product; neutral pages use the AR offer.
 export function productRoute(lang, page, kind) {
   const product = productFor(page)
   if (!product && kind === 'schedule') return ROUTES[lang].bookDemo
-  return ROUTES[lang][PRODUCT_PAGES[product ?? 'crm'][kind]]
+  return ROUTES[lang][PRODUCT_PAGES[product ?? 'ar'][kind]]
 }
 
-// The copy a page renders: the base COPY, with the CRM blocks laid over it
-// for CRM pages. `platform` (the home page) rides along on every page because
-// the navbar and footer read it when there is no product.
+// Product overrides share the original error/form labels. Platform copy rides
+// along on every page for secondary navigation and existing product pages.
 export function copyFor(lang, page) {
-  const base = productFor(page) === 'crm'
+  const product = productFor(page)
+  const ar = AR_COPY[lang]
+  const base = product === 'crm'
     ? { ...COPY[lang], ...CRM_COPY[lang] }
-    : COPY[lang]
-  return { ...base, platform: PLATFORM_COPY[lang], integrations: INTEGRATIONS_COPY[lang], bookDemo: BOOK_DEMO_COPY[lang], ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang], ...ABOUT_COPY[lang], ...OVERVIEW_COPY[lang], ...ERP_COPY[lang] }
+    : product === 'ar'
+      ? {
+          ...COPY[lang], ...ar,
+          schedule: { ...COPY[lang].schedule, ...ar.schedule, form: { ...COPY[lang].schedule.form, note: ar.schedule.formNote } },
+          thanks: { ...COPY[lang].thanks, ...ar.thanks },
+        }
+      : COPY[lang]
+  const platform = PLATFORM_COPY[lang]
+  const modules = platform.modules.items
+  return {
+    ...base,
+    arDemo: AR_DEMO_COPY[lang],
+    platform: {
+      ...platform,
+      modules: {
+        ...platform.modules,
+        items: [...modules.filter((m) => m.id === 'ar'), ...modules.filter((m) => m.id !== 'ar')],
+      },
+    },
+    integrations: INTEGRATIONS_COPY[lang], bookDemo: platformBookingCopy(lang, BOOK_DEMO_COPY[lang]),
+    ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang], ...ABOUT_COPY[lang],
+    ...OVERVIEW_COPY[lang], ...ERP_COPY[lang], ...arWorkflowCopy(lang),
+  }
 }
 
 // <head> metadata for a page. Product homes use the top-level meta block;

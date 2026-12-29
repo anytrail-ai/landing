@@ -4,6 +4,10 @@
 // shows is decided in the scene's view, purely from the beat number, so a
 // pill can jump anywhere and the screen is always in a consistent state.
 export const SCENE_BEATS = {
+  arTask: {
+    beats: [1000, 900, 1000, 1100, 1200, 1100, 2800],
+    steps: [0, 2, 5],
+  },
   crm: {
     beats: [900, 900, 1300, 1300, 800, 600, 600, 1400, 1100, 1300, 2800],
     steps: [0, 4, 8],

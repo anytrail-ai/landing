@@ -30,7 +30,7 @@ function Thanks() {
   // A booking landed here, so tell Meta it was a lead. Standard event name on
   // purpose: it is what the ad account optimises on.
   useEffect(() => {
-    metaTrack('Lead', { content_name: crm ? 'commercial_process_review' : 'ap_portal_demo' })
+    metaTrack('Lead', { content_name: crm ? 'commercial_process_review' : 'platform_walkthrough' })
   }, [crm])
 
   return (
@@ -46,9 +46,9 @@ function Thanks() {
         <p className="thanks__demo-lead">{c.demoLead}</p>
         <a
           className="thanks__demo"
-          href={crm ? ROUTES[lang].demo : 'https://www.linkedin.com/company/anytrail'}
+          href={crm ? ROUTES[lang].demo : ROUTES[lang].overview}
           onClick={() =>
-            track('demo_cta_click', { location: 'thanks', lang, dest: crm ? 'demo' : 'linkedin', product })
+            track('demo_cta_click', { location: 'thanks', lang, dest: crm ? 'demo' : 'overview', product })
           }
         >
           {c.demoCta}

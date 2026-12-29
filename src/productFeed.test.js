@@ -24,6 +24,6 @@ describe('product feed', () => {
     const lines = productFeedCsv(SITE).trimEnd().split('\n')
     expect(lines[0]).toMatch(/^item_id,title,description,url,/)
     expect(lines).toHaveLength(productFeedRows(SITE).length + 1)
-    expect(lines[1]).toContain('"Every inquiry is answered')
+    expect(lines.find((line) => line.startsWith('anytrail-crm,'))).toContain('"Every inquiry is answered')
   })
 })

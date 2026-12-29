@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Check } from 'lucide-react'
+import { Check, Pause, Play } from 'lucide-react'
 import { SCENE_BEATS } from './sceneBeats'
-import { ArScene, CrmScene, InventoryScene, SourcingScene } from './SceneViews'
+import { ArScene, ArTaskScene, CrmScene, InventoryScene, SourcingScene } from './SceneViews'
 
-const VIEWS = { crm: CrmScene, sourcing: SourcingScene, inventory: InventoryScene, ar: ArScene }
+const VIEWS = { crm: CrmScene, sourcing: SourcingScene, inventory: InventoryScene, ar: ArScene, arTask: ArTaskScene }
 
 // A module's demo: one small product screen that changes in beats, with
 // three step pills underneath saying where in the story it is. This is the
@@ -21,7 +21,7 @@ const subscribeReduced = (notify) => {
 }
 const readReduced = () => window.matchMedia(REDUCED).matches
 
-function ModuleScene({ id, scene, stepsLabel }) {
+function ModuleScene({ id, scene, stepsLabel, playbackControls = false }) {
   const { beats, steps } = SCENE_BEATS[id]
   const View = VIEWS[id]
   const last = beats.length - 1
@@ -31,6 +31,7 @@ function ModuleScene({ id, scene, stepsLabel }) {
   // with reduced motion: the beat a pill last asked for, else the finished scene
   const [stillBeat, setStillBeat] = useState(null)
   const [playing, setPlaying] = useState(false)
+  const [paused, setPaused] = useState(false)
   const ref = useRef(null)
   const beat = still ? (stillBeat ?? last) : playBeat
 
@@ -52,13 +53,13 @@ function ModuleScene({ id, scene, stepsLabel }) {
   // One timer per beat, restarted whenever the beat changes, so a jump gets
   // its beat's full time.
   useEffect(() => {
-    if (!playing || still) return undefined
+    if (!playing || still || paused) return undefined
     const timer = setTimeout(
       () => setPlayBeat((b) => (b === last ? 0 : b + 1)),
       beats[playBeat],
     )
     return () => clearTimeout(timer)
-  }, [playing, still, playBeat, beats, last])
+  }, [playing, still, paused, playBeat, beats, last])
 
   // the step a beat belongs to: the last one that has started
   const step = steps.reduce((found, start, i) => (beat >= start ? i : found), 0)
@@ -71,6 +72,7 @@ function ModuleScene({ id, scene, stepsLabel }) {
         <View beat={beat} t={scene.t} />
       </div>
 
+      <div className="scene__footer">
       <ol className="scene__steps" aria-label={stepsLabel}>
         {scene.steps.map((label, i) => (
           <li key={label}>
@@ -86,6 +88,10 @@ function ModuleScene({ id, scene, stepsLabel }) {
           </li>
         ))}
       </ol>
+      {playbackControls && !still && <button type="button" className="scene__playback" aria-label={paused ? scene.play : scene.pause} aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+        {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+      </button>}
+      </div>
     </figure>
   )
 }

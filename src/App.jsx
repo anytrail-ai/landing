@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
+import ArLanding from './pages/ArLanding'
 import Platform from './pages/Platform'
 import Overview from './pages/Overview'
 import Integrations from './pages/Integrations'
@@ -31,7 +32,7 @@ const PAGES = {
   overview: Overview,
   integrations: Integrations,
   erp: Erp,
-  arHome: Home,
+  arHome: ArLanding,
   crmHome: Home,
   crmSchedule: Schedule,
   crmThanks: Thanks,
@@ -54,6 +55,9 @@ const PAGES = {
   speedToLead: () => <ClusterPage copyKey="speedToLead" />,
   manufacturingCrm: () => <ClusterPage copyKey="manufacturingCrm" />,
   rfqAutomation: () => <ClusterPage copyKey="rfqAutomation" />,
+  portalAutomation: () => <ClusterPage copyKey="portalAutomation" />,
+  deductionsManagement: () => <ClusterPage copyKey="deductionsManagement" />,
+  deliveryReceipts: () => <ClusterPage copyKey="deliveryReceipts" />,
   caseHidrorey: () => <CaseStudy copyKey="caseHidrorey" />,
   caseGrubpak: () => <CaseStudy copyKey="caseGrubpak" />,
   caseIppsa: () => <CaseStudy copyKey="caseIppsa" />,

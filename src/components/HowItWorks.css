@@ -180,6 +180,45 @@
   }
 }
 
+/* A product-page walkthrough is a short sequence, not a second long landing. */
+.how--compact .how__pin {
+  display: none;
+}
+
+.how--compact .how__walk {
+  display: block;
+  border: 0;
+}
+
+.how--compact .how__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.how--compact .how__step {
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 24px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.how--compact .how__step-title {
+  font-size: 25px;
+}
+
+.how--compact .how__step-body {
+  font-size: 16px;
+}
+
+@media (max-width: 820px) {
+  .how--compact .how__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .how__pin-num {
     animation: none;

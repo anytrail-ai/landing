@@ -1,6 +1,8 @@
 # Anytrail Landing
 
-Marketing landing page for **Anytrail**, which builds AI sales agents for businesses. Our first agent replies to customers 24/7 and becomes an expert in a business in one click, answering questions and recommending the right next step, day or night.
+Marketing website for **Anytrail**, a platform for industrial distributors and wholesalers covering accounts receivable, CRM, sourcing and inventory. Accounts receivable is the current commercial emphasis: customer portals, deductions and delivery receipts coordinated with logistics providers. The homepage retains the platform's original design and product demonstration.
+
+The primary homepage and demo funnel are available in English and Spanish. The three AR workflow pages are `/customer-portal-automation`, `/deductions-management`, and `/proof-of-delivery`, with localized Spanish URLs. Existing CRM/sales pages retain their own booking flow. AR customer stories will be added once customer-specific results and attribution are confirmed.
 
 Built with **React** + **Vite**, deployed on **Vercel**.
 

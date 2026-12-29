@@ -1,0 +1,174 @@
+/* The AR page uses the main landing's type, palette, scene engine and CTA. */
+.arhero .hero__title {
+  max-width: 21ch;
+}
+
+.arhero .hero__subtitle {
+  max-width: 720px;
+}
+
+.ar-demo {
+  margin: 64px auto 0;
+  width: 100%;
+  max-width: 1080px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+  scroll-margin-top: 88px;
+  text-align: left;
+}
+
+.ar-demo__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.ar-demo__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.ar-demo__brand img {
+  object-fit: contain;
+}
+
+.ar-demo__tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ar-demo__tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-bottom: -1px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ar-demo__tabs button[aria-selected="true"] {
+  border-bottom-color: var(--text-strong);
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.ar-demo__tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.ar-demo .scene {
+  border: 0;
+  border-radius: 0;
+  padding: 28px;
+}
+
+.ar-demo .scene__screen {
+  min-height: 320px;
+}
+
+.ar-landing-sections .band__head {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.ar-landing-sections .band__label {
+  margin: 0;
+}
+
+.ar-landing-sections .band__title {
+  max-width: 28ch;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.12;
+}
+
+.ar-landing-sections .how--compact {
+  padding-top: 0;
+  padding-bottom: 72px;
+}
+
+.ar-landing-sections .how--compact .band__inner {
+  padding-top: 64px;
+  gap: 32px;
+}
+
+.ar-landing-sections .how--compact .band__title {
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.scene__footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scene__playback {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.scene__playback:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .ar-demo {
+    margin-top: 40px;
+  }
+
+  .ar-demo__header {
+    padding: 16px;
+  }
+
+  .ar-demo__tabs {
+    padding: 0 10px;
+    gap: 0;
+  }
+
+  .ar-demo__tabs button {
+    flex: 1;
+    gap: 5px;
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .ar-demo__tabs svg {
+    display: none;
+  }
+
+  .ar-demo .scene {
+    padding: 14px;
+  }
+
+  .ar-demo .scene__screen {
+    min-height: 0;
+  }
+}

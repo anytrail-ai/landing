@@ -3,7 +3,7 @@ import Band from './Band'
 import './HowItWorks.css'
 import { useLanguage } from '../i18n/useLanguage'
 
-function HowItWorks() {
+function HowItWorks({ compact = false }) {
   const { copy } = useLanguage()
   const c = copy.how
   const [active, setActive] = useState(0)
@@ -29,11 +29,11 @@ function HowItWorks() {
   const pad = (n) => String(n).padStart(2, '0')
 
   return (
-    <Band tone="moss" label={c.label} title={c.title} intro={c.intro} className="how">
+    <Band tone={compact ? 'paper' : 'moss'} label={c.label} title={c.title} intro={c.intro} className={`how${compact ? ' how--compact' : ''}`}>
       {/* Two entry points, then one shared path. The entries are alternatives,
           not a sequence, so they are an unnumbered ul; only the shared path is
           ordered. */}
-      <div className="how__block">
+      {!compact && <div className="how__block">
         <h3 className="how__group-label">{c.entriesLabel}</h3>
         <ul className="how__entries">
           {c.entries.map((entry, i) => (
@@ -46,7 +46,7 @@ function HowItWorks() {
             </li>
           ))}
         </ul>
-      </div>
+      </div>}
 
       <div className="how__block">
         <h3 className="how__group-label">{c.sharedLabel}</h3>
@@ -74,6 +74,7 @@ function HowItWorks() {
             {c.steps.map((step, i) => (
               <li
                 key={step.title}
+                data-reveal={compact ? '' : undefined}
                 ref={(el) => {
                   stepRefs.current[i] = el
                 }}

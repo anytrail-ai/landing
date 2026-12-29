@@ -8,7 +8,7 @@ export const PLATFORM_COPY = {
     meta: {
       title: 'Anytrail - AI for wholesalers',
       description:
-        'Anytrail is one platform on top of your ERP for distributors and industrial suppliers: CRM, sourcing, inventory and accounts receivable, with AI agents doing the routine work.',
+        'Anytrail is one platform on top of your ERP for wholesale distributors: accounts receivable, CRM, sourcing and inventory, with AI agents doing the routine work.',
       ogLocale: 'en_US',
     },
     navCta: 'Book a call',
@@ -55,13 +55,13 @@ export const PLATFORM_COPY = {
       // The headline is `lead` plus one of `phrases`, which take turns.
       lead: 'For distributors, AI that',
       phrases: [
+        'gets you paid',
         'drafts orders and quotes',
         'forecasts demand',
         'finds sales opportunities',
-        'gets you paid',
       ],
       subtitle:
-        'Anytrail plugs into your ERP and the tools around it, and puts AI agents to work on the routine jobs in sales, operations and finance.',
+        'Anytrail plugs into your ERP and the tools around it, with AI agents for accounts receivable, sales and operations. Start with customer portals, deductions and delivery documents, and add the modules your team needs.',
       cta: 'Book a call',
       secondary: 'Explore the platform',
     },
@@ -169,7 +169,7 @@ export const PLATFORM_COPY = {
       label: 'Platform',
       // The heading is `titleLead` plus one of `titlePhrases`, taking turns.
       titleLead: 'One platform to',
-      titlePhrases: ['win the next order', 'keep the right stock', 'get paid on time'],
+      titlePhrases: ['get paid on time', 'win the next order', 'keep the right stock'],
       intro:
         'Bring your data together once, and agents can work across all of it. Begin with one module and add the rest when you need them.',
       early: 'Early access',
@@ -328,8 +328,8 @@ export const PLATFORM_COPY = {
         {
           id: 'ar',
           name: 'Accounts receivable',
-          title: 'From shipped to paid, with nothing stuck in a portal.',
-          body: 'Track customer AP portal requirements, rejected invoices, missing documents and payment dates, so every blocked invoice has an owner and a next step.',
+          title: 'From shipped to paid, with every blocker accounted for.',
+          body: 'Handle customer portals, investigate deductions and get delivery receipts ready with logistics providers, so every invoice has the documents, owner and next action it needs.',
           page: 'arHome',
           scene: {
             ariaLabel: 'Three open invoices, one rejected by the customer portal. The agent finds the missing purchase order number in the original order email and resubmits. The invoice is approved with a payment date, and the amount at risk drops from $16,020 to $6,300.',
@@ -533,7 +533,7 @@ export const PLATFORM_COPY = {
     meta: {
       title: 'Anytrail - IA para mayoristas',
       description:
-        'Anytrail es una sola plataforma sobre tu ERP para distribuidores y proveedores industriales: CRM, abastecimiento, inventario y cuentas por cobrar, con agentes de IA que hacen el trabajo rutinario.',
+        'Anytrail es una plataforma sobre tu ERP para distribuidores mayoristas: cuentas por cobrar, CRM, abastecimiento e inventario, con agentes de IA que hacen el trabajo rutinario.',
       ogLocale: 'es_ES',
     },
     navCta: 'Agenda una llamada',
@@ -572,13 +572,13 @@ export const PLATFORM_COPY = {
     hero: {
       lead: 'Para distribuidores, IA que',
       phrases: [
+        'consigue que te paguen',
         'redacta pedidos y cotizaciones',
         'pronostica la demanda',
         'encuentra oportunidades de venta',
-        'consigue que te paguen',
       ],
       subtitle:
-        'Anytrail se conecta a tu ERP y a las herramientas que lo rodean, y pone agentes de IA a hacer el trabajo rutinario de ventas, operaciones y finanzas.',
+        'Anytrail se conecta a tu ERP y a las herramientas que lo rodean, con agentes de IA para cuentas por cobrar, ventas y operaciones. Empieza con portales, deducciones y comprobantes, y agrega los módulos que necesita tu equipo.',
       cta: 'Agenda una llamada',
       secondary: 'Explorar la plataforma',
     },
@@ -675,7 +675,7 @@ export const PLATFORM_COPY = {
     modules: {
       label: 'Plataforma',
       titleLead: 'Una plataforma para',
-      titlePhrases: ['ganar el siguiente pedido', 'tener el inventario correcto', 'cobrar a tiempo'],
+      titlePhrases: ['cobrar a tiempo', 'ganar el siguiente pedido', 'tener el inventario correcto'],
       intro:
         'Reúne tus datos una sola vez y los agentes pueden trabajar sobre todos. Empieza con un módulo y agrega los demás cuando los necesites.',
       early: 'Acceso anticipado',
@@ -827,7 +827,7 @@ export const PLATFORM_COPY = {
           id: 'ar',
           name: 'Cuentas por cobrar',
           title: 'De embarcado a cobrado, sin nada atorado en un portal.',
-          body: 'Da seguimiento a los requisitos de los portales de tus clientes, las facturas rechazadas, los documentos faltantes y las fechas de pago, para que cada factura bloqueada tenga responsable y siguiente paso.',
+          body: 'Gestiona portales de clientes, investiga deducciones y prepara comprobantes con proveedores logísticos, para que cada factura tenga sus documentos, un responsable y una siguiente acción.',
           page: 'arHome',
           scene: {
             ariaLabel: 'Tres facturas abiertas, una rechazada por el portal del cliente. El agente encuentra el número de orden de compra faltante en el correo del pedido original y la reenvía. La factura queda aprobada con fecha de pago y el monto en riesgo baja de $320,400 a $126,000.',

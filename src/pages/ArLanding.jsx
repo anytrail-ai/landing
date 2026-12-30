@@ -5,6 +5,7 @@ import HowItWorks from '../components/HowItWorks'
 import CtaLink from '../components/CtaLink'
 import ArWorkflowDemo from '../components/platform/ArWorkflowDemo'
 import ArCustomerStory from '../components/platform/ArCustomerStory'
+import ArPortals from '../components/platform/ArPortals'
 import Rollout from '../components/platform/Rollout'
 import FinalCta from '../components/platform/FinalCta'
 import { useLanguage } from '../i18n/useLanguage'
@@ -34,6 +35,7 @@ export default function ArLanding() {
             </div>
           </div>
           <ArWorkflowDemo />
+          <ArPortals />
         </div>
       </section>
       <div className="ar-landing-sections">

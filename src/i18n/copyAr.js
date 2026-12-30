@@ -4,11 +4,15 @@ import { PLATFORM_COPY } from './copyPlatform.js'
 // current scope; customer outcomes belong in case studies only when sourced.
 export const AR_WORKFLOW_PAGES = ['portalAutomation', 'deductionsManagement', 'deliveryReceipts']
 
+// Portal coverage confirmed by the founder. These are supported systems,
+// not customer logos or partner endorsements.
+export const AR_PORTALS = ['Oracle Cloud', 'BILL', 'Tungsten Network', 'Taulia', 'SAP Ariba', 'Coupa', 'Amazon Pay', 'JAGGAER']
+
 export const AR_COPY = {
   en: {
     meta: {
-      title: 'Customer AP Portal Automation for Distributors | Anytrail',
-      description: 'Manage invoice submissions, portal rejections, deductions and delivery documents across customer AP portals. See the Anytrail accounts receivable workflow.',
+      title: 'Accounts Receivable Automation for Distributors | Anytrail',
+      description: 'Accounts receivable automation for distributors and wholesalers. Connect customer portal submissions, deductions and delivery documents to your AR workflow.',
       ogLocale: 'en_US',
     },
     navbar: { cta: 'Book demo' },
@@ -24,15 +28,19 @@ export const AR_COPY = {
       link: 'Read Enersafety’s story',
     },
     hero: {
-      title: 'Get invoices through your customers’ payment process.',
-      subtitle: 'Anytrail brings customer portal work, deductions and delivery documents into your accounts receivable workflow. Give each invoice blocker an owner, the supporting evidence and a next step.',
+      title: 'Accounts receivable automation for distributors.',
+      subtitle: 'Automate invoice uploads across your customers’ portals. Check each package against their requirements and keep submissions, rejections, deductions and delivery documents in one accounts receivable workflow for distributors and wholesalers.',
       cta: 'See the AR workflow',
       ctaNote: 'A 30-minute walkthrough for AR, credit and finance teams. Bring one invoice blocked by a portal, a deduction or a missing delivery receipt.',
+    },
+    portals: {
+      title: 'Works with your customers’ portals',
+      body: 'Invoice checks, document uploads and submission status across the portals your customers use.',
     },
     benefits: {
       label: 'Accounts receivable', title: 'Work through the reasons an invoice is not ready to pay.',
       items: [
-        { title: 'Customer portal automation', body: 'Keep submission requirements, acceptance status and rejection reasons with the invoice, so the team knows what needs attention.' },
+        { title: 'Customer portal automation', body: 'Keep submission requirements, acceptance status and rejection reasons with the invoice, so the team knows what needs attention.', link: { page: 'portalAutomation', label: 'Explore invoice submissions' } },
         { title: 'Deductions management', body: 'Bring a short payment, its reason and the supporting documents together. Give the investigation and next action a clear owner.' },
         { title: 'Delivery receipts from third parties', body: 'Coordinate with logistics providers to get the delivery evidence the customer requires, and attach it to the right invoice.' },
       ],
@@ -52,8 +60,8 @@ export const AR_COPY = {
       ],
     },
     how: {
-      stepLabel: 'Step', label: 'How it works', title: 'From your ERP to a complete invoice package.',
-      intro: 'Bring invoices, customer requirements and supporting documents into one workflow. See what is ready, what is missing and what happens next.',
+      stepLabel: 'Step', label: 'How it works', title: 'From your ERP to portal acceptance.',
+      intro: 'Keep customer requirements, purchase orders, attachments and portal responses with the invoice through each submission.',
       entriesLabel: 'Who this is for',
       entries: [
         { title: 'AR, credit and billing teams', body: 'You manage customer portals, short payments and the documents required before an invoice can be accepted.' },
@@ -61,9 +69,9 @@ export const AR_COPY = {
       ],
       sharedLabel: 'The connected workflow',
       steps: [
-        { title: 'Connect the invoice', body: 'Start with the invoice and customer record from your ERP, together with the customer’s payment requirements.' },
-        { title: 'Gather the evidence', body: 'Bring portal responses, deduction details and delivery receipts from logistics into the same record.' },
-        { title: 'Move the invoice forward', body: 'Prepare the submission, resolve the exception or put the complete case in front of the person who can act.' },
+        { title: 'Bring the invoice from your ERP', body: 'Connect the invoice to its customer, purchase order and the documents needed for that account.' },
+        { title: 'Check the customer’s requirements', body: 'Review the invoice and supporting documents against the customer’s rules. Identify missing information before uploading.' },
+        { title: 'Submit and follow the response', body: 'Upload the invoice package, track acceptance or rejection and give each correction a clear owner and next action.' },
       ],
     },
     different: {
@@ -88,7 +96,7 @@ export const AR_COPY = {
     thanks: { meta: { title: 'Walkthrough confirmed | Anytrail', description: 'Your Anytrail walkthrough is booked.', ogLocale: 'en_US' }, title: 'Your walkthrough is booked.', body: 'Bring one workflow you want to improve: a portal issue, a deduction, a missing receipt or a sales and operations task. We will walk through it together.', demoLead: 'While you wait, explore the platform:', demoCta: 'Explore the platform', back: 'Back to Anytrail' },
   },
   es: {
-    meta: { title: 'Automatización de Portales de Cobro | Anytrail', description: 'Gestiona la entrega de facturas, rechazos, deducciones y comprobantes de entrega en portales de clientes con el flujo de cuentas por cobrar de Anytrail.', ogLocale: 'es_MX' },
+    meta: { title: 'Automatización de Cuentas por Cobrar para Distribuidores | Anytrail', description: 'Software de cuentas por cobrar para distribuidores y mayoristas. Conecta cargas en portales de clientes, deducciones y comprobantes de entrega en un solo flujo.', ogLocale: 'es_MX' },
     navbar: { cta: 'Ver demo' },
     customerStory: {
       label: 'Resultados de clientes',
@@ -102,15 +110,19 @@ export const AR_COPY = {
       link: 'Lee la historia de Enersafety',
     },
     hero: {
-      title: 'Lleva cada factura por el proceso de pago de tu cliente.',
-      subtitle: 'Anytrail reúne el trabajo en portales de clientes, las deducciones y los comprobantes de entrega en tu flujo de cuentas por cobrar. Cada bloqueo tiene un responsable, su evidencia y una siguiente acción.',
+      title: 'Automatiza las cuentas por cobrar de tu distribuidora.',
+      subtitle: 'Automatiza la carga de facturas en los portales de tus clientes. Revisa cada expediente contra sus requisitos y reúne cargas, rechazos, deducciones y comprobantes de entrega en un solo flujo de cuentas por cobrar para distribuidores y mayoristas.',
       cta: 'Ver el flujo de cobranza',
       ctaNote: 'Videollamada de 30 minutos para cuentas por cobrar, crédito y finanzas. Trae una factura detenida por un portal, una deducción o un comprobante faltante.',
+    },
+    portals: {
+      title: 'Conectado a los portales de tus clientes',
+      body: 'Revisa facturas, carga documentos y sigue el estado de cada envío en los portales que utilizan tus clientes.',
     },
     benefits: {
       label: 'Cuentas por cobrar', title: 'Resuelve lo que impide que una factura esté lista para pago.',
       items: [
-        { title: 'Automatización de portales de clientes', body: 'Reúne los requisitos de carga, el estado de aceptación y los motivos de rechazo junto a la factura para saber qué necesita atención.' },
+        { title: 'Automatización de portales de clientes', body: 'Reúne los requisitos de carga, el estado de aceptación y los motivos de rechazo junto a la factura para saber qué necesita atención.', link: { page: 'portalAutomation', label: 'Conoce la carga de facturas' } },
         { title: 'Gestión de deducciones', body: 'Conecta el pago incompleto, su motivo y los documentos de soporte. Asigna un responsable a la investigación y al siguiente paso.' },
         { title: 'Comprobantes de entrega con terceros', body: 'Coordina con transportistas y proveedores logísticos los comprobantes que pide el cliente y relaciónalos con la factura correcta.' },
       ],
@@ -124,11 +136,11 @@ export const AR_COPY = {
       ],
     },
     how: {
-      stepLabel: 'Paso', label: 'Cómo funciona', title: 'De tu ERP a un expediente completo.',
-      intro: 'Reúne facturas, requisitos del cliente y documentos de soporte en un solo flujo. Identifica qué está listo, qué falta y cuál es el siguiente paso.', entriesLabel: 'Para quién es',
+      stepLabel: 'Paso', label: 'Cómo funciona', title: 'De tu ERP a la aceptación en el portal.',
+      intro: 'Conserva los requisitos del cliente, las órdenes de compra, los anexos y las respuestas del portal junto a la factura durante cada carga.', entriesLabel: 'Para quién es',
       entries: [{ title: 'Cuentas por cobrar, crédito y facturación', body: 'Gestionas portales de clientes, pagos incompletos y los documentos necesarios para que acepten una factura.' }, { title: 'Finanzas de distribuidores y mayoristas', body: 'Necesitas entender el trabajo detrás del saldo por cobrar y quién debe resolver cada bloqueo.' }],
       sharedLabel: 'Un flujo conectado',
-      steps: [{ title: 'Conecta la factura', body: 'Parte de la factura y del cliente en tu ERP, junto con los requisitos de su proceso de pago.' }, { title: 'Reúne la evidencia', body: 'Integra respuestas del portal, detalles de la deducción y comprobantes de logística en el mismo registro.' }, { title: 'Haz avanzar la factura', body: 'Prepara la carga, resuelve la excepción o entrega el expediente completo a la persona que puede actuar.' }],
+      steps: [{ title: 'Conecta la factura de tu ERP', body: 'Relaciona la factura con el cliente, la orden de compra y los documentos que necesita esa cuenta.' }, { title: 'Revisa los requisitos del cliente', body: 'Verifica la factura y sus documentos contra las reglas del cliente. Identifica lo que falta antes de cargarla.' }, { title: 'Carga y sigue la respuesta', body: 'Sube el expediente, da seguimiento a la aceptación o al rechazo y asigna un responsable y un siguiente paso a cada corrección.' }],
     },
     different: {
       label: 'Cómo encaja', title: 'Conecta el trabajo alrededor de tu cartera.', usLabel: 'Anytrail',

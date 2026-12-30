@@ -1,5 +1,9 @@
 import Section from './Section'
 import ClosingCTA from './ClosingCTA'
+import CtaLink from './CtaLink'
+import ArCustomerStory from './platform/ArCustomerStory'
+import { ArrowRight } from 'lucide-react'
+import './Hero.css'
 import './ClusterPage.css'
 import { useLanguage } from '../i18n/useLanguage'
 import { ROUTES } from '../i18n/copy'
@@ -25,8 +29,17 @@ function ClusterPage({ copyKey }) {
               {p}
             </p>
           ))}
+          {c.heroCta && (
+            <div className="hero__actions">
+              <CtaLink className="hero__cta" location={`${copyKey}_hero`}>
+                {c.heroCta}<ArrowRight size={18} aria-hidden="true" />
+              </CtaLink>
+            </div>
+          )}
         </div>
       </header>
+
+      {c.showCustomerStory && <ArCustomerStory compact location="portal_results" />}
 
       {c.sections.map((section) => (
         <Section

@@ -6,6 +6,7 @@ import {
 } from '@aws-sdk/lib-dynamodb';
 import { TABLE_NAME, docClient, keys } from '../db';
 import { SCHEDULE } from './config';
+import type { LeadAttribution } from './attribution';
 import { dayKeyFor, horizonDayKeys, slotKeyFor } from './slots';
 
 export class SlotTakenError extends Error {
@@ -35,6 +36,9 @@ export class UnknownBookingError extends Error {
 }
 
 export interface Booking {
+  /** Stable across moves; older bookings predate attribution. */
+  bookingId?: string;
+  attribution?: LeadAttribution;
   slotStartUtc: string;
   name: string;
   email: string;

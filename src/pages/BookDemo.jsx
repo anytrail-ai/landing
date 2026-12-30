@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Check, ArrowLeft } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
 import { track, trackBookingSuccess } from '../analytics'
+import { bookingAttribution } from '../leadAttribution'
 import { LANGS, LANG_PATH, ROUTES, productRoute } from '../i18n/copy'
 import { bookSlot, openSlots } from './scheduleApi'
 import SlotPicker from './SlotPicker'
@@ -115,8 +116,9 @@ function BookDemo() {
         note: buildNote(card, interests, form.size),
         slotStartUtc: picked,
         lang,
+        attribution: await bookingAttribution(product ?? 'platform'),
       })
-      await trackBookingSuccess({ lang, product: product ?? 'platform', source: 'bookDemo' })
+      await trackBookingSuccess({ lang, product: product ?? 'platform', source: 'bookDemo', leadId: result.bookingId })
       // Same hand-off as /schedule: the thanks page shows the manage link in
       // case the confirmation email is slow.
       try {

@@ -57,7 +57,7 @@ export function track(event, properties = {}) {
 // GA4 works independently of the optional first-party telemetry collector.
 // Give its queued event a short chance to leave before the page redirects;
 // analytics errors or a blocked script must not trap a successful booking.
-export function trackBookingSuccess({ lang, product, source }) {
+export function trackBookingSuccess({ lang, product, source, leadId }) {
   track('booking_confirmed', { lang, product, source })
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
     return Promise.resolve()
@@ -74,6 +74,7 @@ export function trackBookingSuccess({ lang, product, source }) {
         product,
         language: lang,
         booking_source: source,
+        ...(typeof leadId === 'string' && /^[a-f\d-]{36}$/i.test(leadId) ? { lead_id: leadId } : {}),
         transport_type: 'beacon',
         event_callback: done,
         event_timeout: 800,

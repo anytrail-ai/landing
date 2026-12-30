@@ -5,8 +5,10 @@ import App from './App.jsx'
 import { routeFromPath } from './i18n/copy'
 import { initAnalytics } from './analytics'
 import { initMetaPixel } from './metaPixel'
+import { captureLeadAttribution } from './leadAttribution'
 
 const { lang, page } = routeFromPath(window.location.pathname)
+captureLeadAttribution()
 const container = document.getElementById('root')
 const tree = (
   <StrictMode>

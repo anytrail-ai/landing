@@ -19,7 +19,7 @@ export function acquisitionTouch(href, referrer, now = Date.now()) {
   const search = ref && /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com|search\.brave\.com)$/.test(ref.hostname)
   // Click IDs identify paid traffic, but the IDs themselves are not stored.
   const paidSearch = url.searchParams.has('gclid') || url.searchParams.has('msclkid')
-  const searchSource = ref?.hostname.endsWith('yahoo.com') ? 'yahoo' : ref?.hostname.endsWith('brave.com') ? 'brave' : ref?.hostname.replace(/^www\./, '').split('.')[0]
+  const searchSource = ref?.hostname === 'search.yahoo.com' ? 'yahoo' : ref?.hostname === 'search.brave.com' ? 'brave' : ref?.hostname.replace(/^www\./, '').split('.')[0]
   if (!source && !medium && !paidSearch && internal) return null
   return {
     source: source ?? (paidSearch ? (url.searchParams.has('msclkid') ? 'bing' : 'google') : search ? searchSource : ref && !internal ? ref.hostname : '(direct)'),

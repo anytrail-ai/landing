@@ -18,6 +18,14 @@ describe('booking acquisition context', () => {
       source: 'google', medium: 'organic', landingPath: '/ar', referrerHost: 'www.google.com', at: '1970-01-01T00:00:00.000Z',
     })
   })
+  it.each([
+    ['search.yahoo.com', 'yahoo', 'organic'],
+    ['search.brave.com', 'brave', 'organic'],
+    ['notyahoo.com', 'notyahoo.com', 'referral'],
+    ['notbrave.com', 'notbrave.com', 'referral'],
+  ])('classifies the exact search host %s', (host, source, medium) => {
+    expect(acquisitionTouch('https://www.anytrail.ai/ar', `https://${host}/search`)).toMatchObject({ source, medium })
+  })
   it('preserves the landing and source through a full-page navigation to the booking form', async () => {
     const { window, document } = browser()
     captureLeadAttribution()

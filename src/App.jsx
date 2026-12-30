@@ -58,6 +58,7 @@ const PAGES = {
   portalAutomation: () => <ClusterPage copyKey="portalAutomation" />,
   deductionsManagement: () => <ClusterPage copyKey="deductionsManagement" />,
   deliveryReceipts: () => <ClusterPage copyKey="deliveryReceipts" />,
+  caseEnersafety: () => <CaseStudy copyKey="caseEnersafety" />,
   caseHidrorey: () => <CaseStudy copyKey="caseHidrorey" />,
   caseGrubpak: () => <CaseStudy copyKey="caseGrubpak" />,
   caseIppsa: () => <CaseStudy copyKey="caseIppsa" />,

@@ -12,6 +12,17 @@ export const AR_COPY = {
       ogLocale: 'en_US',
     },
     navbar: { cta: 'Book demo' },
+    customerStory: {
+      label: 'Customer results',
+      title: 'Enersafety cut DSO from 39 to 31 days.',
+      body: 'Anytrail checks invoices and supporting documents against each customer’s requirements, then automates the uploads to their portals.',
+      metrics: [
+        { label: 'Days sales outstanding (DSO)', value: '39 → 31' },
+        { label: 'Invoice rejection rate', value: '12% → 2%' },
+      ],
+      period: 'DSO: October–December 2026 compared with Enersafety’s historical DSO before Anytrail.',
+      link: 'Read Enersafety’s story',
+    },
     hero: {
       title: 'Get invoices through your customers’ payment process.',
       subtitle: 'Anytrail brings customer portal work, deductions and delivery documents into your accounts receivable workflow. Give each invoice blocker an owner, the supporting evidence and a next step.',
@@ -79,6 +90,17 @@ export const AR_COPY = {
   es: {
     meta: { title: 'Automatización de Portales de Cobro | Anytrail', description: 'Gestiona la entrega de facturas, rechazos, deducciones y comprobantes de entrega en portales de clientes con el flujo de cuentas por cobrar de Anytrail.', ogLocale: 'es_MX' },
     navbar: { cta: 'Ver demo' },
+    customerStory: {
+      label: 'Resultados de clientes',
+      title: 'Enersafety redujo su DSO de 39 a 31 días.',
+      body: 'Anytrail revisa las facturas y sus documentos contra los requisitos de cada cliente y automatiza la carga en sus portales.',
+      metrics: [
+        { label: 'Días de cuentas por cobrar (DSO)', value: '39 → 31' },
+        { label: 'Tasa de rechazo de facturas', value: '12% → 2%' },
+      ],
+      period: 'DSO: octubre–diciembre de 2026 frente al DSO histórico de Enersafety antes de Anytrail.',
+      link: 'Lee la historia de Enersafety',
+    },
     hero: {
       title: 'Lleva cada factura por el proceso de pago de tu cliente.',
       subtitle: 'Anytrail reúne el trabajo en portales de clientes, las deducciones y los comprobantes de entrega en tu flujo de cuentas por cobrar. Cada bloqueo tiene un responsable, su evidencia y una siguiente acción.',

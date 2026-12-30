@@ -9,6 +9,14 @@ afterEach(() => {
 })
 
 describe('confirmed booking measurement', () => {
+  it('links the CRM booking by an opaque ID and never accepts an email as the lead ID', async () => {
+    const gtag = vi.fn((_type, _event, params) => params.event_callback())
+    vi.stubGlobal('window', { gtag })
+    await trackBookingSuccess({ lang: 'en', product: 'ar', source: 'bookDemo', leadId: '550e8400-e29b-41d4-a716-446655440012' })
+    expect(gtag.mock.calls[0][2].lead_id).toBe('550e8400-e29b-41d4-a716-446655440012')
+    await trackBookingSuccess({ lang: 'en', product: 'ar', source: 'bookDemo', leadId: 'person@example.com' })
+    expect(gtag.mock.calls[1][2].lead_id).toBeUndefined()
+  })
   it('sends a GA4 lead even when the optional telemetry collector is disabled', async () => {
     vi.useFakeTimers()
     const gtag = vi.fn()

@@ -30,7 +30,7 @@ const CUSTOMERS = [
   { name: 'Hidrorey Industrial', file: 'hidrorey-industrial', caseStudy: 'caseHidrorey' },
   { name: 'MPM Soluciones de Limpieza', file: 'mpm' },
   { name: 'Grubpak', file: 'grubpak', caseStudy: 'caseGrubpak' },
-  { name: 'Enersafety', file: 'enersafety', scale: 1.4 },
+  { name: 'Enersafety', file: 'enersafety', scale: 1.4, caseStudy: 'caseEnersafety' },
   { name: 'Industrium', file: 'industrium' },
   { name: 'Maillard', file: 'maillard' },
   { name: 'Ziga Pro Tools', file: 'ziga-pro-tools' },

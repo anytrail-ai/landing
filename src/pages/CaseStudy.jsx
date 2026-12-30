@@ -8,7 +8,7 @@ import '../components/ClusterPage.css'
 import './CaseStudy.css'
 
 // One customer case study, rendered entirely from its copy block (see
-// copyCaseStudies.js). The three pages differ only in what they say, so the
+// copyCaseStudies.js). The pages differ only in what they say, so the
 // shape lives here. A block without a quote or without points simply has
 // none: nothing is rendered for content the customer has not given us.
 function CaseStudy({ copyKey }) {

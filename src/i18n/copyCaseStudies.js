@@ -9,13 +9,81 @@
 // what we can stand behind. Results in particular: add a figure only once
 // the customer has given it.
 //
-// `caseStudyUi` is the text shared by all three pages.
+// `caseStudyUi` is the text shared by all case-study pages.
 export const CASE_STUDY_COPY = {
   en: {
     caseStudyUi: {
       eyebrow: 'Case study',
       factsLabel: 'At a glance',
       moreLabel: 'More case studies',
+    },
+    caseEnersafety: {
+      "meta": {
+        "title": "Enersafety case study: DSO from 39 to 31 days | Anytrail",
+        "description": "How Enersafety automates invoice and document uploads to customer portals with Anytrail, reducing DSO from 39 to 31 days and invoice rejections from 12% to 2%.",
+        "ogLocale": "en_US"
+      },
+      "name": "Enersafety",
+      "logo": "enersafety",
+      "h1": "Enersafety cuts DSO from 39 to 31 days with automated portal submissions",
+      "lede": [
+        "Enersafety automates invoice and supporting-document uploads to customer portals with Anytrail. Its DSO fell from 39 to 31 days, and invoice rejections fell from 12% to 2%."
+      ],
+      "facts": [
+        {
+          "label": "Days sales outstanding",
+          "value": "39 → 31 days"
+        },
+        {
+          "label": "Invoice rejections",
+          "value": "12% → 2%"
+        },
+        {
+          "label": "Uses",
+          "value": "Customer portal automation"
+        }
+      ],
+      "sections": [
+        {
+          "label": "The challenge",
+          "title": "An issued invoice still needed to reach the customer’s portal",
+          "paras": [
+            "Enersafety’s team uploaded invoices and supporting documents manually for each customer. With a high volume of invoices to handle, invoices and purchase orders were sometimes missed.",
+            "For Enersafety, the customer’s credit period starts when the invoice is approved. An invoice waiting to be uploaded could not reach that approval step, delaying the start of the payment terms. This made it difficult for the team to know when to expect payment and plan its liquidity."
+          ]
+        },
+        {
+          "label": "How they use Anytrail",
+          "title": "Check each customer’s requirements, then automate the upload",
+          "paras": [
+            "Anytrail automates uploading Enersafety’s invoices and supporting documents to customer portals. Before submission, it checks every invoice and its documents against the relevant customer’s requirements."
+          ],
+          "points": [
+            {
+              "title": "Requirements checked before submission",
+              "body": "Each invoice and its supporting documents are checked against the requirements of the customer receiving them."
+            },
+            {
+              "title": "Invoices and supporting documents submitted",
+              "body": "Anytrail automates the portal uploads that the team previously handled manually for each customer."
+            }
+          ]
+        },
+        {
+          "label": "The results",
+          "title": "Eight days lower DSO, with fewer rejected invoices",
+          "paras": [
+            "Enersafety’s DSO was 31 days in October–December 2026, compared with its historical DSO of 39 days before Anytrail. That is an 8-day reduction, or approximately 21%.",
+            "Invoice rejections also fell from 12% to 2% of all invoices, a decrease of 10 percentage points.",
+            "The work starts before the payment due date: getting the invoice and its supporting documents into the customer’s approval process is part of getting paid."
+          ]
+        }
+      ],
+      "closing": {
+        "title": "See how Anytrail handles your invoice submissions",
+        "body": "Thirty minutes, on your own customer portal process.",
+        "cta": "Book a demo"
+      }
     },
     caseHidrorey: {
       meta: {
@@ -199,6 +267,74 @@ export const CASE_STUDY_COPY = {
       factsLabel: 'En resumen',
       moreLabel: 'Más casos de éxito',
     },
+    caseEnersafety: {
+      "meta": {
+        "title": "Caso Enersafety: DSO de 39 a 31 días | Anytrail",
+        "description": "Cómo Enersafety automatiza la carga de facturas y documentos en portales de clientes con Anytrail: DSO de 39 a 31 días y rechazos del 12% al 2%.",
+        "ogLocale": "es_MX"
+      },
+      "name": "Enersafety",
+      "logo": "enersafety",
+      "h1": "Enersafety reduce su DSO de 39 a 31 días al automatizar la carga en portales",
+      "lede": [
+        "Enersafety automatiza con Anytrail la carga de facturas y documentos de soporte en los portales de sus clientes. Su DSO bajó de 39 a 31 días y la tasa de rechazo de facturas pasó del 12% al 2%."
+      ],
+      "facts": [
+        {
+          "label": "Días de cuentas por cobrar (DSO)",
+          "value": "39 → 31 días"
+        },
+        {
+          "label": "Rechazos de facturas",
+          "value": "12% → 2%"
+        },
+        {
+          "label": "Usa",
+          "value": "Automatización de portales de clientes"
+        }
+      ],
+      "sections": [
+        {
+          "label": "El reto",
+          "title": "Emitir la factura no completaba el proceso",
+          "paras": [
+            "El equipo de Enersafety cargaba manualmente las facturas y los documentos de soporte en el portal de cada cliente. Con un alto volumen de facturas por atender, algunas facturas y órdenes de compra quedaban sin cargar.",
+            "Para Enersafety, el plazo de crédito del cliente comienza cuando la factura es aprobada. Una factura pendiente de cargar no podía llegar a esa aprobación y empezar a correr su plazo de pago. Esto dificultaba saber cuándo esperar los pagos y planear la liquidez."
+          ]
+        },
+        {
+          "label": "Cómo usan Anytrail",
+          "title": "Revisar los requisitos de cada cliente y automatizar la carga",
+          "paras": [
+            "Anytrail automatiza la carga de las facturas y sus documentos de soporte en los portales de clientes. Antes de enviarlos, revisa cada factura y sus documentos contra los requisitos del cliente correspondiente."
+          ],
+          "points": [
+            {
+              "title": "Requisitos revisados antes del envío",
+              "body": "Cada factura y sus documentos de soporte se revisan contra los requisitos del cliente que los recibe."
+            },
+            {
+              "title": "Facturas y documentos en el portal",
+              "body": "Anytrail automatiza las cargas en portales que el equipo antes hacía manualmente para cada cliente."
+            }
+          ]
+        },
+        {
+          "label": "Los resultados",
+          "title": "Ocho días menos de DSO y menos facturas rechazadas",
+          "paras": [
+            "Enersafety registró un DSO de 31 días entre octubre y diciembre de 2026, frente a su DSO histórico de 39 días antes de Anytrail. La reducción fue de 8 días, aproximadamente un 21%.",
+            "La tasa de rechazo también bajó del 12% al 2% de todas las facturas: una disminución de 10 puntos porcentuales.",
+            "El trabajo empieza antes de la fecha de vencimiento: llevar la factura y sus documentos al proceso de aprobación del cliente también forma parte de cobrar."
+          ]
+        }
+      ],
+      "closing": {
+        "title": "Mira cómo Anytrail gestiona la carga de tus facturas",
+        "body": "Treinta minutos, sobre el proceso de portales de tus propios clientes.",
+        "cta": "Agenda una demo"
+      }
+    },
     caseHidrorey: {
       meta: {
         title: 'Caso de éxito Hidrorey: 18% de crecimiento anual | Anytrail',
@@ -379,4 +515,4 @@ export const CASE_STUDY_COPY = {
 
 // The case study pages, in the order they are listed under "More case
 // studies". Also the keys of ROUTES and of the copy above.
-export const CASE_STUDY_PAGES = ['caseHidrorey', 'caseGrubpak', 'caseIppsa']
+export const CASE_STUDY_PAGES = ['caseEnersafety', 'caseHidrorey', 'caseGrubpak', 'caseIppsa']

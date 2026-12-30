@@ -131,7 +131,7 @@ export const INFO_COPY = {
       meta: {
         title: 'Case studies | Anytrail',
         description:
-          'How distributors and industrial suppliers run sales, quoting and customer conversations on Anytrail.',
+          'How customers use Anytrail for accounts receivable, sales, quoting and customer conversations, with stories from Enersafety, Hidrorey, Grubpak and IPPSA.',
         ogLocale: 'en_US',
       },
       hero: {
@@ -270,7 +270,7 @@ export const INFO_COPY = {
       meta: {
         title: 'Casos de éxito | Anytrail',
         description:
-          'Cómo distribuidores y proveedores industriales llevan sus ventas, cotizaciones y conversaciones con clientes en Anytrail.',
+          'Cómo los clientes usan Anytrail para cuentas por cobrar, ventas y cotizaciones, con historias de Enersafety, Hidrorey, Grubpak e IPPSA.',
         ogLocale: 'es_ES',
       },
       hero: {

@@ -94,8 +94,13 @@ export function arWorkflowCopy(lang) {
       meta: { title: c.title, description: c.summary, ogLocale: es ? 'es_MX' : 'en_US' },
       sections: c.sections.map((s) => ({ ...s, label: '' })),
       limits: { title: es ? 'Define el alcance de tu flujo' : 'Scope your workflow', items: c.scope },
-      relatedLabel: es ? 'Flujos relacionados' : 'Related AR workflows',
-      related: AR_WORKFLOW_PAGES.filter((p) => p !== page).map((p) => ({ page: p, label: CONTENT[lang][p].navLabel })),
+      relatedLabel: page === 'portalAutomation'
+        ? (es ? 'Resultados y flujos relacionados' : 'Customer results and related workflows')
+        : (es ? 'Flujos relacionados' : 'Related AR workflows'),
+      related: [
+        ...(page === 'portalAutomation' ? [{ page: 'caseEnersafety', label: es ? 'Enersafety: DSO de 39 a 31 días' : 'Enersafety: DSO from 39 to 31 days' }] : []),
+        ...AR_WORKFLOW_PAGES.filter((p) => p !== page).map((p) => ({ page: p, label: CONTENT[lang][p].navLabel })),
+      ],
       closing: { title: c.closing, body: AR_COPY[lang].closing.body, cta: AR_COPY[lang].closing.cta },
     }]
   }))

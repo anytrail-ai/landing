@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { randomUUID } from 'node:crypto';
+import { optionalAttribution } from '../schedule/attribution';
 import { getSecret } from '../secrets';
 import { postSlack } from '../notify';
 import { SCHEDULE } from '../schedule/config';
@@ -52,6 +54,7 @@ export const bookSchema = z.object({
   website: z.string().trim().min(4).max(2048),
   note: z.string().trim().max(2000).default(''),
   lang: z.enum(['en', 'es']),
+  attribution: optionalAttribution,
 });
 
 export type BookInput = z.infer<typeof bookSchema>;
@@ -83,7 +86,7 @@ export async function openSlots(nowMs: number): Promise<string[]> {
 export async function book(
   input: BookInput,
   ip: string,
-): Promise<{ slotStartUtc: string; manageUrl: string }> {
+): Promise<{ slotStartUtc: string; manageUrl: string; bookingId: string }> {
   // Never trust the client's idea of what is bookable: re-derive it here.
   const open = await openSlots(Date.now());
   if (!open.includes(input.slotStartUtc)) throw new SlotUnavailableError();
@@ -98,6 +101,7 @@ export async function book(
     new Date(input.slotStartUtc).getTime() - Date.now() < 24 * 60 * 60 * 1000;
 
   const booking: Booking = {
+    bookingId: randomUUID(),
     slotStartUtc: input.slotStartUtc,
     name: input.name,
     email: input.email,
@@ -111,12 +115,13 @@ export async function book(
     sequence: 0,
     createdAt: new Date().toISOString(),
     ip,
+    ...(input.attribution ? { attribution: input.attribution } : {}),
   };
 
   await createBooking(booking);
   const manageUrl = await manageUrlFor(booking);
   await sendBookingEmails(booking, manageUrl);
-  return { slotStartUtc: booking.slotStartUtc, manageUrl };
+  return { slotStartUtc: booking.slotStartUtc, manageUrl, bookingId: booking.bookingId! };
 }
 
 /**

@@ -4,17 +4,17 @@ const CONTENT = {
   en: {
     portalAutomation: {
       navLabel: 'Customer portal automation',
-      title: 'Customer AP Portal Automation | Anytrail',
-      h1: 'Customer portal automation, from invoice submission to acceptance.',
-      summary: 'Manage the requirements, submissions and rejections that sit between sending an invoice and getting it accepted.',
-      lede: ['For an industrial distributor, sending the invoice is one step. The customer may still require a purchase order, a delivery receipt and a specific submission format before it can enter their payment process.', 'Anytrail focuses on the work in those customer AP portals: the package that must be submitted, what the portal returns and who owns the next action.'],
+      title: 'Invoice Submission Software for Customer AP Portals | Anytrail',
+      h1: 'Automate invoice submissions to your customers’ AP portals.',
+      summary: 'Automate invoice uploads to customer AP portals. Check invoices and supporting documents against each customer’s requirements and track acceptance or rejection.',
+      lede: ['Your invoice is ready in the ERP, but the customer still needs it uploaded to their portal with the right purchase order and supporting documents. Anytrail automates those submissions for distributors and wholesalers.', 'Check each invoice package against the customer’s requirements, upload the documents and follow the response. Your AR team can see which invoices have been accepted and which need a correction.'],
       sections: [
-        { title: 'Build the right package for each customer', paras: ['Start with the invoice and the customer’s requirements. Identify the purchase order, delivery evidence and other supporting documents that belong with it. A document that exists in an inbox still needs to be matched to the right invoice.', 'Keep those requirements with the account so the next submission starts from the customer’s actual process. Portal coverage and access are reviewed with your team.'] },
-        { title: 'Follow the status after submission', paras: ['Uploaded, accepted, rejected and approved describe different steps. A successful upload does not by itself confirm that the invoice has been accepted for payment.', 'Keep the portal response and rejection reason with the invoice. A correction should have an owner and a next action, including a request to a customer or logistics provider when the evidence is outside your company.'] },
-        { title: 'Connect the portal to the rest of AR', paras: ['A portal task may depend on a delivery receipt. A payment that arrives short may become a deduction investigation. Those are connected parts of the invoice-to-cash workflow, even when different people handle them.', 'In a walkthrough, choose one customer account and trace an invoice from your ERP through the portal. We review the required documents, handoffs, permissions and first rollout scope.'] },
+        { title: 'Check the invoice package before upload', paras: ['Start with the invoice, purchase order and supporting documents the customer requires. Check that the files and references match the invoice and meet that customer’s submission requirements.', 'Keep those requirements with the account so each submission follows the customer’s process. Missing documents have a clear next action before the invoice goes to the portal.'] },
+        { title: 'Submit invoices to your customers’ portals', paras: ['Automate uploading the invoice and supporting documents to the portal the customer uses. Keep the work around your existing ERP, where your team already manages invoices and receivables.', 'At Enersafety, the team previously uploaded invoices and documents manually for each customer. High invoice volumes meant some invoices and purchase orders were missed. Anytrail now checks the packages and automates the uploads.'] },
+        { title: 'Follow acceptance and resolve rejections', paras: ['Uploaded, accepted, rejected and approved describe different steps. Keep the portal response and rejection reason with the invoice so the team knows whether a document, reference or customer response needs attention.', 'Give each correction an owner and a next action. When a customer requires a delivery receipt, connect that request to the invoice it supports. See how the portal work fits into the wider accounts receivable workflow.'] },
       ],
       scope: ['Which portals and customer accounts to connect first.', 'The source of invoice data and the documents each portal requires.', 'Which actions need a person’s approval and who handles exceptions.'],
-      closing: 'Bring a portal rejection that keeps returning.',
+      closing: 'See how Anytrail handles your invoice submissions.',
     },
     deductionsManagement: {
       navLabel: 'Deductions management',
@@ -47,16 +47,16 @@ const CONTENT = {
   },
   es: {
     portalAutomation: {
-      navLabel: 'Automatización de portales de clientes', title: 'Automatización de Portales de Clientes | Anytrail',
-      h1: 'Automatiza el trabajo desde la carga de la factura hasta su aceptación.',
-      summary: 'Gestiona requisitos, cargas y rechazos entre enviar la factura y lograr que el cliente la acepte.',
-      lede: ['Para un distribuidor industrial, enviar la factura es solo un paso. El cliente puede pedir una orden de compra, un comprobante de entrega y un formato específico antes de iniciar su proceso de pago.', 'Anytrail se enfoca en el trabajo de esos portales: preparar el expediente, seguir la respuesta y asignar la siguiente acción.'],
+      navLabel: 'Automatización de portales de clientes', title: 'Carga de Facturas en Portales de Clientes | Anytrail',
+      h1: 'Automatiza la carga de facturas en los portales de tus clientes.',
+      summary: 'Automatiza la carga de tus facturas en portales de clientes. Revisa documentos y requisitos antes de subirlos y da seguimiento a la aceptación o al rechazo.',
+      lede: ['Tu factura está lista en el ERP, pero el cliente necesita que la subas a su portal con la orden de compra y los documentos que pide. Anytrail automatiza esas cargas para distribuidores y mayoristas.', 'Revisa cada factura y sus documentos contra los requisitos del cliente, carga el expediente y sigue la respuesta. Tu equipo de cuentas por cobrar puede identificar cuáles fueron aceptadas y cuáles necesitan una corrección.'],
       sections: [
-        { title: 'Prepara el expediente que pide cada cliente', paras: ['Parte de la factura y de los requisitos del cliente. Identifica la orden de compra, la evidencia de entrega y los documentos que deben acompañarla. Un archivo en el correo todavía necesita relacionarse con la factura correcta.', 'Conserva los requisitos junto a la cuenta para que la siguiente carga parta del proceso real del cliente. La cobertura y los accesos de cada portal se revisan con tu equipo.'] },
-        { title: 'Sigue lo que ocurre después de cargarla', paras: ['Cargada, aceptada, rechazada y aprobada son estados distintos. Poder subir un archivo no confirma que el cliente haya aceptado la factura para pago.', 'Mantén la respuesta y el motivo de rechazo junto a la factura. Cada corrección necesita un responsable y una siguiente acción, incluyendo la solicitud de evidencia a logística o al cliente.'] },
-        { title: 'Conecta el portal con el resto de cobranza', paras: ['Un pendiente del portal puede depender de un comprobante de entrega. Un pago incompleto puede convertirse en una investigación de deducción. Son partes conectadas del mismo flujo, aunque participen distintas personas.', 'En el recorrido elegimos una cuenta y seguimos una factura desde el ERP hasta el portal. Revisamos documentos, pasos entre equipos, permisos y el primer alcance de implementación.'] },
+        { title: 'Revisa el expediente antes de cargarlo', paras: ['Parte de la factura, la orden de compra y los documentos de soporte que pide el cliente. Verifica que los archivos y las referencias correspondan a la factura y cumplan los requisitos de carga de esa cuenta.', 'Conserva los requisitos junto al cliente para que cada carga siga su proceso. Si falta un documento, identifica el siguiente paso antes de enviar la factura al portal.'] },
+        { title: 'Carga tus facturas en los portales de tus clientes', paras: ['Automatiza la carga de la factura y sus documentos en el portal que utiliza el cliente. El flujo se conecta con tu ERP, donde tu equipo ya administra las facturas y las cuentas por cobrar.', 'En Enersafety, el equipo antes cargaba las facturas y los documentos manualmente para cada cliente. El volumen hacía que algunas facturas y órdenes de compra quedaran sin subir. Anytrail ahora revisa los expedientes y automatiza las cargas.'] },
+        { title: 'Sigue la aceptación y resuelve los rechazos', paras: ['Cargada, aceptada, rechazada y aprobada son estados distintos. Conserva la respuesta del portal y el motivo de rechazo junto a la factura para identificar qué documento, referencia o respuesta del cliente necesita atención.', 'Asigna un responsable y un siguiente paso a cada corrección. Si el cliente pide un comprobante de entrega, relaciona la solicitud con la factura que lo necesita. Conecta el trabajo del portal con el resto de cuentas por cobrar.'] },
       ],
-      scope: ['Qué portales y cuentas conectar primero.', 'De dónde salen las facturas y qué documentos requiere cada portal.', 'Qué acciones necesitan aprobación y quién atiende las excepciones.'], closing: 'Trae un rechazo del portal que sigue regresando.',
+      scope: ['Qué portales y cuentas conectar primero.', 'De dónde salen las facturas y qué documentos requiere cada portal.', 'Qué acciones necesitan aprobación y quién atiende las excepciones.'], closing: 'Conoce cómo Anytrail carga tus facturas en los portales de tus clientes.',
     },
     deductionsManagement: {
       navLabel: 'Gestión de deducciones', title: 'Gestión de Deducciones en Cuentas por Cobrar | Anytrail',
@@ -91,6 +91,8 @@ export function arWorkflowCopy(lang) {
     const c = CONTENT[lang][page]
     return [page, {
       ...c,
+      heroCta: page === 'portalAutomation' ? AR_COPY[lang].navbar.cta : undefined,
+      showCustomerStory: page === 'portalAutomation',
       meta: { title: c.title, description: c.summary, ogLocale: es ? 'es_MX' : 'en_US' },
       sections: c.sections.map((s) => ({ ...s, label: '' })),
       limits: { title: es ? 'Define el alcance de tu flujo' : 'Scope your workflow', items: c.scope },
@@ -98,7 +100,7 @@ export function arWorkflowCopy(lang) {
         ? (es ? 'Resultados y flujos relacionados' : 'Customer results and related workflows')
         : (es ? 'Flujos relacionados' : 'Related AR workflows'),
       related: [
-        ...(page === 'portalAutomation' ? [{ page: 'caseEnersafety', label: es ? 'Enersafety: DSO de 39 a 31 días' : 'Enersafety: DSO from 39 to 31 days' }] : []),
+        ...(page === 'portalAutomation' ? [{ page: 'arHome', label: es ? 'Cuentas por cobrar para distribuidores y mayoristas' : 'Accounts receivable automation for distributors' }, { page: 'caseEnersafety', label: es ? 'Enersafety: DSO de 39 a 31 días' : 'Enersafety: DSO from 39 to 31 days' }] : []),
         ...AR_WORKFLOW_PAGES.filter((p) => p !== page).map((p) => ({ page: p, label: CONTENT[lang][p].navLabel })),
       ],
       closing: { title: c.closing, body: AR_COPY[lang].closing.body, cta: AR_COPY[lang].closing.cta },

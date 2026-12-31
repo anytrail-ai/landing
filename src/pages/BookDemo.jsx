@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Check, ArrowLeft } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
-import { track, trackBookingSuccess } from '../analytics'
+import { track, trackBookingSuccess, trackFit } from '../analytics'
+import { FIT_QUESTIONS, markQualified, unfitReasons } from '../fit'
 import { bookingAttribution } from '../leadAttribution'
 import { LANGS, LANG_PATH, ROUTES, productRoute } from '../i18n/copy'
 import { bookSlot, openSlots } from './scheduleApi'
 import SlotPicker from './SlotPicker'
+import FitQuiz from './FitQuiz'
 import CustomerLogos from '../components/CustomerLogos'
 import { zoneLabel, localDateKey, subscribeNever, getServerZone } from './scheduleFormat'
 // For the day and time chips SlotPicker renders (.schedule-day and friends).
@@ -18,6 +20,10 @@ import './BookDemo.css'
 // same booking call /schedule makes; team size and interests travel in the
 // booking's note, so the backend needs nothing new.
 //
+// It is also the fit check ads lead to (page 'fitCheck'): the same card with four
+// questions first (src/fit.js). Those answers replace team size and interests,
+// and a visitor a call would not help goes to /not-a-fit instead.
+//
 // The page brings its own slim header and footer (see FULLSCREEN_PAGES in
 // App.jsx): there is nowhere to go from here but the form or back home.
 
@@ -28,14 +34,22 @@ function buildNote(c, interests, size) {
   return lines.join('\n')
 }
 
+function fitNote(c, answers) {
+  return FIT_QUESTIONS.map(
+    (q) => `${c.noteLabels[q.id]}: ${c.questions[q.id].options[answers[q.id]]}`,
+  ).join('\n')
+}
+
 function BookDemo() {
   const { lang, page, product, copy } = useLanguage()
-  const c = copy.bookDemo
+  const fit = page === 'fitCheck'
+  const c = fit ? copy.fitCheck : copy.bookDemo
   const card = c.card
   const s = copy.schedule
   const locale = lang === 'es' ? 'es-MX' : 'en-US'
 
-  const [step, setStep] = useState('details')
+  const [step, setStep] = useState(fit ? 'quiz' : 'details')
+  const [answers, setAnswers] = useState(null)
   const [form, setForm] = useState({ name: '', email: '', website: '', size: '' })
   const [interests, setInterests] = useState([])
   const [slots, setSlots] = useState([])
@@ -60,18 +74,18 @@ function BookDemo() {
         setDay(data.slots.length ? localDateKey(data.slots[0]) : null)
       })
       .catch((err) => {
-        track('schedule_error', { step: 'slots', code: err.message, source: 'bookDemo' })
+        track('schedule_error', { step: 'slots', code: err.message, source: page })
         setError(s.errors.generic)
       })
       .finally(() => setLoaded(true))
-  }, [s.errors])
+  }, [s.errors, page])
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
 
   function startForm() {
     if (formStarted.current) return
     formStarted.current = true
-    track('schedule_form_start', { lang, source: 'bookDemo' })
+    track('schedule_form_start', { lang, source: page })
   }
 
   function toggleInterest(name) {
@@ -87,6 +101,17 @@ function BookDemo() {
     cardRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' })
   }
 
+  function finishQuiz(given) {
+    const reasons = unfitReasons(given)
+    trackFit('fit_result', { lang, value: reasons.length ? 'not_fit' : 'fit', step: reasons.join('|') || undefined })
+    if (reasons.length) {
+      window.location.href = ROUTES[lang].notFit
+      return
+    }
+    setAnswers(given)
+    goTo('details')
+  }
+
   function submitDetails(e) {
     e.preventDefault()
     track('bookdemo_details_submit', { lang, interests: interests.length })
@@ -100,25 +125,27 @@ function BookDemo() {
 
   function pick(slot) {
     setPicked(slot)
-    track('schedule_slot_pick', { lang, source: 'bookDemo' })
+    track('schedule_slot_pick', { lang, source: page })
   }
 
   async function book() {
     if (!picked) return
     setBusy(true)
     setError(null)
-    track('schedule_submit', { lang, source: 'bookDemo' })
+    track('schedule_submit', { lang, source: page })
     try {
       const result = await bookSlot({
         name: form.name,
         email: form.email,
         website: form.website,
-        note: buildNote(card, interests, form.size),
+        note: fit ? fitNote(c, answers) : buildNote(card, interests, form.size),
+        ...(fit ? { fitAnswers: answers } : {}),
         slotStartUtc: picked,
         lang,
         attribution: await bookingAttribution(product ?? 'platform'),
       })
-      await trackBookingSuccess({ lang, product: product ?? 'platform', source: 'bookDemo', leadId: result.bookingId })
+      await trackBookingSuccess({ lang, product: product ?? 'platform', source: page, leadId: result.bookingId })
+      if (fit) markQualified()
       // Same hand-off as /schedule: the thanks page shows the manage link in
       // case the confirmation email is slow.
       try {
@@ -128,7 +155,7 @@ function BookDemo() {
       }
       window.location.href = productRoute(lang, page, 'thanks')
     } catch (err) {
-      track('schedule_error', { step: 'book', code: err.message, source: 'bookDemo' })
+      track('schedule_error', { step: 'book', code: err.message, source: page })
       setError(s.errors[err.message] ?? s.errors.generic)
       if (err.message === 'slot_taken') {
         openSlots()
@@ -150,7 +177,7 @@ function BookDemo() {
   const [reassureBefore, reassureAfter] = card.reassurance.split('{link}')
 
   return (
-    <div className="bookdemo">
+    <div className={fit ? 'bookdemo bookdemo--fit' : 'bookdemo'}>
       <header className="bookdemo__bar">
         <div className="bookdemo__bar-inner">
           <a className="bookdemo__logo" href={LANG_PATH[lang]} aria-label="Anytrail home">
@@ -205,7 +232,9 @@ function BookDemo() {
           </div>
 
           <div className="bookdemo__card" ref={cardRef}>
-            {step === 'details' ? (
+            {step === 'quiz' ? (
+              <FitQuiz c={c} lang={lang} onDone={finishQuiz} />
+            ) : step === 'details' ? (
               <form onSubmit={submitDetails} onFocus={startForm}>
                 <h2>{card.title}</h2>
                 <p className="bookdemo__card-intro">{card.intro}</p>
@@ -251,7 +280,7 @@ function BookDemo() {
                     onChange={set('website')}
                   />
                 </label>
-                <label>
+                {!fit && <label>
                   {card.size}
                   <select value={form.size} onChange={set('size')}>
                     <option value="">{card.sizePlaceholder}</option>
@@ -259,9 +288,9 @@ function BookDemo() {
                       <option key={size}>{size}</option>
                     ))}
                   </select>
-                </label>
+                </label>}
 
-                <fieldset>
+                {!fit && <fieldset>
                   <legend>{card.interestLabel}</legend>
                   <div className="bookdemo__chips">
                     {card.interests.map((name) => (
@@ -276,7 +305,7 @@ function BookDemo() {
                       </button>
                     ))}
                   </div>
-                </fieldset>
+                </fieldset>}
 
                 <button className="bookdemo__submit">{card.next}</button>
                 <p className="bookdemo__fine">

@@ -53,6 +53,18 @@ export function track(event, properties = {}) {
   if (queue.length >= 20) flush()
 }
 
+// Each step of the fit check, to our collector and to GA4, so either one can show
+// which question people stop at. Option ids only, never free text.
+export function trackFit(event, properties) {
+  track(event, properties)
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return
+  try {
+    window.gtag('event', event, { ...properties, transport_type: 'beacon' })
+  } catch {
+    /* analytics must never break the page */
+  }
+}
+
 // Called only after the booking API confirms success, never from a pageview.
 // GA4 works independently of the optional first-party telemetry collector.
 // Give its queued event a short chance to leave before the page redirects;

@@ -31,6 +31,9 @@ sessions = set()
 FUNNEL = ("schedule_slot_pick", "schedule_form_start", "schedule_submit")
 funnel = {step: set() for step in FUNNEL}
 errors = Counter()
+# Fit check: sessions that answered each question, and how checks ended.
+fit_steps = {}
+fit_results = Counter()
 clicks = []
 
 for it in items:
@@ -42,6 +45,11 @@ for it in items:
         cta[f"{ev}:{val(it, 'location') or '?'}"] += 1
     if ev in funnel:
         funnel[ev].add(val(it, "session"))
+    if ev == "fit_answer":
+        fit_steps.setdefault(val(it, "step") or "?", set()).add(val(it, "session"))
+    if ev == "fit_result":
+        why = val(it, "step")
+        fit_results[(val(it, "value") or "?") + (f" ({why})" if why else "")] += 1
     if ev == "schedule_error":
         errors[f"{val(it, 'step') or '?'}:{val(it, 'code') or '?'}"] += 1
     if ev == "scroll_depth":
@@ -66,7 +74,16 @@ if cta:
 else:
     print("    (none yet)")
 
-if page.startswith("schedule-"):
+if page.startswith("fitCheck-"):
+    print("\n  Fit check (sessions that answered each question):")
+    print(f"    {'pageview':<22} {len(sessions):>5}")
+    # The order the questions are asked in: src/fit.js.
+    for step in ("pain", "volume", "role", "timing"):
+        print(f"    {step:<22} {len(fit_steps.get(step, ())):>5}")
+    for k, n in fit_results.most_common():
+        print(f"    result {k:<15} {n:>5}")
+
+if page.startswith(("schedule-", "bookDemo-", "fitCheck-")):
     print("\n  Booking funnel (sessions; success = thanks pageviews):")
     print(f"    {'pageview':<22} {len(sessions):>5}")
     for step in FUNNEL:

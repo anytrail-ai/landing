@@ -2,6 +2,7 @@ import { CRM_COPY } from './copyCrm.js'
 import { PLATFORM_COPY } from './copyPlatform.js'
 import { INTEGRATIONS_COPY } from './copyIntegrations.js'
 import { BOOK_DEMO_COPY } from './copyBookDemo.js'
+import { FIT_CHECK_COPY } from './copyFitCheck.js'
 import { CASE_STUDY_COPY } from './copyCaseStudies.js'
 import { INFO_COPY, INFO_PAGES } from './copyInfoPages.js'
 import { ABOUT_COPY } from './copyAbout.js'
@@ -234,8 +235,8 @@ export const COPY = {
             "Lead forms on Facebook and Instagram. If you reach us through a Meta lead form, Meta sends us the fields you submitted: your name, email, phone number, and your answers to the questions on the form. Meta handles that form under its own data policy, which you see before you submit.",
             "LinkedIn lead forms. If you submit one of our LinkedIn forms, we receive the details you provide, such as your name, work email, company, job title and answers about customer portals and invoice blockers. We keep available lead or form identifiers and campaign details with the request so we can identify its source and avoid duplicate follow-ups. LinkedIn handles the form under its own privacy policy.",
             "WhatsApp and email. If you message us, we keep your number or address and the conversation so we can follow it up.",
-            "How you use this site. We record page views and clicks ourselves: which page, your language, the referring site, any campaign tags in the link, your window size, and where on the page you clicked. A random id in your browser tab groups one visit together and disappears when the tab closes. It is never linked to your name unless you fill in a form.",
-            "Google Analytics and, when configured, the Meta Pixel. The site uses these third-party analytics tools. Google Analytics gives us aggregate traffic statistics. The Meta Pixel tells Meta when someone visits this site or books a review, so we can measure our Facebook and Instagram ads and stop showing them to people who are not interested. Each sets a cookie in your browser (Google: _ga, Meta: _fbp) and receives your IP address, browser details and the pages you view; Meta may link that activity to your Meta account under its own data policy. Browser tracking protection or an ad blocker stops both, and the site works the same without them."
+            "How you use this site. We record page views and clicks ourselves: which page, your language, the referring site, any campaign tags in the link, the answers you pick in our fit check, your window size, and where on the page you clicked. A random id in your browser tab groups one visit together and disappears when the tab closes. It is never linked to your name unless you fill in a form.",
+            "Google Analytics and, when configured, the Meta Pixel. The site uses these third-party analytics tools. Google Analytics gives us aggregate traffic statistics, including the answers picked in our fit check. The Meta Pixel tells Meta when someone visits this site or books a review, and whether our fit check suggested a call (never your answers), so we can measure our Facebook and Instagram ads and stop showing them to people who are not interested. Each sets a cookie in your browser (Google: _ga, Meta: _fbp) and receives your IP address, browser details and the pages you view; Meta may link that activity to your Meta account under its own data policy. Browser tracking protection or an ad blocker stops both, and the site works the same without them."
           ]
         },
         {
@@ -1488,8 +1489,8 @@ export const COPY = {
             "Formularios en Facebook e Instagram. Si nos contactas a través de un formulario de clientes potenciales de Meta, Meta nos envía los campos que llenaste: tu nombre, correo, teléfono y tus respuestas a las preguntas del formulario. Meta maneja ese formulario bajo su propia política de datos, que ves antes de enviarlo.",
             "Formularios en LinkedIn. Si envías uno de nuestros formularios en LinkedIn, recibimos los datos que proporcionas, como nombre, correo de trabajo, empresa, cargo y respuestas sobre portales de clientes y bloqueos de facturas. Conservamos los identificadores de formulario o solicitud y los datos de campaña disponibles para reconocer el origen y evitar seguimientos duplicados. LinkedIn maneja el formulario conforme a su propia política de privacidad.",
             "WhatsApp y correo. Si nos escribes, guardamos tu número o dirección y la conversación para poder darle seguimiento.",
-            "Cómo usas este sitio. Registramos nosotros mismos las vistas de página y los clics: qué página, tu idioma, el sitio de origen, las etiquetas de campaña del enlace, el tamaño de tu ventana y en qué parte de la página hiciste clic. Un identificador aleatorio en la pestaña de tu navegador agrupa una visita y desaparece al cerrarla. Nunca se vincula con tu nombre a menos que llenes un formulario.",
-            "Google Analytics y, cuando está configurado, el Píxel de Meta. El sitio usa estas herramientas de analítica de terceros. Google Analytics nos da estadísticas agregadas de tráfico. El Píxel de Meta le avisa a Meta cuando alguien visita este sitio o agenda una revisión, para que podamos medir nuestros anuncios en Facebook e Instagram y dejar de mostrárselos a quien no le interesan. Cada una instala una cookie en tu navegador (Google: _ga, Meta: _fbp) y recibe tu dirección IP, datos de tu navegador y las páginas que ves; Meta puede vincular esa actividad con tu cuenta de Meta bajo su propia política de datos. La protección contra rastreo de tu navegador o un bloqueador de anuncios detiene ambas, y el sitio funciona igual sin ellas."
+            "Cómo usas este sitio. Registramos nosotros mismos las vistas de página y los clics: qué página, tu idioma, el sitio de origen, las etiquetas de campaña del enlace, las respuestas que eliges en nuestro diagnóstico, el tamaño de tu ventana y en qué parte de la página hiciste clic. Un identificador aleatorio en la pestaña de tu navegador agrupa una visita y desaparece al cerrarla. Nunca se vincula con tu nombre a menos que llenes un formulario.",
+            "Google Analytics y, cuando está configurado, el Píxel de Meta. El sitio usa estas herramientas de analítica de terceros. Google Analytics nos da estadísticas agregadas de tráfico, incluidas las respuestas elegidas en nuestro diagnóstico. El Píxel de Meta le avisa a Meta cuando alguien visita este sitio o agenda una revisión, y si nuestro diagnóstico sugirió una llamada (nunca tus respuestas), para que podamos medir nuestros anuncios en Facebook e Instagram y dejar de mostrárselos a quien no le interesan. Cada una instala una cookie en tu navegador (Google: _ga, Meta: _fbp) y recibe tu dirección IP, datos de tu navegador y las páginas que ves; Meta puede vincular esa actividad con tu cuenta de Meta bajo su propia política de datos. La protección contra rastreo de tu navegador o un bloqueador de anuncios detiene ambas, y el sitio funciona igual sin ellas."
           ]
         },
         {
@@ -2031,6 +2032,10 @@ export const ROUTES = {
     // The single-screen book-a-demo page (pitch left, booking card right),
     // where the platform home's "Book a call" buttons lead.
     bookDemo: '/demo',
+    // Where ads lead: four questions, then the same booking card as /demo.
+    // Meta audiences and ad links use both URLs, so the paths must stay stable.
+    fitCheck: '/fit-check',
+    notFit: '/not-a-fit',
     // Customer case studies, linked from the "Case study" label under a
     // customer's logo (CustomerLogos.jsx).
     // The short pages the header's menus lead to (pages/InfoPage.jsx).
@@ -2073,6 +2078,8 @@ export const ROUTES = {
     thanks: '/es/gracias',
     demo: '/es/demo-whatsapp',
     bookDemo: '/es/demo',
+    fitCheck: '/es/diagnostico',
+    notFit: '/es/por-ahora-no',
     about: '/es/nosotros',
     agents: '/es/agentes',
     partners: '/es/socios',
@@ -2124,7 +2131,7 @@ export const CLUSTER_PAGES = ['speedToLead', 'manufacturingCrm', 'rfqAutomation'
 // linked from every page (noindex, follow). privacyCopilot exists for the
 // Chrome Web Store listing; nothing on the site links to it, so listing it in
 // the sitemap made it an orphan.
-export const NOINDEX_PAGES = ['thanks', 'crmThanks', 'demo', 'bookDemo', 'schedule', 'crmSchedule', 'privacyCopilot', 'inboundDemo', 'quoteDemo', 'supplierPrice', 'siniestrosDemo', 'celdasDemo', 'grubpakDemo', 'whatsappGuide', 'metaGuide']
+export const NOINDEX_PAGES = ['thanks', 'crmThanks', 'demo', 'bookDemo', 'fitCheck', 'notFit', 'schedule', 'crmSchedule', 'privacyCopilot', 'inboundDemo', 'quoteDemo', 'supplierPrice', 'siniestrosDemo', 'celdasDemo', 'grubpakDemo', 'whatsappGuide', 'metaGuide']
 
 // Which product each page belongs to. Pages listed under crm read the CRM
 // copy and send their CTAs to the CRM booking page. The platform home and
@@ -2176,6 +2183,8 @@ export function copyFor(lang, page) {
       : COPY[lang]
   const platform = PLATFORM_COPY[lang]
   const modules = platform.modules.items
+  const bookDemo = platformBookingCopy(lang, BOOK_DEMO_COPY[lang])
+  const { fitCheck, notFit } = FIT_CHECK_COPY[lang]
   return {
     ...base,
     arDemo: AR_DEMO_COPY[lang],
@@ -2186,7 +2195,8 @@ export function copyFor(lang, page) {
         items: [...modules.filter((m) => m.id === 'ar'), ...modules.filter((m) => m.id !== 'ar')],
       },
     },
-    integrations: INTEGRATIONS_COPY[lang], bookDemo: platformBookingCopy(lang, BOOK_DEMO_COPY[lang]),
+    integrations: INTEGRATIONS_COPY[lang], bookDemo, notFit,
+    fitCheck: { ...bookDemo, ...fitCheck, card: { ...bookDemo.card, ...fitCheck.card } },
     ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang], ...ABOUT_COPY[lang],
     ...OVERVIEW_COPY[lang], ...ERP_COPY[lang], ...arWorkflowCopy(lang),
   }

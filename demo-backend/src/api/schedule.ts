@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { randomUUID } from 'node:crypto';
-import { optionalAttribution } from '../schedule/attribution';
+import { optionalAttribution, optionalFitAnswers } from '../schedule/attribution';
 import { getSecret } from '../secrets';
 import { postSlack } from '../notify';
 import { SCHEDULE } from '../schedule/config';
@@ -55,6 +55,7 @@ export const bookSchema = z.object({
   note: z.string().trim().max(2000).default(''),
   lang: z.enum(['en', 'es']),
   attribution: optionalAttribution,
+  fitAnswers: optionalFitAnswers,
 });
 
 export type BookInput = z.infer<typeof bookSchema>;
@@ -116,6 +117,7 @@ export async function book(
     createdAt: new Date().toISOString(),
     ip,
     ...(input.attribution ? { attribution: input.attribution } : {}),
+    ...(input.fitAnswers ? { fitAnswers: input.fitAnswers } : {}),
   };
 
   await createBooking(booking);

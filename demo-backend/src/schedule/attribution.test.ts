@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bookSchema } from '../api/schedule';
-import { attributionSchema } from './attribution';
+import { attributionSchema, sourceLine } from './attribution';
 
 const touch = { source: 'google', medium: 'organic', landingPath: '/ar', at: '2026-12-30T00:00:00.000Z', referrerHost: 'www.google.com' };
 const attribution = { version: 1, firstTouch: touch, lastTouch: touch, bookingPath: '/demo', product: 'ar', gaClientId: '123.456', gaSessionId: '789' };
@@ -18,5 +18,19 @@ describe('booking attribution', () => {
   it('rejects raw query data and unknown product values', () => {
     expect(attributionSchema.safeParse({ ...attribution, firstTouch: { ...touch, landingPath: '/ar?email=private' } }).success).toBe(false);
     expect(attributionSchema.safeParse({ ...attribution, product: 'fake' }).success).toBe(false);
+  });
+  it('names the ad in the team line and skips missing parts', () => {
+    const ad = { ...touch, source: 'facebook', medium: 'paid_social', campaign: 'AR', content: 'Portals v2', term: '1202' };
+    const parsed = attributionSchema.parse({ ...attribution, lastTouch: ad });
+    expect(sourceLine(parsed)).toBe('facebook / paid_social / AR / Portals v2 / 1202');
+    expect(sourceLine(attributionSchema.parse(attribution))).toBe('google / organic');
+    expect(sourceLine(undefined)).toBeUndefined();
+  });
+  it('keeps well-formed fit answers and never fails a booking over bad ones', () => {
+    const fitAnswers = { pain: 'portals', volume: '100_500' };
+    expect(bookSchema.parse({ ...booking, fitAnswers }).fitAnswers).toEqual(fitAnswers);
+    for (const bad of [null, 'x', { pain: 'free text' }, { pain: 3 }, Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`q${i}`, 'a']))]) {
+      expect(bookSchema.parse({ ...booking, fitAnswers: bad }).fitAnswers).toBeUndefined();
+    }
   });
 });

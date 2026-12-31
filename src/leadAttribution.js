@@ -25,6 +25,9 @@ export function acquisitionTouch(href, referrer, now = Date.now()) {
     source: source ?? (paidSearch ? (url.searchParams.has('msclkid') ? 'bing' : 'google') : search ? searchSource : ref && !internal ? ref.hostname : '(direct)'),
     medium: medium ?? (paidSearch ? 'cpc' : search ? 'organic' : ref && !internal ? 'referral' : '(none)'),
     ...(safeText(url.searchParams.get('utm_campaign')) ? { campaign: safeText(url.searchParams.get('utm_campaign')) } : {}),
+    // Which ad, when its link carries them (docs/demo-funnel.md).
+    ...(safeText(url.searchParams.get('utm_content')) ? { content: safeText(url.searchParams.get('utm_content')) } : {}),
+    ...(safeText(url.searchParams.get('utm_term')) ? { term: safeText(url.searchParams.get('utm_term')) } : {}),
     // Paths only: booking tokens, emails and other query data never enter the record.
     landingPath: url.pathname,
     ...(ref && !internal ? { referrerHost: ref.hostname } : {}),

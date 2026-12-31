@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { esc } from '../html';
 import { outboundFetch } from '../net/outbound-fetch';
 import { notifyBooking } from '../notify';
+import { sourceLine } from './attribution';
 import { getSecret } from '../secrets';
 import { MEET_URL, SCHEDULE } from './config';
 import { buildIcs } from './ics';
@@ -215,6 +216,7 @@ async function sendTeamBookingEmail(
       `${label.slot} (America/New_York): ${when}`,
       `Duration: ${SCHEDULE.slotMinutes} minutes`,
       `Note: ${b.note || '(none)'}`,
+      ...(sourceLine(b.attribution) ? [`Source: ${sourceLine(b.attribution)}`] : []),
       kind === 'cancelled'
         ? 'Calendar action: remove this booking from the host calendar.'
         : `Join: ${MEET_URL}`,
@@ -294,6 +296,7 @@ export async function sendBookingEmails(
         website: b.website,
         when: formatSlot(b.slotStartUtc, 'en'),
         note: b.note,
+        source: sourceLine(b.attribution),
       },
       kind,
     );

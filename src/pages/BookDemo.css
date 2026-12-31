@@ -538,3 +538,89 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---- fit check ---- */
+
+.fitquiz__progress {
+  margin: 0 0 var(--space-3);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.fitquiz h2:focus {
+  outline: none;
+}
+
+.fitquiz__options {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.fitquiz__option {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font: 15px/22px var(--sans);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.fitquiz__option:hover,
+.fitquiz__option[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.fitquiz__previous {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 14px/21px var(--sans);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.fitquiz__previous:hover {
+  color: var(--text-strong);
+}
+
+/* Ad clicks are mostly phones: put the first question right under the title
+   there, with the rest of the pitch after the card. */
+@media (max-width: 900px) {
+  .bookdemo--fit .bookdemo__pitch {
+    display: contents;
+  }
+
+  .bookdemo--fit .bookdemo__grid {
+    gap: var(--space-4);
+  }
+
+  .bookdemo--fit h1 {
+    margin: 0 0 var(--space-2);
+  }
+
+  .bookdemo--fit .bookdemo__card {
+    margin-bottom: var(--space-6);
+  }
+
+  .bookdemo--fit .bookdemo__bullets,
+  .bookdemo--fit .bookdemo__label,
+  .bookdemo--fit .bookdemo__logos {
+    order: 1;
+    margin-bottom: 0;
+  }
+}

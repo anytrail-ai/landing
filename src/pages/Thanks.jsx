@@ -3,6 +3,7 @@ import { useLanguage } from '../i18n/useLanguage'
 import { ROUTES, productRoute } from '../i18n/copy'
 import { track } from '../analytics'
 import { metaTrack } from '../metaPixel'
+import { takeQualified } from '../fit'
 import './Thanks.css'
 
 // Written by Schedule.jsx right before the redirect here. Read via
@@ -27,10 +28,13 @@ function Thanks() {
   const c = copy.thanks
   const manageUrl = useSyncExternalStore(subscribeNever, readManageUrl, getServerManageUrl)
 
-  // A booking landed here, so tell Meta it was a lead. Standard event name on
-  // purpose: it is what the ad account optimises on.
+  // A booking landed here, so tell Meta it was a lead. `Schedule` is sent only
+  // when the booking passed the fit check, so an ad set optimising on it learns
+  // from the people we want, not from everyone who books. Both are standard
+  // event names, which is what ad sets can optimise on.
   useEffect(() => {
     metaTrack('Lead', { content_name: crm ? 'commercial_process_review' : 'platform_walkthrough' })
+    if (takeQualified()) metaTrack('Schedule', { content_name: 'qualified_demo' })
   }, [crm])
 
   return (

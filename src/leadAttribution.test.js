@@ -44,6 +44,11 @@ describe('booking acquisition context', () => {
     expect(next.firstTouch.source).toBe('google')
     expect(next.lastTouch).toMatchObject({ source: 'linkedin', medium: 'paid_social', campaign: 'finance' })
   })
+  it('keeps which ad a visitor came from', () => {
+    expect(acquisitionTouch('https://www.anytrail.ai/fit-check?utm_source=facebook&utm_medium=paid_social&utm_campaign=AR&utm_content=Portals+v2&utm_term=120249730081530056', '')).toMatchObject({
+      source: 'facebook', medium: 'paid_social', campaign: 'AR', content: 'Portals v2', term: '120249730081530056', landingPath: '/fit-check',
+    })
+  })
   it('expires the session after 30 minutes of inactivity', () => {
     vi.useFakeTimers()
     const { window, document } = browser()

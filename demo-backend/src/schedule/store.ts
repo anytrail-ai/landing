@@ -39,6 +39,8 @@ export interface Booking {
   /** Stable across moves; older bookings predate attribution. */
   bookingId?: string;
   attribution?: LeadAttribution;
+  /** Present only on bookings made through the site's fit check. */
+  fitAnswers?: Record<string, string>;
   slotStartUtc: string;
   name: string;
   email: string;

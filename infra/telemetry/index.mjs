@@ -26,6 +26,16 @@ const EVENTS = new Set([
   'whatsapp_cta_click',
   'scroll_depth',
   'click',
+  // Booking funnel. report.py already read the schedule_* steps, but they were
+  // missing here, so none was ever stored.
+  'fit_answer',
+  'fit_result',
+  'bookdemo_details_submit',
+  'schedule_slot_pick',
+  'schedule_form_start',
+  'schedule_submit',
+  'schedule_error',
+  'booking_confirmed',
 ])
 
 const str = (v, max = 200) =>
@@ -93,6 +103,9 @@ export const handler = async (event) => {
             vh: num(e.vh),
             depth: num(e.depth),
             location: str(e.location, 40),
+            step: str(e.step, 60),
+            value: str(e.value, 40),
+            code: str(e.code, 60),
             ref: str(e.ref, 200),
             utm: str(e.utm, 200),
             expires,

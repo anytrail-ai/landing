@@ -235,8 +235,8 @@ export const COPY = {
             "Lead forms on Facebook and Instagram. If you reach us through a Meta lead form, Meta sends us the fields you submitted: your name, email, phone number, and your answers to the questions on the form. Meta handles that form under its own data policy, which you see before you submit.",
             "LinkedIn lead forms. If you submit one of our LinkedIn forms, we receive the details you provide, such as your name, work email, company, job title and answers about customer portals and invoice blockers. We keep available lead or form identifiers and campaign details with the request so we can identify its source and avoid duplicate follow-ups. LinkedIn handles the form under its own privacy policy.",
             "WhatsApp and email. If you message us, we keep your number or address and the conversation so we can follow it up.",
-            "How you use this site. We record page views and clicks ourselves: which page, your language, the referring site, any campaign tags in the link, the answers you pick in our fit check, your window size, and where on the page you clicked. A random id in your browser tab groups one visit together and disappears when the tab closes. It is never linked to your name unless you fill in a form.",
-            "Google Analytics and, when configured, the Meta Pixel. The site uses these third-party analytics tools. Google Analytics gives us aggregate traffic statistics, including the answers picked in our fit check. The Meta Pixel tells Meta when someone visits this site or books a review, and whether our fit check suggested a call (never your answers), so we can measure our Facebook and Instagram ads and stop showing them to people who are not interested. Each sets a cookie in your browser (Google: _ga, Meta: _fbp) and receives your IP address, browser details and the pages you view; Meta may link that activity to your Meta account under its own data policy. Browser tracking protection or an ad blocker stops both, and the site works the same without them."
+            "How you use this site. We record page views and clicks ourselves: which page, your language, the referring site, any campaign tags in the link, the answers you pick in our diagnostic, your window size, and where on the page you clicked. A random id in your browser tab groups one visit together and disappears when the tab closes. It is never linked to your name unless you fill in a form.",
+            "Google Analytics and, when configured, the Meta Pixel. The site uses these third-party analytics tools. Google Analytics gives us aggregate traffic statistics, including the answers picked in our diagnostic. The Meta Pixel tells Meta when someone visits this site or books a review, and whether our diagnostic suggested a call (never your answers), so we can measure our Facebook and Instagram ads and stop showing them to people who are not interested. Each sets a cookie in your browser (Google: _ga, Meta: _fbp) and receives your IP address, browser details and the pages you view; Meta may link that activity to your Meta account under its own data policy. Browser tracking protection or an ad blocker stops both, and the site works the same without them."
           ]
         },
         {
@@ -2034,7 +2034,7 @@ export const ROUTES = {
     bookDemo: '/demo',
     // Where ads lead: four questions, then the same booking card as /demo.
     // Meta audiences and ad links use both URLs, so the paths must stay stable.
-    fitCheck: '/fit-check',
+    fitCheck: '/diagnostic',
     notFit: '/not-a-fit',
     // Customer case studies, linked from the "Case study" label under a
     // customer's logo (CustomerLogos.jsx).

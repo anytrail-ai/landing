@@ -1,4 +1,4 @@
-// Copy for the fit check (/fit-check, /es/diagnostico), the page ads lead to,
+// Copy for the fit check (/diagnostic, /es/diagnostico), the page ads lead to,
 // and for the page people see when a call would not help them (/not-a-fit).
 // Question and option keys match src/fit.js. Anything missing from `fitCheck`
 // (logos, quote, booking card) comes from BOOK_DEMO_COPY.
@@ -31,6 +31,7 @@ export const FIT_CHECK_COPY = {
             deductions: 'Deductions and short payments',
             delivery: 'Getting signed delivery receipts',
             late: 'Chasing late invoices',
+            contracts: 'Enforcing contracts',
             none: 'None of these',
           },
         },
@@ -108,6 +109,7 @@ export const FIT_CHECK_COPY = {
             deductions: 'Deducciones y pagos incompletos',
             delivery: 'Conseguir comprobantes de entrega firmados',
             late: 'Perseguir facturas vencidas',
+            contracts: 'Hacer cumplir los contratos',
             none: 'Nada de lo anterior',
           },
         },

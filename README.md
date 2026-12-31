@@ -4,7 +4,7 @@ Marketing website for **Anytrail**, a platform for industrial distributors and w
 
 The primary homepage and demo funnel are available in English and Spanish. The three AR workflow pages are `/customer-portal-automation`, `/deductions-management`, and `/proof-of-delivery`, with localized Spanish URLs. Existing CRM/sales pages retain their own booking flow. AR customer stories will be added once customer-specific results and attribution are confirmed.
 
-Ads lead to `/fit-check` (`/es/diagnostico`): four questions, then the booking card. See [`docs/demo-funnel.md`](docs/demo-funnel.md).
+Ads lead to `/diagnostic` (`/es/diagnostico`): four questions, then the booking card. See [`docs/demo-funnel.md`](docs/demo-funnel.md).
 
 Built with **React** + **Vite**, deployed on **Vercel**.
 

@@ -1,11 +1,11 @@
-// The fit check in front of the demo calendar (/fit-check): four questions,
+// The fit check in front of the demo calendar (/diagnostic): four questions,
 // and whether the answers are worth a call. Labels live in i18n/copyFitCheck.js
 // keyed by these ids. The ids are stored on bookings and sent to analytics, so
 // rename one only together with the history that uses it.
 //
 // To change who qualifies, edit `unfit` here; nothing else decides it.
 export const FIT_QUESTIONS = [
-  { id: 'pain', options: ['portals', 'deductions', 'delivery', 'late', 'none'], unfit: ['none'] },
+  { id: 'pain', options: ['portals', 'deductions', 'delivery', 'late', 'contracts', 'none'], unfit: ['none'] },
   { id: 'volume', options: ['under_100', '100_500', '500_2000', 'over_2000'], unfit: ['under_100'] },
   { id: 'role', options: ['owner', 'finance_lead', 'ar_team', 'outside'], unfit: ['outside'] },
   // Asked to order the follow-up, never to turn anyone away.

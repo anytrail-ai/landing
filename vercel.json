@@ -5,6 +5,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/fit-check", "destination": "/diagnostic", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

@@ -1,9 +1,10 @@
 # The demo funnel for ads
 
-    ad -> /fit-check -> four questions -> fit:     details, time, /thanks
+    ad -> /diagnostic -> four questions -> fit:     details, time, /thanks
                                        -> not fit: /not-a-fit
 
-Spanish: `/es/diagnostico` and `/es/por-ahora-no`.
+Spanish: `/es/diagnostico` and `/es/por-ahora-no`. The page first shipped as
+`/fit-check`, which redirects here (`vercel.json`).
 
 ## Who qualifies
 
@@ -23,7 +24,7 @@ away. The 100-invoice line is a starting guess; `/not-a-fit` states it too
 
 Setting up a campaign:
 
-1. Send ads to `https://www.anytrail.ai/fit-check` (or `/es/diagnostico`).
+1. Send ads to `https://www.anytrail.ai/diagnostic` (or `/es/diagnostico`).
 2. Paste this into the ad's **URL parameters**, so each booking names its ad:
 
        utm_source=facebook&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&utm_term={{ad.id}}
@@ -32,7 +33,7 @@ Setting up a campaign:
 3. Optimise the ad set for `Schedule`. Meta only learns from an event it sees
    often enough; while bookings are few, optimise for `Lead` or landing page
    views and switch later.
-4. Retargeting audience: visited `/fit-check`, excluding visitors of `/thanks`
+4. Retargeting audience: visited `/diagnostic`, excluding visitors of `/thanks`
    and `/not-a-fit`.
 
 ## Reading it

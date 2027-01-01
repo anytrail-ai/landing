@@ -45,3 +45,27 @@ Setting up a campaign:
 - `infra/telemetry/report.sh` on page `fitCheck-en` or `fitCheck-es` prints how
   many sessions answered each question. The collector must be redeployed once
   (`infra/telemetry/deploy.sh`) before it accepts these events.
+
+## After someone books
+
+The CRM (lead-crm, Contacts > Demo messages) reads each booking within a minute and sends
+the reminders (1 day, 2 hours, 30 minutes), the nurture emails and the texts. Their words
+and times are edited there. While they are on, this repo's own reminder emails (1 day and
+1 hour) stay quiet; if the CRM is off or does not answer, they go out as before
+(`demo-backend/src/reminders/crm.ts`).
+
+Texts go only to people who gave a mobile number and ticked the box. The box's wording in
+`src/i18n/copyBookDemo.js` is what carriers review when a number is registered for SMS.
+
+## Which times are offered
+
+Weekdays 9 to 5 New York, except US holidays (`demo-backend/src/schedule/holidays.ts`),
+existing bookings, and anything in our Google Calendar. To turn the calendar on:
+
+1. In Google Cloud, create a service account, enable the Calendar API, and create a JSON key.
+2. In Google Calendar, share the calendar with the service account's email, "See only free/busy".
+3. Put this in the secret `anytrail/demo/google-calendar`:
+   `{"client_email":"…","private_key":"…","calendars":["miguel@anytrail.ai"]}`
+
+Until then no calendar is checked. If Google fails, times are still offered and the log says
+`calendar_unavailable`.

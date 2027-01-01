@@ -3,6 +3,7 @@ import { SCHEDULE } from '../schedule/config';
 import { sendReminderEmail } from '../schedule/email';
 import { manageUrlFor } from '../schedule/links';
 import { horizonDayKeys } from '../schedule/slots';
+import { crmSendsReminders } from './crm';
 import { type Booking, listBookingsForDay, markReminded } from '../schedule/store';
 
 /** The EventBridge rate. A reminder is due if its mark falls in this window.
@@ -56,6 +57,8 @@ export async function handler(): Promise<void> {
 
   const due = dueReminders(bookings, now);
   if (due.length === 0) return;
+  // The CRM sends better ones (1 day, 2 hours, 30 minutes) once its demo messages are on.
+  if (await crmSendsReminders()) return;
 
   // Warmed once, outside the loop: a Secrets Manager failure here aborts
   // before anything is claimed, instead of surfacing mid-pass after some

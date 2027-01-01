@@ -1,4 +1,5 @@
 import { SCHEDULE } from './config';
+import { isHoliday } from './holidays';
 
 // One Intl.DateTimeFormat per timezone, reused across calls: constructing one
 // is expensive (~18ms uncached vs ~2ms cached, measured), and zonedToUtc
@@ -110,7 +111,7 @@ export function horizonDayKeys(nowMs: number, horizonDays: number, tz: string): 
 
 /**
  * Every slot that is open by the clock alone: inside working hours, on a
- * weekday, past the lead time, inside the horizon. Bookings are subtracted by
+ * weekday that is not a holiday, past the lead time, inside the horizon. Bookings are subtracted by
  * the caller — this function does no I/O so it stays trivially testable.
  */
 export function generateSlots(nowMs: number): string[] {
@@ -124,7 +125,7 @@ export function generateSlots(nowMs: number): string[] {
 
   for (const dayKey of dayKeys) {
     const weekday = weekdayIn(dayKey);
-    if (weekday !== 0 && weekday !== 6) {
+    if (weekday !== 0 && weekday !== 6 && !isHoliday(dayKey)) {
       for (let mins = startHour * 60; mins < endHour * 60; mins += slotMinutes) {
         const slotKey = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
         const at = zonedToUtc(dayKey, slotKey, tz);

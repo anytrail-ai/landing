@@ -99,12 +99,13 @@ export async function notifyBooking(
     when: string;
     note: string;
     source?: string;
+    phone?: string;
   },
   kind: 'booked' | 'moved' = 'booked',
 ): Promise<void> {
   const label = kind === 'moved' ? '🔄 Call moved' : '📅 Call booked';
   await postSlackMessage(
-    `${label}: ${info.name} <${info.email}> — ${info.website}\n${info.when}${info.note ? `\nNote: ${info.note}` : ''}${info.source ? `\nSource: ${info.source}` : ''}`,
+    `${label}: ${info.name} <${info.email}> — ${info.website}\n${info.when}${info.note ? `\nNote: ${info.note}` : ''}${info.phone ? `\nPhone: ${info.phone}` : ''}${info.source ? `\nSource: ${info.source}` : ''}`,
   );
 }
 

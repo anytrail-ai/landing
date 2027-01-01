@@ -3,7 +3,8 @@ import { randomUUID } from 'node:crypto';
 import { optionalAttribution, optionalFitAnswers } from '../schedule/attribution';
 import { getSecret } from '../secrets';
 import { postSlack } from '../notify';
-import { SCHEDULE } from '../schedule/config';
+import { busyTimes, overlaps } from '../schedule/calendar';
+import { MEET_URL, SCHEDULE } from '../schedule/config';
 import { formatSlot, sendBookingEmails, sendCancellationEmail } from '../schedule/email';
 import { manageUrlFor } from '../schedule/links';
 import { generateSlots } from '../schedule/slots';
@@ -56,6 +57,8 @@ export const bookSchema = z.object({
   lang: z.enum(['en', 'es']),
   attribution: optionalAttribution,
   fitAnswers: optionalFitAnswers,
+  phone: z.string().trim().regex(/^\+[1-9]\d{7,14}$/).optional(),
+  textConsent: z.boolean().default(false),
 });
 
 export type BookInput = z.infer<typeof bookSchema>;
@@ -77,11 +80,17 @@ export const moveSchema = z.object({
 });
 export type MoveInput = z.infer<typeof moveSchema>;
 
-/** Generated slots minus the booked ones. */
-export async function openSlots(nowMs: number): Promise<string[]> {
+/** Generated slots minus the booked ones and the ones our own calendar has something in. */
+export async function openSlots(nowMs: number, fresh = false): Promise<string[]> {
   const generated = generateSlots(nowMs);
-  const booked = new Set(await listBookedInstants(nowMs, SCHEDULE.horizonDays));
-  return generated.filter((iso) => !booked.has(iso));
+  const [booked, busy] = await Promise.all([
+    listBookedInstants(nowMs, SCHEDULE.horizonDays).then((list) => new Set(list)),
+    busyTimes(nowMs, nowMs + (SCHEDULE.horizonDays + 1) * 86400_000, fresh),
+  ]);
+  return generated.filter((iso) => {
+    const start = Date.parse(iso);
+    return !booked.has(iso) && !overlaps(start, start + SCHEDULE.slotMinutes * 60_000, busy);
+  });
 }
 
 export async function book(
@@ -89,7 +98,7 @@ export async function book(
   ip: string,
 ): Promise<{ slotStartUtc: string; manageUrl: string; bookingId: string }> {
   // Never trust the client's idea of what is bookable: re-derive it here.
-  const open = await openSlots(Date.now());
+  const open = await openSlots(Date.now(), true);
   if (!open.includes(input.slotStartUtc)) throw new SlotUnavailableError();
 
   let url: string;
@@ -118,10 +127,12 @@ export async function book(
     ip,
     ...(input.attribution ? { attribution: input.attribution } : {}),
     ...(input.fitAnswers ? { fitAnswers: input.fitAnswers } : {}),
+    ...(input.phone ? { phone: input.phone, textConsent: input.textConsent } : {}),
   };
+  const manageUrl = await manageUrlFor(booking);
+  Object.assign(booking, { manageUrl, meetUrl: MEET_URL, slotSetAt: booking.createdAt });
 
   await createBooking(booking);
-  const manageUrl = await manageUrlFor(booking);
   await sendBookingEmails(booking, manageUrl);
   return { slotStartUtc: booking.slotStartUtc, manageUrl, bookingId: booking.bookingId! };
 }
@@ -188,7 +199,7 @@ export async function move(
   if (toSlotStartUtc === slotStartUtc) throw new SlotUnavailableError();
 
   const existing = await authorize(slotStartUtc, sig);
-  const open = await openSlots(Date.now());
+  const open = await openSlots(Date.now(), true);
   if (!open.includes(toSlotStartUtc)) throw new SlotUnavailableError();
 
   const moved: Booking = {
@@ -200,8 +211,9 @@ export async function move(
     // what makes a calendar client move the event rather than duplicate it.
     sequence: (existing.sequence ?? 0) + 1,
   };
-  await moveBooking(existing, moved);
   const manageUrl = await manageUrlFor(moved);
+  Object.assign(moved, { manageUrl, meetUrl: MEET_URL, slotSetAt: new Date().toISOString() });
+  await moveBooking(existing, moved);
   await sendBookingEmails(moved, manageUrl, 'moved', existing.slotStartUtc);
   return { slotStartUtc: toSlotStartUtc, manageUrl };
 }

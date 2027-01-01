@@ -58,7 +58,8 @@ export const bookSchema = z.object({
   attribution: optionalAttribution,
   fitAnswers: optionalFitAnswers,
   phone: z.string().trim().regex(/^\+[1-9]\d{7,14}$/).optional(),
-  textConsent: z.boolean().default(false),
+  smsConsent: z.boolean().default(false),
+  whatsappConsent: z.boolean().default(false),
 });
 
 export type BookInput = z.infer<typeof bookSchema>;
@@ -127,7 +128,11 @@ export async function book(
     ip,
     ...(input.attribution ? { attribution: input.attribution } : {}),
     ...(input.fitAnswers ? { fitAnswers: input.fitAnswers } : {}),
-    ...(input.phone ? { phone: input.phone, textConsent: input.textConsent } : {}),
+    ...(input.phone ? {
+      phone: input.phone, smsConsent: input.smsConsent, whatsappConsent: input.whatsappConsent,
+      // A CRM that only knows the old single box may pick either channel, so it needs both.
+      textConsent: input.smsConsent && input.whatsappConsent,
+    } : {}),
   };
   const manageUrl = await manageUrlFor(booking);
   Object.assign(booking, { manageUrl, meetUrl: MEET_URL, slotSetAt: booking.createdAt });

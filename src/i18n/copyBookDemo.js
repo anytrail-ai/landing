@@ -42,8 +42,11 @@ export const BOOK_DEMO_COPY = {
       phone: 'Mobile phone (optional)',
       phonePlaceholder: '(305) 555-0123',
       phoneInvalid: 'Check the phone number. Outside the US, start with + and your country code.',
-      textConsent:
-        'Text me reminders and messages about this demo at this number, by SMS or WhatsApp. Consent is not required to book. Message and data rates may apply; frequency varies. Reply STOP to stop or HELP for help.',
+      // {terms} and {privacy} are replaced with links. Carriers require every part of the SMS line, and a box of its own.
+      smsConsent:
+        'Text me reminders and messages about my demo by SMS from Anytrail. Optional, not needed to book. Message frequency may vary. Standard message and data rates may apply. Reply STOP to opt out, HELP for help. See our {terms} and {privacy}.',
+      whatsappConsent: 'Send me reminders and messages about my demo on WhatsApp from Anytrail. Optional. Reply STOP to stop them.',
+      termsLink: 'terms and conditions',
       size: 'Team size',
       sizePlaceholder: 'Select one (optional)',
       sizes: ['1-50', '51-200', '201-500', '500+'],
@@ -95,8 +98,10 @@ export const BOOK_DEMO_COPY = {
       phone: 'Celular (opcional)',
       phonePlaceholder: '81 1234 5678',
       phoneInvalid: 'Revisa el teléfono. Si no es de México, empieza con + y el código de tu país.',
-      textConsent:
-        'Envíenme recordatorios y mensajes sobre esta demo a este número, por SMS o WhatsApp. No es necesario aceptar para agendar. Pueden aplicar tarifas de mensajes y datos; la frecuencia varía. Responde BAJA o STOP para dejar de recibirlos, o HELP para ayuda.',
+      smsConsent:
+        'Envíenme por SMS recordatorios y mensajes de Anytrail sobre mi demo. Es opcional; no hace falta para agendar. La frecuencia puede variar. Pueden aplicar tarifas estándar de mensajes y datos. Responde STOP o BAJA para dejar de recibirlos, HELP para ayuda. Consulta nuestros {terms} y la {privacy}.',
+      whatsappConsent: 'Envíenme por WhatsApp recordatorios y mensajes de Anytrail sobre mi demo. Es opcional. Responde BAJA o STOP para dejar de recibirlos.',
+      termsLink: 'términos y condiciones',
       size: 'Tamaño del equipo',
       sizePlaceholder: 'Elige uno (opcional)',
       sizes: ['1-50', '51-200', '201-500', '500+'],

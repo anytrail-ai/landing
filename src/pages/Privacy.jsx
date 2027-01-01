@@ -2,12 +2,13 @@ import { useLanguage } from '../i18n/useLanguage'
 import './Privacy.css'
 
 /**
- * Privacy notice page. One component, two copy blocks:
+ * Privacy notice and terms page. One component, three copy blocks:
  *
  * - `privacy`: the site-wide policy. Linked from the footer and advertising
  *   lead forms, so /privacy must stay stable.
  * - `privacyCopilot`: the Anytrail Copilot Chrome extension notice. The Chrome
  *   Web Store listing links to /privacy/copilot, so that one must stay too.
+ * - `terms`: terms and conditions (copyTerms.js), linked from the booking form.
  *
  * Content is data in copy.js (heading + paragraphs), so the page has no prose
  * baked into the markup and stays a single map.

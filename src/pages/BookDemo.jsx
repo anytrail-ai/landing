@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Check, ArrowLeft } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
 import { track, trackBookingSuccess, trackFit } from '../analytics'
@@ -28,6 +28,11 @@ import './BookDemo.css'
 // The page brings its own slim header and footer (see FULLSCREEN_PAGES in
 // App.jsx): there is nowhere to go from here but the form or back home.
 
+/** Puts the links in place of {terms} and {privacy}. */
+function withLinks(text, links) {
+  return text.split(/\{(\w+)\}/).map((part, i) => (i % 2 ? <Fragment key={part}>{links[part]}</Fragment> : part))
+}
+
 function buildNote(c, interests, size) {
   const lines = []
   if (interests.length) lines.push(`${c.noteInterest}: ${interests.join(', ')}`)
@@ -52,7 +57,8 @@ function BookDemo() {
   const [step, setStep] = useState(fit ? 'quiz' : 'details')
   const [answers, setAnswers] = useState(null)
   const [form, setForm] = useState({ name: '', email: '', website: '', size: '', phone: '' })
-  const [textConsent, setTextConsent] = useState(false)
+  const [smsConsent, setSmsConsent] = useState(false)
+  const [whatsappConsent, setWhatsappConsent] = useState(false)
   const [interests, setInterests] = useState([])
   const [slots, setSlots] = useState([])
   const [loaded, setLoaded] = useState(false)
@@ -147,7 +153,7 @@ function BookDemo() {
         website: form.website,
         note: fit ? fitNote(c, answers) : buildNote(card, interests, form.size),
         ...(fit ? { fitAnswers: answers } : {}),
-        ...(form.phone.trim() ? { phone: toE164(form.phone, lang), textConsent } : {}),
+        ...(form.phone.trim() ? { phone: toE164(form.phone, lang), smsConsent, whatsappConsent } : {}),
         slotStartUtc: picked,
         lang,
         attribution: await bookingAttribution(product ?? 'platform'),
@@ -298,16 +304,18 @@ function BookDemo() {
                     onChange={set('phone')}
                   />
                 </label>
-                {form.phone.trim() && (
-                  <label className="bookdemo__consent">
-                    <input
-                      type="checkbox"
-                      checked={textConsent}
-                      onChange={(e) => setTextConsent(e.target.checked)}
-                    />
-                    <span>{card.textConsent}</span>
-                  </label>
-                )}
+                {/* Always shown: whoever reviews our SMS campaign has to find both boxes on the page. */}
+                <label className="bookdemo__consent">
+                  <input type="checkbox" checked={smsConsent} onChange={(e) => setSmsConsent(e.target.checked)} />
+                  <span>{withLinks(card.smsConsent, {
+                    terms: <a href={ROUTES[lang].terms} target="_blank" rel="noreferrer">{card.termsLink}</a>,
+                    privacy: <a href={ROUTES[lang].privacy} target="_blank" rel="noreferrer">{card.privacyLink}</a>,
+                  })}</span>
+                </label>
+                <label className="bookdemo__consent">
+                  <input type="checkbox" checked={whatsappConsent} onChange={(e) => setWhatsappConsent(e.target.checked)} />
+                  <span>{card.whatsappConsent}</span>
+                </label>
                 {!fit && <label>
                   {card.size}
                   <select value={form.size} onChange={set('size')}>

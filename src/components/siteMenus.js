@@ -21,8 +21,8 @@ export function buildMenus(lang, copy) {
       groups: [
         { label: m.company, links: [link(routes.about, m.aboutUs)] },
         {
-          label: m.privacyGroup,
-          links: [link(routes.privacy, m.privacy)],
+          label: m.legalGroup,
+          links: [link(routes.privacy, m.privacy), link(routes.terms, m.terms)],
         },
       ],
     },

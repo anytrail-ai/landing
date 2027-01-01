@@ -8,6 +8,11 @@ import { MEET_URL, SCHEDULE } from './config';
 import { buildIcs } from './ics';
 import type { Booking } from './store';
 
+function agreedTo(b: Booking): string {
+  const on = [b.smsConsent ?? b.textConsent ? 'SMS' : '', b.whatsappConsent ?? b.textConsent ? 'WhatsApp' : ''].filter(Boolean);
+  return on.length ? ` (agreed to ${on.join(' and ')})` : ' (did not agree to texts)';
+}
+
 const SENDER = process.env.EMAIL_SENDER ?? 'Anytrail <agent@demo.anytrail.ai>';
 /** Scheduling uses plain comma-separated mailbox addresses, not display names. */
 export function parseTeamRecipients(value: string): string[] {
@@ -210,7 +215,7 @@ async function sendTeamBookingEmail(
       `Booking ID: ${icsUidFor(b)}`,
       `Prospect: ${b.name} <${b.email}>`,
       `Company website: ${b.website}`,
-      ...(b.phone ? [`Phone: ${b.phone}${b.textConsent ? '' : ' (did not agree to texts)'}`] : []),
+      ...(b.phone ? [`Phone: ${b.phone}${agreedTo(b)}`] : []),
       `Booking created (UTC): ${b.createdAt}`,
       ...(previousSlotStartUtc ? [`Previous slot (UTC): ${previousSlotStartUtc}`] : []),
       `${label.slot} (UTC): ${b.slotStartUtc}`,

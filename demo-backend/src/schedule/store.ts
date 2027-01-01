@@ -39,8 +39,11 @@ export interface Booking {
   /** Stable across moves; older bookings predate attribution. */
   bookingId?: string;
   attribution?: LeadAttribution;
-  /** E.164, when given. Texts only go to it when `textConsent` is true. */
+  /** E.164, when given. Each channel goes to it only with its own consent. */
   phone?: string;
+  smsConsent?: boolean;
+  whatsappConsent?: boolean;
+  /** Agreed to both. On bookings from before the boxes were split: ticked the one box, which named both. */
   textConsent?: boolean;
   /** Read by the CRM, which sends the reminders (lead-crm services/crm/demo-sequence). */
   manageUrl?: string;

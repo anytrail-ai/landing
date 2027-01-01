@@ -11,6 +11,7 @@ import { ERP_COPY } from './copyErp.js'
 import { AR_COPY, AR_WORKFLOW_PAGES, platformBookingCopy } from './copyAr.js'
 import { arWorkflowCopy } from './copyArWorkflows.js'
 import { AR_DEMO_COPY } from './copyArDemo.js'
+import { TERMS_COPY } from './copyTerms.js'
 
 // All landing-page copy in both languages. One object per section.
 // The top-level section blocks are the AR (customer AP portal) product; the
@@ -222,7 +223,7 @@ export const COPY = {
         "ogLocale": "en_US"
       },
       "title": "Privacy Policy",
-      "updated": "Last updated: November 6, 2026",
+      "updated": "Last updated: January 1, 2027",
       "intro": "Anytrail develops software for B2B companies, including customer AP portal work for industrial distributors. The portal product is in development. This policy covers the personal data we handle when you visit this site, request a review or demo, submit an ad form, or message us. Except for the connected mailboxes described below, it does not cover the data our customers load into their own Anytrail accounts, which they control.",
       "contactHeading": "Who is responsible",
       "contactBody": "Anytrail. Contact:",
@@ -235,7 +236,7 @@ export const COPY = {
             "Lead forms on Facebook and Instagram. If you reach us through a Meta lead form, Meta sends us the fields you submitted: your name, email, phone number, and your answers to the questions on the form. Meta handles that form under its own data policy, which you see before you submit.",
             "LinkedIn lead forms. If you submit one of our LinkedIn forms, we receive the details you provide, such as your name, work email, company, job title and answers about customer portals and invoice blockers. We keep available lead or form identifiers and campaign details with the request so we can identify its source and avoid duplicate follow-ups. LinkedIn handles the form under its own privacy policy.",
             "WhatsApp and email. If you message us, we keep your number or address and the conversation so we can follow it up.",
-            "Texts about your demo. If you give us a mobile number and tick the box, we text you reminders and messages about the demo you booked, by SMS or WhatsApp. Reply STOP to stop them. We do not share your mobile number or your consent with third parties or affiliates for their marketing.",
+            "Texts about your demo. If you give us a mobile number and tick the SMS box, the WhatsApp box or both, we send you reminders and messages about the demo you booked that way. Reply STOP to stop them. Your mobile number and your consent to texts will not be sold or shared with third parties or affiliates for promotional or marketing purposes. We share them only with the providers that deliver the messages for us.",
             "How you use this site. We record page views and clicks ourselves: which page, your language, the referring site, any campaign tags in the link, the answers you pick in our diagnostic, your window size, and where on the page you clicked. A random id in your browser tab groups one visit together and disappears when the tab closes. It is never linked to your name unless you fill in a form.",
             "Google Analytics and, when configured, the Meta Pixel. The site uses these third-party analytics tools. Google Analytics gives us aggregate traffic statistics, including the answers picked in our diagnostic. The Meta Pixel tells Meta when someone visits this site or books a review, and whether our diagnostic suggested a call (never your answers), so we can measure our Facebook and Instagram ads and stop showing them to people who are not interested. Each sets a cookie in your browser (Google: _ga, Meta: _fbp) and receives your IP address, browser details and the pages you view; Meta may link that activity to your Meta account under its own data policy. Browser tracking protection or an ad blocker stops both, and the site works the same without them."
           ]
@@ -1477,7 +1478,7 @@ export const COPY = {
         "ogLocale": "es_MX"
       },
       "title": "Aviso de Privacidad",
-      "updated": "Última actualización: 6 de noviembre de 2026",
+      "updated": "Última actualización: 1 de enero de 2027",
       "intro": "Anytrail desarrolla software para empresas B2B, incluido el trabajo en portales de cuentas por pagar de clientes para distribuidores industriales. El producto de portales está en desarrollo. Este aviso cubre los datos personales que manejamos cuando visitas este sitio, solicitas una revisión o demo, envías un formulario de un anuncio o nos escribes. Salvo los buzones conectados que se describen abajo, no cubre los datos que nuestros clientes cargan en sus propias cuentas de Anytrail, que ellos controlan.",
       "contactHeading": "Responsable",
       "contactBody": "Anytrail. Contacto:",
@@ -1490,7 +1491,7 @@ export const COPY = {
             "Formularios en Facebook e Instagram. Si nos contactas a través de un formulario de clientes potenciales de Meta, Meta nos envía los campos que llenaste: tu nombre, correo, teléfono y tus respuestas a las preguntas del formulario. Meta maneja ese formulario bajo su propia política de datos, que ves antes de enviarlo.",
             "Formularios en LinkedIn. Si envías uno de nuestros formularios en LinkedIn, recibimos los datos que proporcionas, como nombre, correo de trabajo, empresa, cargo y respuestas sobre portales de clientes y bloqueos de facturas. Conservamos los identificadores de formulario o solicitud y los datos de campaña disponibles para reconocer el origen y evitar seguimientos duplicados. LinkedIn maneja el formulario conforme a su propia política de privacidad.",
             "WhatsApp y correo. Si nos escribes, guardamos tu número o dirección y la conversación para poder darle seguimiento.",
-            "Mensajes sobre tu demo. Si nos das un celular y marcas la casilla, te enviamos recordatorios y mensajes sobre la demo que agendaste, por SMS o WhatsApp. Responde BAJA o STOP para dejar de recibirlos. No compartimos tu número ni tu consentimiento con terceros ni afiliados para su publicidad.",
+            "Mensajes sobre tu demo. Si nos das un celular y marcas la casilla de SMS, la de WhatsApp o ambas, te enviamos por ahí recordatorios y mensajes sobre la demo que agendaste. Responde BAJA o STOP para dejar de recibirlos. No vendemos ni compartimos tu número ni tu consentimiento con terceros ni afiliados para fines promocionales o de publicidad. Solo los compartimos con los proveedores que entregan los mensajes por nosotros.",
             "Cómo usas este sitio. Registramos nosotros mismos las vistas de página y los clics: qué página, tu idioma, el sitio de origen, las etiquetas de campaña del enlace, las respuestas que eliges en nuestro diagnóstico, el tamaño de tu ventana y en qué parte de la página hiciste clic. Un identificador aleatorio en la pestaña de tu navegador agrupa una visita y desaparece al cerrarla. Nunca se vincula con tu nombre a menos que llenes un formulario.",
             "Google Analytics y, cuando está configurado, el Píxel de Meta. El sitio usa estas herramientas de analítica de terceros. Google Analytics nos da estadísticas agregadas de tráfico, incluidas las respuestas elegidas en nuestro diagnóstico. El Píxel de Meta le avisa a Meta cuando alguien visita este sitio o agenda una revisión, y si nuestro diagnóstico sugirió una llamada (nunca tus respuestas), para que podamos medir nuestros anuncios en Facebook e Instagram y dejar de mostrárselos a quien no le interesan. Cada una instala una cookie en tu navegador (Google: _ga, Meta: _fbp) y recibe tu dirección IP, datos de tu navegador y las páginas que ves; Meta puede vincular esa actividad con tu cuenta de Meta bajo su propia política de datos. La protección contra rastreo de tu navegador o un bloqueador de anuncios detiene ambas, y el sitio funciona igual sin ellas."
           ]
@@ -2056,6 +2057,8 @@ export const ROUTES = {
     // Site-wide privacy policy. Linked from the footer, and the URL our Meta
     // lead forms point at, so the path must stay stable.
     privacy: '/privacy',
+    // Given to the carriers with our SMS campaign, so the path must stay stable.
+    terms: '/terms',
     // English only: it is the privacy notice for the Chrome extension, and the
     // Chrome Web Store listing points at this exact URL. Pages missing from a
     // language are skipped by prerender.js rather than faked.
@@ -2098,6 +2101,7 @@ export const ROUTES = {
     manufacturingCrm: '/es/crm-para-manufactura',
     rfqAutomation: '/es/automatizacion-de-cotizaciones',
     privacy: '/es/privacidad',
+    terms: '/es/terminos',
     // Spanish-only unlisted demo; noindex.
     quoteDemo: '/quote_demo',
     supplierPrice: '/supplier_price',
@@ -2199,7 +2203,7 @@ export function copyFor(lang, page) {
     },
     integrations: INTEGRATIONS_COPY[lang], bookDemo, notFit,
     fitCheck: { ...bookDemo, ...fitCheck, card: { ...bookDemo.card, ...fitCheck.card } },
-    ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang], ...ABOUT_COPY[lang],
+    ...CASE_STUDY_COPY[lang], ...INFO_COPY[lang], ...ABOUT_COPY[lang], ...TERMS_COPY[lang],
     ...OVERVIEW_COPY[lang], ...ERP_COPY[lang], ...arWorkflowCopy(lang),
   }
 }

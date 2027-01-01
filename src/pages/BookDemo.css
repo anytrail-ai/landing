@@ -644,3 +644,7 @@
   margin: 1px 0 0;
   padding: 0;
 }
+
+.bookdemo__card .bookdemo__consent a {
+  color: inherit;
+}

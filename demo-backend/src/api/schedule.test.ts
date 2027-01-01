@@ -193,7 +193,7 @@ describe('book', () => {
 
 describe('what the CRM reads off a booking', () => {
   const input = {
-    slotStartUtc: '2026-08-20T15:00:00.000Z', name: 'Ana', email: 'ana@acme.com', website: 'acme.com', lang: 'en', phone: '+13055550123', textConsent: true,
+    slotStartUtc: '2026-08-20T15:00:00.000Z', name: 'Ana', email: 'ana@acme.com', website: 'acme.com', lang: 'en', phone: '+13055550123', smsConsent: true, whatsappConsent: true,
   };
   beforeEach(() => {
     ddb.reset();
@@ -210,7 +210,12 @@ describe('what the CRM reads off a booking', () => {
   it('stores the phone with its consent, the manage link and when the slot was chosen', async () => {
     const res = await book(bookSchema.parse(input), '1.2.3.4');
     const item = ddb.commandCalls(TransactWriteCommand)[0].args[0].input.TransactItems![0].Put!.Item!;
-    expect(item).toMatchObject({ phone: '+13055550123', textConsent: true, manageUrl: res.manageUrl, slotSetAt: '2026-08-17T12:00:00.000Z' });
+    expect(item).toMatchObject({ phone: '+13055550123', smsConsent: true, whatsappConsent: true, textConsent: true, manageUrl: res.manageUrl, slotSetAt: '2026-08-17T12:00:00.000Z' });
+  });
+  it('keeps each channel apart, and tells the old CRM yes only when both are', async () => {
+    await book(bookSchema.parse({ ...input, whatsappConsent: false }), '1.2.3.4');
+    const item = ddb.commandCalls(TransactWriteCommand)[0].args[0].input.TransactItems![0].Put!.Item!;
+    expect(item).toMatchObject({ smsConsent: true, whatsappConsent: false, textConsent: false });
   });
   it('keeps no consent without a phone, and refuses a malformed one', async () => {
     await book(bookSchema.parse({ ...input, phone: undefined }), '1.2.3.4');

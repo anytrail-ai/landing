@@ -45,6 +45,7 @@ const PAGES = {
   inboundDemo: InboundDemo,
   schedule: Schedule,
   privacy: () => <Privacy copyKey="privacy" />,
+  terms: () => <Privacy copyKey="terms" />,
   privacyCopilot: () => <Privacy copyKey="privacyCopilot" />,
   quoteDemo: QuoteDemo,
   supplierPrice: SupplierPrice,

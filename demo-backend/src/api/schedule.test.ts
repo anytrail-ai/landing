@@ -191,6 +191,35 @@ describe('book', () => {
   });
 });
 
+describe('what the CRM reads off a booking', () => {
+  const input = {
+    slotStartUtc: '2026-08-20T15:00:00.000Z', name: 'Ana', email: 'ana@acme.com', website: 'acme.com', lang: 'en', phone: '+13055550123', textConsent: true,
+  };
+  beforeEach(() => {
+    ddb.reset();
+    secretsManager.reset();
+    process.env.SCHEDULE_SECRET_ARN = 'arn:aws:secretsmanager:test:schedule';
+    secretsManager.on(GetSecretValueCommand).resolves({ SecretString: SECRET });
+    ddb.on(QueryCommand).resolves({ Items: [] });
+    ddb.on(TransactWriteCommand).resolves({});
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-08-17T12:00:00.000Z'));
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('stores the phone with its consent, the manage link and when the slot was chosen', async () => {
+    const res = await book(bookSchema.parse(input), '1.2.3.4');
+    const item = ddb.commandCalls(TransactWriteCommand)[0].args[0].input.TransactItems![0].Put!.Item!;
+    expect(item).toMatchObject({ phone: '+13055550123', textConsent: true, manageUrl: res.manageUrl, slotSetAt: '2026-08-17T12:00:00.000Z' });
+  });
+  it('keeps no consent without a phone, and refuses a malformed one', async () => {
+    await book(bookSchema.parse({ ...input, phone: undefined }), '1.2.3.4');
+    const item = ddb.commandCalls(TransactWriteCommand)[0].args[0].input.TransactItems![0].Put!.Item!;
+    expect(item).not.toHaveProperty('textConsent');
+    expect(bookSchema.safeParse({ ...input, phone: '305-555-0123' }).success).toBe(false);
+  });
+});
+
 describe('move', () => {
   beforeEach(() => {
     ddb.reset();
@@ -215,7 +244,8 @@ describe('move', () => {
   });
 
   it('keeps the original createdAt and bumps sequence one higher', async () => {
-    ddb.on(GetCommand).resolves({ Item: existing });
+    // The stored row as DynamoDB returns it, keys included.
+    ddb.on(GetCommand).resolves({ Item: { pk: 'BOOKINGDAY#2026-08-20', sk: 'SLOT#14:30', ...existing } });
     ddb.on(QueryCommand).resolves({ Items: [] });
     ddb.on(TransactWriteCommand).resolves({});
 
@@ -228,6 +258,8 @@ describe('move', () => {
     const put = call.TransactItems![1].Put!.Item as { createdAt: string; sequence: number };
     expect(put.createdAt).toBe(existing.createdAt);
     expect(put.sequence).toBe(1);
+    expect(put).toMatchObject({ pk: 'BOOKINGDAY#2026-08-21', sk: 'SLOT#11:00' });
+    expect(put).toMatchObject({ manageUrl: res.manageUrl, slotSetAt: '2026-08-17T12:00:00.000Z' });
     expect(mocks.sendBookingEmails).toHaveBeenLastCalledWith(
       expect.objectContaining({ slotStartUtc: to }),
       expect.any(String), 'moved', existing.slotStartUtc,

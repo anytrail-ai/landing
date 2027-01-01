@@ -56,6 +56,11 @@ export class ApiStack extends cdk.Stack {
       description: 'HMAC key for scheduling manage links',
       generateSecretString: { passwordLength: 48, excludePunctuation: true },
     });
+    const calendarSecret = new secretsmanager.Secret(this, 'GoogleCalendar', {
+      secretName: 'anytrail/demo/google-calendar',
+      description:
+        'Service account that reads free/busy: JSON {"client_email","private_key","calendars":["…"]}. Anything else = no calendar is checked.',
+    });
 
     const common = {
       runtime: lambda.Runtime.NODEJS_20_X,
@@ -75,6 +80,8 @@ export class ApiStack extends cdk.Stack {
         SLACK_WEBHOOK_SECRET_ARN: slackWebhookSecret.secretArn,
         SLACK_BOT_SECRET_ARN: slackBotSecret.secretArn,
         SCHEDULE_SECRET_ARN: scheduleSecret.secretArn,
+        GOOGLE_CALENDAR_SECRET_ARN: calendarSecret.secretArn,
+        CRM_SEQUENCE_STATUS_URL: 'https://api.platform.anytrail.ai/api/public/demo-sequence',
         // Flip to 'enabled' to resume contact reveals (1 Apollo credit each).
         APOLLO_ENRICH: 'disabled',
         // Optional email fallback for signup pings; empty = Slack only.
@@ -102,6 +109,7 @@ export class ApiStack extends cdk.Stack {
       timeout: cdk.Duration.minutes(5),
     });
 
+    calendarSecret.grantRead(apiFn);
     for (const fn of [apiFn, chatFn]) {
       props.table.grantReadWriteData(fn);
       firecrawlSecret.grantRead(fn);

@@ -39,6 +39,14 @@ export interface Booking {
   /** Stable across moves; older bookings predate attribution. */
   bookingId?: string;
   attribution?: LeadAttribution;
+  /** E.164, when given. Texts only go to it when `textConsent` is true. */
+  phone?: string;
+  textConsent?: boolean;
+  /** Read by the CRM, which sends the reminders (lead-crm services/crm/demo-sequence). */
+  manageUrl?: string;
+  meetUrl?: string;
+  /** When the current slot was chosen: at booking, then at each move. */
+  slotSetAt?: string;
   /** Present only on bookings made through the site's fit check. */
   fitAnswers?: Record<string, string>;
   slotStartUtc: string;
@@ -152,7 +160,9 @@ export async function moveBooking(from: Booking, to: Booking): Promise<void> {
           {
             Put: {
               TableName: TABLE_NAME,
-              Item: { ...keyFor(to.slotStartUtc), ...to },
+              // Keys last: `to` is a copy of the stored row, old pk and sk included, and those
+              // would put it back in the slot this same transaction deletes.
+              Item: { ...to, ...keyFor(to.slotStartUtc) },
               ConditionExpression: 'attribute_not_exists(pk)',
             },
           },

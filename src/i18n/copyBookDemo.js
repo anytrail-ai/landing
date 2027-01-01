@@ -39,6 +39,11 @@ export const BOOK_DEMO_COPY = {
       email: 'Work email',
       website: 'Company website',
       websitePlaceholder: 'yourcompany.com',
+      phone: 'Mobile phone (optional)',
+      phonePlaceholder: '(305) 555-0123',
+      phoneInvalid: 'Check the phone number. Outside the US, start with + and your country code.',
+      textConsent:
+        'Text me reminders and messages about this demo at this number, by SMS or WhatsApp. Consent is not required to book. Message and data rates may apply; frequency varies. Reply STOP to stop or HELP for help.',
       size: 'Team size',
       sizePlaceholder: 'Select one (optional)',
       sizes: ['1-50', '51-200', '201-500', '500+'],
@@ -87,6 +92,11 @@ export const BOOK_DEMO_COPY = {
       email: 'Correo de trabajo',
       website: 'Sitio web de la empresa',
       websitePlaceholder: 'tuempresa.com',
+      phone: 'Celular (opcional)',
+      phonePlaceholder: '81 1234 5678',
+      phoneInvalid: 'Revisa el teléfono. Si no es de México, empieza con + y el código de tu país.',
+      textConsent:
+        'Envíenme recordatorios y mensajes sobre esta demo a este número, por SMS o WhatsApp. No es necesario aceptar para agendar. Pueden aplicar tarifas de mensajes y datos; la frecuencia varía. Responde BAJA o STOP para dejar de recibirlos, o HELP para ayuda.',
       size: 'Tamaño del equipo',
       sizePlaceholder: 'Elige uno (opcional)',
       sizes: ['1-50', '51-200', '201-500', '500+'],

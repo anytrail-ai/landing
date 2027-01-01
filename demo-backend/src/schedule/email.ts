@@ -210,6 +210,7 @@ async function sendTeamBookingEmail(
       `Booking ID: ${icsUidFor(b)}`,
       `Prospect: ${b.name} <${b.email}>`,
       `Company website: ${b.website}`,
+      ...(b.phone ? [`Phone: ${b.phone}${b.textConsent ? '' : ' (did not agree to texts)'}`] : []),
       `Booking created (UTC): ${b.createdAt}`,
       ...(previousSlotStartUtc ? [`Previous slot (UTC): ${previousSlotStartUtc}`] : []),
       `${label.slot} (UTC): ${b.slotStartUtc}`,
@@ -297,6 +298,7 @@ export async function sendBookingEmails(
         when: formatSlot(b.slotStartUtc, 'en'),
         note: b.note,
         source: sourceLine(b.attribution),
+        phone: b.phone,
       },
       kind,
     );

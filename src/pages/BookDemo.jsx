@@ -8,6 +8,7 @@ import { LANGS, LANG_PATH, ROUTES, productRoute } from '../i18n/copy'
 import { bookSlot, openSlots } from './scheduleApi'
 import SlotPicker from './SlotPicker'
 import FitQuiz from './FitQuiz'
+import { toE164 } from './phone'
 import CustomerLogos from '../components/CustomerLogos'
 import { zoneLabel, localDateKey, subscribeNever, getServerZone } from './scheduleFormat'
 // For the day and time chips SlotPicker renders (.schedule-day and friends).
@@ -50,7 +51,8 @@ function BookDemo() {
 
   const [step, setStep] = useState(fit ? 'quiz' : 'details')
   const [answers, setAnswers] = useState(null)
-  const [form, setForm] = useState({ name: '', email: '', website: '', size: '' })
+  const [form, setForm] = useState({ name: '', email: '', website: '', size: '', phone: '' })
+  const [textConsent, setTextConsent] = useState(false)
   const [interests, setInterests] = useState([])
   const [slots, setSlots] = useState([])
   const [loaded, setLoaded] = useState(false)
@@ -114,6 +116,11 @@ function BookDemo() {
 
   function submitDetails(e) {
     e.preventDefault()
+    if (form.phone.trim() && !toE164(form.phone, lang)) {
+      setError(card.phoneInvalid)
+      return
+    }
+    setError(null)
     track('bookdemo_details_submit', { lang, interests: interests.length })
     goTo('time')
   }
@@ -140,6 +147,7 @@ function BookDemo() {
         website: form.website,
         note: fit ? fitNote(c, answers) : buildNote(card, interests, form.size),
         ...(fit ? { fitAnswers: answers } : {}),
+        ...(form.phone.trim() ? { phone: toE164(form.phone, lang), textConsent } : {}),
         slotStartUtc: picked,
         lang,
         attribution: await bookingAttribution(product ?? 'platform'),
@@ -280,6 +288,26 @@ function BookDemo() {
                     onChange={set('website')}
                   />
                 </label>
+                <label>
+                  {card.phone}
+                  <input
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder={card.phonePlaceholder}
+                    value={form.phone}
+                    onChange={set('phone')}
+                  />
+                </label>
+                {form.phone.trim() && (
+                  <label className="bookdemo__consent">
+                    <input
+                      type="checkbox"
+                      checked={textConsent}
+                      onChange={(e) => setTextConsent(e.target.checked)}
+                    />
+                    <span>{card.textConsent}</span>
+                  </label>
+                )}
                 {!fit && <label>
                   {card.size}
                   <select value={form.size} onChange={set('size')}>

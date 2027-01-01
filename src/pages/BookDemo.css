@@ -624,3 +624,23 @@
     margin-bottom: 0;
   }
 }
+
+/* ---- text consent ---- */
+
+.bookdemo__card label.bookdemo__consent {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.bookdemo__card .bookdemo__consent input {
+  width: 16px;
+  min-height: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  padding: 0;
+}

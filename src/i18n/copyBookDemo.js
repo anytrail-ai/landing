@@ -99,7 +99,7 @@ export const BOOK_DEMO_COPY = {
       phonePlaceholder: '81 1234 5678',
       phoneInvalid: 'Revisa el teléfono. Si no es de México, empieza con + y el código de tu país.',
       smsConsent:
-        'Envíenme por SMS recordatorios y mensajes de Anytrail sobre mi demo. Es opcional; no hace falta para agendar. La frecuencia puede variar. Pueden aplicar tarifas estándar de mensajes y datos. Responde STOP o BAJA para dejar de recibirlos, HELP para ayuda. Consulta nuestros {terms} y la {privacy}.',
+        'Envíenme por SMS recordatorios y mensajes de Anytrail sobre mi demo. Es opcional; no hace falta para agendar. La frecuencia puede variar. Pueden aplicar tarifas estándar de mensajes y datos. Responde STOP o BAJA para dejar de recibirlos, HELP para ayuda. Consulta nuestros {terms} y el {privacy}.',
       whatsappConsent: 'Envíenme por WhatsApp recordatorios y mensajes de Anytrail sobre mi demo. Es opcional. Responde BAJA o STOP para dejar de recibirlos.',
       termsLink: 'términos y condiciones',
       size: 'Tamaño del equipo',
